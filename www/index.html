@@ -48,7 +48,7 @@
     body.tile-neon { --cell-bg: #0f172a; --cell-text: var(--accent); --cell-radius: 50%; }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-.arena, .cell { touch-action: none; }
+    .arena, .cell { touch-action: none; }
     body {
       margin: 0;
       background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 72%);
@@ -339,7 +339,6 @@
     <button class="btn-mini" id="shareBtn">📤 <span data-i18n="share">Paylaş</span></button>
   </div>
 
-  <!-- Oyun Sonu Modalı -->
   <div class="modal" id="endModal">
     <div class="modal-card">
       <h2 id="endTitle">Tebrikler!</h2>
@@ -352,7 +351,6 @@
     </div>
   </div>
 
-  <!-- Modlar & Bölümler Modalı -->
   <div class="modal" id="modesModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -368,7 +366,6 @@
     </div>
   </div>
 
-  <!-- Mağaza Modalı -->
   <div class="modal" id="shopModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -380,7 +377,6 @@
     </div>
   </div>
 
-  <!-- Profil & Başarımlar Modalı -->
   <div class="modal" id="profileModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -391,7 +387,6 @@
     </div>
   </div>
 
-  <!-- Ayarlar Modalı -->
   <div class="modal" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -405,7 +400,6 @@
     </div>
   </div>
 
-  <!-- İlk Açılış Rehberi -->
   <div class="modal" id="guideModal">
     <div class="modal-card">
       <h2 id="guideTitle">⚡ Zihin Hızı'na Hoş Geldin!</h2>
@@ -420,7 +414,7 @@
     const ADMOB_CONFIG = {
       appId: "ca-app-pub-9534578573629234~3082979702",
       rewardedInterstitialId: "ca-app-pub-9534578573629234/2514848545",
-      interstitialId: "" // Google AdMob'da Geçiş Reklamı (Interstitial) oluşturduğunda ID'yi buraya yazabilirsin
+      interstitialId: ""
     };
 
     const I18N = {
@@ -444,29 +438,4 @@
         guideStart: "Oyuna Başla 🚀", guideNext: "Devam Et →"
       },
       en: {
-        modes: "Modes", profile: "Profile", scoreErr: "SCORE / ERR", nextNum: "Next",
-        pwHint: "Hint", pwFreeze: "Freeze", pwSlow: "Slow-Mo", pwClear: "Clear",
-        restart: "Reset", share: "Share", modesTitle: "Modes & Chapters",
-        campaign: "Campaign", endless: "Endless", daily: "Daily",
-        shopTitle: "Theme & Tile Shop", profileTitle: "Brain Profile & Badges",
-        settingsTitle: "Settings", level: "Level", endlessMode: "ENDLESS MODE", dailyMode: "DAILY CHALLENGE",
-        campaignMode: "CAMPAIGN", congrats: "Awesome!", timeUp: "Time's Up",
-        nextLevel: "Next Level", playAgain: "Play Again", shareScore: "📤 Share Score",
-        rewardAddTime: "🎬 Watch Ad (+30s Continue)", freeCoinsAd: "🎬 Watch Ad (+50 Free Coins)",
-        notEnoughCoins: "Not enough coins! Earn more in Shop.", copied: "Share text copied!",
-        frozenMsg: "❄️ Time & wheel frozen for 5s!", slowMsg: "🐢 Wheel slowed for 8s!",
-        clearTrapsMsg: "💣 All trap numbers cleared!", autoClearMsg: "⚡ Next 2 numbers auto-cleared!",
-        guide1Title: "⚡ Welcome to Brain Speed!",
-        guide1Desc: "Tap the numbers inside the spinning wheel in order as fast as you can. Every mistake costs -2 seconds!",
-        guide2Title: "🏆 3 Modes, Power-Ups & Brain Age",
-        guide2Desc: "Play 300 Campaign levels, Endless Survival, and Daily Challenges. Earn coins to unlock themes and power-ups!",
-        guideStart: "Start Playing 🚀", guideNext: "Next →"
-      }
-    };
-
-    const CHAPTERS = [
-      { id: 1, start: 1, end: 25, tr: "Başlangıç Çarkı", en: "Starter Wheel", descTr: "Dönen çarkta klasik sıralı odak", descEn: "Classic focus on spinning wheel" },
-      { id: 2, start: 26, end: 60, tr: "Ters Rüzgar", en: "Reverse Wind", descTr: "Her 4 doğruda dönüş yönü değişir", descEn: "Spin direction flips every 4 taps" },
-      { id: 3, start: 61, end: 100, tr: "Geri Sayım", en: "Countdown", descTr: "Büyükten küçüğe ters sayma + eğik taşlar", descEn: "Reverse counting + tilted tiles" },
-      { id: 4, start: 101, end: 145, tr: "Çift & Tek Avı", en: "Odd & Even Hunt", descTr: "Atlamalı sayı dizileriyle hız testi", descEn: "Skip-counting speed sequences" },
-      { id: 5, start: 146, end: 190, tr: "Tuzak Çarkı", en: "Trap Wheel",
+        modes: "Modes", profile: "Profile", scoreErr: "SCORE / ERR", nextNum:
