@@ -11,6 +11,7 @@ workflows:
     scripts:
       - name: Install dependencies and sync Capacitor
         script: |
+          rm -rf node_modules
           npm install
           npx cap sync ios
       - name: Build iOS archive without signing
