@@ -438,4 +438,701 @@
         guideStart: "Oyuna Başla 🚀", guideNext: "Devam Et →"
       },
       en: {
-        modes: "Modes", profile: "Profile", scoreErr: "SCORE / ERR", nextNum:
+        modes: "Modes", profile: "Profile", scoreErr: "SCORE / ERR", nextNum: "Next",
+        pwHint: "Hint", pwFreeze: "Freeze", pwSlow: "Slow-Mo", pwClear: "Clear",
+        restart: "Reset", share: "Share", modesTitle: "Modes & Chapters",
+        campaign: "Campaign", endless: "Endless", daily: "Daily",
+        shopTitle: "Theme & Tile Shop", profileTitle: "Brain Profile & Badges",
+        settingsTitle: "Settings", level: "Level", endlessMode: "ENDLESS MODE", dailyMode: "DAILY CHALLENGE",
+        campaignMode: "CAMPAIGN", congrats: "Awesome!", timeUp: "Time's Up",
+        nextLevel: "Next Level", playAgain: "Play Again", shareScore: "📤 Share Score",
+        rewardAddTime: "🎬 Watch Ad (+30s Continue)", freeCoinsAd: "🎬 Watch Ad (+50 Free Coins)",
+        notEnoughCoins: "Not enough coins! Earn more in Shop.", copied: "Share text copied!",
+        frozenMsg: "❄️ Time & wheel frozen for 5s!", slowMsg: "🐢 Wheel slowed for 8s!",
+        clearTrapsMsg: "💣 All trap numbers cleared!", autoClearMsg: "⚡ Next 2 numbers auto-cleared!",
+        guide1Title: "⚡ Welcome to Brain Speed!",
+        guide1Desc: "Tap the numbers inside the spinning wheel in order as fast as you can. Every mistake costs -2 seconds!",
+        guide2Title: "🏆 3 Modes, Power-Ups & Brain Age",
+        guide2Desc: "Play 300 Campaign levels, Endless Survival, and Daily Challenges. Earn coins to unlock themes and power-ups!",
+        guideStart: "Start Playing 🚀", guideNext: "Next →"
+      }
+    };
+
+    const CHAPTERS = [
+      { id: 1, start: 1, end: 25, tr: "Başlangıç Çarkı", en: "Starter Wheel", descTr: "Dönen çarkta klasik sıralı odak", descEn: "Classic focus on spinning wheel" },
+      { id: 2, start: 26, end: 60, tr: "Ters Rüzgar", en: "Reverse Wind", descTr: "Her 4 doğruda dönüş yönü değişir", descEn: "Spin direction flips every 4 taps" },
+      { id: 3, start: 61, end: 100, tr: "Geri Sayım", en: "Countdown", descTr: "Büyükten küçüğe ters sayma + eğik taşlar", descEn: "Reverse counting + tilted tiles" },
+      { id: 4, start: 101, end: 145, tr: "Çift & Tek Avı", en: "Odd & Even Hunt", descTr: "Atlamalı sayı dizileriyle hız testi", descEn: "Skip-counting speed sequences" },
+      { id: 5, start: 146, end: 190, tr: "Tuzak Çarkı", en: "Trap Wheel", descTr: "Sahte tuzak sayılara dikkat et", descEn: "Watch out for decoy trap numbers" },
+      { id: 6, start: 191, end: 240, tr: "Hayalet Odak", en: "Ghost Focus", descTr: "Soluklaşan taşlar + ters rüzgar", descEn: "Fading tiles + reverse wind" },
+      { id: 7, start: 241, end: 300, tr: "Büyük Final • Kör Odak", en: "Grand Finale • Blind", descTr: "Hedef gizli (?) — tüm zorluklar aktif", descEn: "Hidden target (?) — all hazards active" }
+    ];
+
+    const THEMES = [
+      { id: "cyber", tr: "Siber Neon", en: "Cyber Neon", price: 0 },
+      { id: "gold", tr: "Altın Mermer", en: "Golden Marble", price: 150 },
+      { id: "cosmos", tr: "Kozmik Uzay", en: "Cosmic Space", price: 250 },
+      { id: "emerald", tr: "Zümrüt Matris", en: "Emerald Matrix", price: 350 },
+      { id: "obsidian", tr: "Gece Siyahı", en: "Obsidian Dark", price: 500 }
+    ];
+
+    const TILES = [
+      { id: "organic", tr: "Organik Taş", en: "Organic Pebble", price: 0 },
+      { id: "circle", tr: "Klasik Daire", en: "Classic Circle", price: 120 },
+      { id: "neon", tr: "Neon Halka", en: "Neon Ring", price: 220 },
+      { id: "square", tr: "Modern Kare", en: "Modern Square", price: 300 }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: "first_win", tr: "İlk Zafer", en: "First Victory", descTr: "1. seviyeyi tamamla", descEn: "Complete level 1", reward: 30, check: s => s.maxLevel > 1 },
+      { id: "combo_10", tr: "Hız Makinesi", en: "Speed Machine", descTr: "x10 kombo yap", descEn: "Reach x10 combo", reward: 50, check: s => s.bestCombo >= 10 },
+      { id: "flawless_5", tr: "Keskin Göz", en: "Sharp Eye", descTr: "5 bölümü hatasız bitir", descEn: "5 flawless levels", reward: 75, check: s => s.flawlessWins >= 5 },
+      { id: "lvl_25", tr: "Çark Ustası", en: "Wheel Master", descTr: "25. seviyeye ulaş", descEn: "Reach level 25", reward: 100, check: s => s.maxLevel >= 25 },
+      { id: "lvl_100", tr: "Zihin Efsanesi", en: "Mind Legend", descTr: "100. seviyeye ulaş", descEn: "Reach level 100", reward: 200, check: s => s.maxLevel >= 100 },
+      { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 80, check: s => s.endlessBest >= 30 },
+      { id: "daily_1", tr: "Günün Şampiyonu", en: "Daily Champ", descTr: "1 Günlük Meydan Okuma bitir", descEn: "Complete 1 Daily Challenge", reward: 60, check: s => s.dailyStreak >= 1 },
+      { id: "fast_react", tr: "Şimşek Tepki", en: "Lightning Reflex", descTr: "100 doğru dokunuşa ulaş", descEn: "Reach 100 correct taps", reward: 60, check: s => s.totalCorrect >= 100 }
+    ];
+
+    const defaultSave = {
+      level: parseInt(localStorage.getItem("zh_level") || "1", 10) || 1,
+      maxLevel: parseInt(localStorage.getItem("zh_level") || "1", 10) || 1,
+      coins: 100,
+      stars: {},
+      theme: "cyber",
+      tile: "organic",
+      ownedThemes: ["cyber"],
+      ownedTiles: ["organic"],
+      lang: (navigator.language || "tr").startsWith("en") ? "en" : "tr",
+      soundOn: true,
+      testUnlocked: false,
+      guideSeen: false,
+      endlessBest: 0,
+      dailyLastDate: "",
+      dailyStreak: 0,
+      totalCorrect: 0,
+      totalWrong: 0,
+      totalReactionMs: 0,
+      bestCombo: 0,
+      flawlessWins: 0,
+      claimedAch: []
+    };
+
+    let save = Object.assign({}, defaultSave, JSON.parse(localStorage.getItem("zh_save_v2") || "{}"));
+    function persist() {
+      localStorage.setItem("zh_save_v2", JSON.stringify(save));
+      localStorage.setItem("zh_level", String(save.level));
+      document.getElementById("coinText").textContent = save.coins;
+    }
+
+    let gameMode = "campaign";
+    let timeLeft = 45, maxTime = 45, timerInterval = null, rafId = null;
+    let angle = 0, spinDir = 1, rotSpeed = 0.25;
+    let freezeUntil = 0, slowUntil = 0;
+    let errors = 0, score = 0, combo = 0, sequence = [], seqIndex = 0, isGameOver = false;
+    let endlessCount = 0, roundsPlayed = 0, lastTapTs = 0, currentCfg = null, guideStep = 1;
+
+    const arena = document.getElementById("arena"), arenaWrap = document.getElementById("arenaWrap");
+    const ringFg = document.getElementById("ringFg"), timerText = document.getElementById("timerText");
+    const lvlText = document.getElementById("lvlText"), modeLabel = document.getElementById("modeLabel");
+    const scoreText = document.getElementById("scoreText"), errText = document.getElementById("errText");
+    const targetText = document.getElementById("targetText"), modeTag = document.getElementById("modeTag");
+    const comboBadge = document.getElementById("comboBadge");
+
+    function t(key) { return (I18N[save.lang] && I18N[save.lang][key]) || I18N.tr[key] || key; }
+
+    function applyVisualPrefs() {
+      document.body.className = `theme-${save.theme} tile-${save.tile}`;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.getElementById("soundToggleBtn").textContent = (save.soundOn ? "🔊 " : "🔇 ") + (save.lang === "tr" ? `Ses: ${save.soundOn ? "Açık" : "Kapalı"}` : `Sound: ${save.soundOn ? "On" : "Off"}`);
+      document.getElementById("langToggleBtn").textContent = `🌐 ${save.lang === "tr" ? "Dil: Türkçe" : "Language: English"}`;
+      document.getElementById("unlockTestBtn").textContent = save.lang === "tr" ? `🔓 Test Kilidi: ${save.testUnlocked ? "Açık" : "Kapalı"}` : `🔓 Test Unlock: ${save.testUnlocked ? "On" : "Off"}`;
+      document.getElementById("freeCoinAdBtn").textContent = t("freeCoinsAd");
+      document.getElementById("rewardBtn").textContent = t("rewardAddTime");
+      document.getElementById("modalShareBtn").textContent = t("shareScore");
+      document.getElementById("retryBtn").textContent = t("playAgain");
+      document.getElementById("coinText").textContent = save.coins;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    let audioCtx = null;
+    function playTone(freq, duration = 0.08, type = "sine") {
+      if (!save.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function spawnParticles(el, color) {
+      const rect = el.getBoundingClientRect(), wrapRect = arenaWrap.getBoundingClientRect();
+      const cx = rect.left - wrapRect.left + rect.width / 2;
+      const cy = rect.top - wrapRect.top + rect.height / 2;
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = cx + "px"; p.style.top = cy + "px";
+        p.style.background = color;
+        const a = (Math.PI * 2 * i) / 8, d = 22 + Math.random() * 18;
+        p.style.setProperty("--dx", Math.cos(a) * d + "px");
+        p.style.setProperty("--dy", Math.sin(a) * d + "px");
+        arenaWrap.appendChild(p);
+        setTimeout(() => p.remove(), 460);
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function seededRandom(seedStr) {
+      let h = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return () => { h += 0x6D2B79F5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    }
+
+    function getLevelConfig(lvl) {
+      const ch = CHAPTERS.find(c => lvl >= c.start && lvl <= c.end) || CHAPTERS[0];
+      const count = Math.min(46, 10 + Math.floor(lvl * 0.13));
+      const reverseWind = ch.id === 2 || ch.id === 6 || ch.id === 7;
+      const reverseSeq = ch.id === 3 || (ch.id === 7 && lvl % 2 === 0);
+      const tilt = ch.id >= 3;
+      const step2 = ch.id === 4;
+      const traps = ch.id >= 5 ? Math.min(6, 2 + Math.floor((lvl - 145) / 25)) : 0;
+      const ghost = ch.id === 6 || ch.id === 7;
+      const hideTarget = ch.id === 7;
+      const speed = Math.min(1.15, 0.22 + lvl * 0.003);
+      const baseTime = Math.max(28, Math.round(count * 1.25 - lvl * 0.025));
+      const chName = save.lang === "tr" ? ch.tr : ch.en;
+      return {
+        ch, count, reverseWind, reverseSeq, tilt, step2, traps, ghost, hideTarget, speed, baseTime,
+        tag: `${save.lang === "tr" ? "Bölüm" : "Ch."} ${ch.id} • ${chName}`
+      };
+    }
+
+    function generatePositions(total, rng = Math.random) {
+      const pts = [], radiusLimit = 39.5, minDist = total > 34 ? 11.2 : total > 22 ? 12.8 : 15.2;
+      let attempts = 0;
+      while (pts.length < total && attempts < 5000) {
+        attempts++;
+        const r = Math.sqrt(rng()) * radiusLimit, theta = rng() * Math.PI * 2;
+        const x = 50 + r * Math.cos(theta), y = 50 + r * Math.sin(theta);
+        if (pts.every(p => Math.hypot(p.x - x, p.y - y) >= minDist)) pts.push({ x, y });
+      }
+      return pts;
+    }
+
+    function startLoop() {
+      cancelAnimationFrame(rafId);
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(40, now - last) / 16.67;
+        last = now;
+        if (!isGameOver) {
+          const isFrozen = now < freezeUntil;
+          const isSlow = now < slowUntil;
+          arena.classList.toggle("frozen", isFrozen);
+          timerText.classList.toggle("frozen", isFrozen);
+          if (!isFrozen) {
+            const mult = isSlow ? 0.3 : 1;
+            angle = (angle + rotSpeed * spinDir * mult * dt + 360) % 360;
+            arena.style.transform = `rotate(${angle}deg)`;
+            const cells = arena.children;
+            for (let i = 0; i < cells.length; i++) {
+              const c = cells[i];
+              const baseRot = parseFloat(c.dataset.rot || "0");
+              c.style.transform = `translate(-50%, -50%) rotate(${baseRot - angle}deg)`;
+            }
+          }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function buildBoard(cfg, rng = Math.random) {
+      arena.innerHTML = "";
+      sequence = [];
+      if (cfg.step2) {
+        const startOdd = (save.level % 2 === 1) ? 1 : 2;
+        for (let i = 0; i < cfg.count; i++) sequence.push(startOdd + i * 2);
+      } else {
+        for (let i = 0; i < cfg.count; i++) sequence.push(i + 1);
+      }
+      if (cfg.reverseSeq) sequence.reverse();
+      seqIndex = 0;
+      const allItems = sequence.map(n => ({ val: n, trap: false }));
+      const maxVal = Math.max(...sequence);
+      for (let i = 0; i < cfg.traps; i++) allItems.push({ val: maxVal + i + 2, trap: true });
+      for (let i = allItems.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [allItems[i], allItems[j]] = [allItems[j], allItems[i]];
+      }
+      const coords = generatePositions(allItems.length, rng);
+      const cellSize = allItems.length > 34 ? 31 : allItems.length > 22 ? 37 : 43;
+      allItems.forEach((item, idx) => {
+        if (!coords[idx]) return;
+        const el = document.createElement("div");
+        el.className = "cell" + (cfg.ghost && rng() > 0.45 ? " ghost" : "");
+        el.style.left = coords[idx].x + "%"; el.style.top = coords[idx].y + "%";
+        el.style.width = cellSize + "px"; el.style.height = cellSize + "px";
+        el.style.fontSize = Math.floor(cellSize * 0.43) + "px";
+        const baseRot = cfg.tilt ? (Math.floor(rng() * 4) * 90) : 0;
+        el.dataset.rot = baseRot;
+        el.dataset.val = item.val;
+        el.dataset.trap = item.trap ? "1" : "0";
+        el.style.transform = `translate(-50%, -50%) rotate(${baseRot - angle}deg)`;
+        el.textContent = item.val;
+        el.addEventListener("pointerdown", (e) => { e.preventDefault(); handleTap(el, item); });
+        arena.appendChild(el);
+      });
+      updateTargetUI();
+    }
+
+    function startGame(mode = gameMode, lvl = save.level) {
+      closeModals();
+      clearInterval(timerInterval);
+      gameMode = mode;
+      isGameOver = false; errors = 0; score = 0; combo = 0; angle = 0; spinDir = 1;
+      freezeUntil = 0; slowUntil = 0; lastTapTs = performance.now();
+      scoreText.textContent = "0"; errText.textContent = "0";
+      comboBadge.classList.remove("show");
+
+      let rng = Math.random;
+      if (mode === "campaign") {
+        save.level = lvl; persist();
+        currentCfg = getLevelConfig(lvl);
+        modeLabel.textContent = t("campaignMode");
+        lvlText.textContent = `${t("level")} ${lvl} / 300`;
+        modeTag.textContent = currentCfg.tag;
+        timeLeft = maxTime = currentCfg.baseTime;
+        rotSpeed = currentCfg.speed;
+      } else if (mode === "endless") {
+        endlessCount = 0;
+        currentCfg = { count: 16, reverseWind: true, reverseSeq: false, tilt: false, step2: false, traps: 2, ghost: false, hideTarget: false, speed: 0.35 };
+        modeLabel.textContent = t("endlessMode");
+        lvlText.textContent = `${save.lang === "tr" ? "Rekor" : "Best"}: ${save.endlessBest}`;
+        modeTag.textContent = save.lang === "tr" ? "Her doğru +1.2 Sn • Hayatta Kal" : "+1.2s per tap • Survive";
+        timeLeft = maxTime = 20;
+        rotSpeed = 0.35;
+      } else {
+        const today = getTodayStr();
+        rng = seededRandom("ZH_DAILY_" + today);
+        currentCfg = { count: 24, reverseWind: true, reverseSeq: rng() > 0.5, tilt: true, step2: false, traps: 4, ghost: true, hideTarget: false, speed: 0.55 };
+        modeLabel.textContent = t("dailyMode");
+        lvlText.textContent = today;
+        modeTag.textContent = save.lang === "tr" ? `Günlük Parkur • Seri: ${save.dailyStreak} 🔥` : `Daily Run • Streak: ${save.dailyStreak} 🔥`;
+        timeLeft = maxTime = 42;
+        rotSpeed = currentCfg.speed;
+      }
+
+      buildBoard(currentCfg, rng);
+      updateTimerUI();
+      startLoop();
+
+      timerInterval = setInterval(() => {
+        if (isGameOver || performance.now() < freezeUntil) return;
+        timeLeft = Math.max(0, +(timeLeft - 0.5).toFixed(1));
+        updateTimerUI();
+        if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Süre doldu! +30 sn ile devam edebilirsin." : "Time's up! Continue with +30s.");
+      }, 500);
+    }
+
+    function updateTimerUI() {
+      const sec = Math.ceil(Math.max(0, timeLeft));
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      timerText.textContent = `${m}:${s}`;
+      const ratio = Math.max(0, Math.min(1, timeLeft / maxTime));
+      ringFg.style.strokeDashoffset = 351.86 * (1 - ratio);
+      ringFg.style.stroke = ratio < 0.25 ? "#f43f5e" : ratio < 0.5 ? "#fbbf24" : "var(--accent)";
+    }
+
+    function updateTargetUI() {
+      targetText.textContent = currentCfg.hideTarget ? "?" : sequence[seqIndex];
+    }
+
+    function handleTap(el, item) {
+      if (isGameOver) return;
+      const now = performance.now();
+      if (!item.trap && item.val === sequence[seqIndex]) {
+        const react = Math.min(3500, Math.max(120, now - lastTapTs));
+        lastTapTs = now;
+        save.totalCorrect++; save.totalReactionMs += react;
+        el.classList.remove("hint-glow", "ghost");
+        el.classList.add("done");
+        spawnParticles(el, "#38bdf8");
+        combo++;
+        if (combo > save.bestCombo) save.bestCombo = combo;
+        const mult = combo >= 10 ? 5 : combo >= 6 ? 3 : combo >= 3 ? 2 : 1;
+        score += 10 * mult;
+        scoreText.textContent = score;
+        if (mult > 1) { comboBadge.textContent = `x${mult}`; comboBadge.classList.add("show"); }
+        playTone(480 + Math.min(seqIndex, 25) * 18, 0.07, "triangle");
+        if (currentCfg.reverseWind && (seqIndex + 1) % 4 === 0) spinDir *= -1;
+        seqIndex++;
+
+        if (gameMode === "endless") {
+          endlessCount++;
+          timeLeft = Math.min(maxTime, +(timeLeft + 1.2).toFixed(1));
+          if (endlessCount > save.endlessBest) save.endlessBest = endlessCount;
+          lvlText.textContent = `${save.lang === "tr" ? "Skor" : "Count"}: ${endlessCount} (${save.endlessBest})`;
+          updateTimerUI();
+          if (seqIndex >= sequence.length) {
+            rotSpeed = Math.min(1.3, rotSpeed + 0.08);
+            buildBoard(currentCfg);
+            showToast(save.lang === "tr" ? "🔥 Yeni dalga! Hız arttı!" : "🔥 Next wave! Speed up!");
+            return;
+          }
+        }
+
+        if (seqIndex >= sequence.length) {
+          endGame(true);
+        } else {
+          updateTargetUI();
+        }
+      } else {
+        errors++; save.totalWrong++; combo = 0;
+        comboBadge.classList.remove("show");
+        errText.textContent = errors;
+        timeLeft = Math.max(0, +(timeLeft - 2).toFixed(1));
+        updateTimerUI();
+        el.classList.add("wrong");
+        document.body.classList.add("shake");
+        playTone(150, 0.16, "sawtooth");
+        if (navigator.vibrate) navigator.vibrate(65);
+        setTimeout(() => { el.classList.remove("wrong"); document.body.classList.remove("shake"); }, 260);
+        if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Hata cezasıyla süre bitti!" : "Time ran out from mistake penalty!");
+      }
+      persist();
+    }
+
+    async function maybeShowInterstitial() {
+      roundsPlayed++;
+      if (roundsPlayed % 3 !== 0 || !ADMOB_CONFIG.interstitialId) return;
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+        try {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.prepareInterstitial({ adId: ADMOB_CONFIG.interstitialId });
+          await AdMob.showInterstitial();
+        } catch (e) {}
+      }
+    }
+
+    function endGame(won, failMsg) {
+      isGameOver = true;
+      clearInterval(timerInterval);
+      const starsRow = document.getElementById("starsRow");
+      const endTitle = document.getElementById("endTitle");
+      const endDesc = document.getElementById("endDesc");
+      const rewardBtn = document.getElementById("rewardBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (won) {
+        playTone(660, 0.12, "sine"); setTimeout(() => playTone(880, 0.22, "sine"), 110);
+        const stars = errors === 0 ? 3 : errors <= 2 ? 2 : 1;
+        if (errors === 0) save.flawlessWins++;
+        starsRow.textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+        let earnedCoins = stars * 10 + 10;
+        if (gameMode === "campaign") {
+          save.stars[save.level] = Math.max(save.stars[save.level] || 0, stars);
+          if (save.level < 300) {
+            save.level++;
+            if (save.level > save.maxLevel) save.maxLevel = save.level;
+          }
+          nextBtn.style.display = "block";
+          nextBtn.textContent = t("nextLevel");
+        } else if (gameMode === "daily") {
+          const today = getTodayStr();
+          if (save.dailyLastDate !== today) {
+            save.dailyLastDate = today; save.dailyStreak++; earnedCoins = 100;
+          } else { earnedCoins = 20; }
+          nextBtn.style.display = "none";
+        }
+        save.coins += earnedCoins;
+        persist();
+        endTitle.textContent = t("congrats");
+        endDesc.textContent = save.lang === "tr"
+          ? `Skor: ${score} • Kalan Süre: ${Math.ceil(timeLeft)} sn • +${earnedCoins} Altın 🪙`
+          : `Score: ${score} • Time Left: ${Math.ceil(timeLeft)}s • +${earnedCoins} Coins 🪙`;
+        rewardBtn.style.display = "none";
+      } else {
+        starsRow.textContent = gameMode === "endless" ? `🏆 ${endlessCount}` : "⏱️";
+        endTitle.textContent = gameMode === "endless" ? (save.lang === "tr" ? "Sonsuz Mod Bitti" : "Endless Run Over") : t("timeUp");
+        endDesc.textContent = gameMode === "endless"
+          ? (save.lang === "tr" ? `Toplam ${endlessCount} sayı buldun! Rekorun: ${save.endlessBest}` : `You found ${endlessCount} numbers! Best: ${save.endlessBest}`)
+          : (failMsg || t("timeUp"));
+        rewardBtn.style.display = "block";
+        nextBtn.style.display = "none";
+      }
+      document.getElementById("endModal").classList.add("open");
+      maybeShowInterstitial();
+    }
+
+    async function showRewardedAd(onReward) {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+        try {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.prepareRewardInterstitialAd({ adId: ADMOB_CONFIG.rewardedInterstitialId });
+          await AdMob.showRewardInterstitialAd();
+        } catch (err) {}
+      }
+      onReward();
+    }
+
+    function addExtraTime() {
+      showRewardedAd(() => {
+        closeModals();
+        isGameOver = false;
+        timeLeft += 30;
+        if (timeLeft > maxTime) maxTime = timeLeft;
+        updateTimerUI();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (isGameOver || performance.now() < freezeUntil) return;
+          timeLeft = Math.max(0, +(timeLeft - 0.5).toFixed(1));
+          updateTimerUI();
+          if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Süre tekrar doldu!" : "Time ran out again!");
+        }, 500);
+        showToast("+30 Sn ⏱️");
+      });
+    }
+
+    function spendCoins(cost) {
+      if (save.coins < cost) { showToast(t("notEnoughCoins")); return false; }
+      save.coins -= cost; persist(); return true;
+    }
+
+    document.getElementById("pwHint").addEventListener("click", () => {
+      if (isGameOver || !spendCoins(15)) return;
+      const targetVal = String(sequence[seqIndex]);
+      const el = [...arena.children].find(c => c.dataset.val === targetVal && c.dataset.trap === "0" && !c.classList.contains("done"));
+      if (el) {
+        el.classList.add("hint-glow");
+        playTone(720, 0.12, "sine");
+        setTimeout(() => el.classList.remove("hint-glow"), 2200);
+      }
+    });
+
+    document.getElementById("pwFreeze").addEventListener("click", () => {
+      if (isGameOver || !spendCoins(25)) return;
+      freezeUntil = performance.now() + 5000;
+      playTone(400, 0.2, "sine");
+      showToast(t("frozenMsg"));
+    });
+
+    document.getElementById("pwSlow").addEventListener("click", () => {
+      if (isGameOver || !spendCoins(20)) return;
+      slowUntil = performance.now() + 8000;
+      playTone(300, 0.18, "triangle");
+      showToast(t("slowMsg"));
+    });
+
+    document.getElementById("pwClear").addEventListener("click", () => {
+      if (isGameOver || !spendCoins(30)) return;
+      const traps = [...arena.children].filter(c => c.dataset.trap === "1" && !c.classList.contains("done"));
+      if (traps.length > 0) {
+        traps.forEach(tr => { spawnParticles(tr, "#f43f5e"); tr.remove(); });
+        playTone(240, 0.2, "sawtooth");
+        showToast(t("clearTrapsMsg"));
+      } else {
+        for (let k = 0; k < 2 && seqIndex < sequence.length; k++) {
+          const val = String(sequence[seqIndex]);
+          const el = [...arena.children].find(c => c.dataset.val === val && c.dataset.trap === "0" && !c.classList.contains("done"));
+          if (el) handleTap(el, { val: sequence[seqIndex], trap: false });
+        }
+        showToast(t("autoClearMsg"));
+      }
+    });
+
+    async function shareText(text) {
+      if (navigator.share) {
+        try { await navigator.share({ title: "Zihin Hızı", text }); return; } catch (e) {}
+      }
+      try { await navigator.clipboard.writeText(text); showToast(t("copied")); }
+      catch (e) { showToast(text); }
+    }
+
+    function getShareMessage() {
+      const avgMs = save.totalCorrect > 0 ? Math.round(save.totalReactionMs / save.totalCorrect) : 650;
+      const brainAge = Math.max(18, Math.min(60, Math.round(16 + (avgMs - 300) / 35)));
+      return save.lang === "tr"
+        ? `⚡ Zihin Hızı'nda Seviye ${save.maxLevel} oldum! Tahmini Zihin Yaşım: ${brainAge} (Tepki: ${avgMs} ms) • Sen geçebilir misin?`
+        : `⚡ I reached Level ${save.maxLevel} in Brain Speed! Estimated Brain Age: ${brainAge} (${avgMs} ms) • Can you beat me?`;
+    }
+
+    function closeModals() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")); }
+
+    function switchModeTab(tab) {
+      ["campaign", "endless", "daily"].forEach(k => document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab));
+      const box = document.getElementById("modesContent");
+      if (tab === "campaign") {
+        let html = "";
+        CHAPTERS.forEach(ch => {
+          const unlockedMax = save.testUnlocked ? 300 : save.maxLevel;
+          let chStars = 0;
+          for (let l = ch.start; l <= ch.end; l++) chStars += (save.stars[l] || 0);
+          html += `<div class="chapter-card">
+            <div class="chapter-top">
+              <div><div class="chapter-title">${save.lang === "tr" ? "Bölüm" : "Ch."} ${ch.id}: ${save.lang === "tr" ? ch.tr : ch.en}</div>
+              <div class="chapter-meta">${save.lang === "tr" ? ch.descTr : ch.descEn}</div></div>
+              <div style="color:var(--gold); font-size:12px; font-weight:800;">⭐ ${chStars}</div>
+            </div>
+            <div class="level-grid">`;
+          for (let l = ch.start; l <= Math.min(ch.end, ch.start + 9); l++) {
+            const locked = l > unlockedMax;
+            const cur = l === save.level;
+            html += `<button class="lvl-btn ${locked ? "locked" : ""} ${cur ? "current" : ""}" ${locked ? "disabled" : `onclick="startGame('campaign', ${l})"`}>${l}</button>`;
+          }
+          html += `</div></div>`;
+        });
+        box.innerHTML = html;
+      } else if (tab === "endless") {
+        box.innerHTML = `<div class="chapter-card" style="text-align:center;">
+          <h3>♾️ ${t("endlessMode")}</h3>
+          <p style="color:var(--muted); font-size:13px;">${save.lang === "tr" ? "20 saniye ile başla, her doğru sayıda +1.2 sn kazan! Çark her dalgada hızlanır." : "Start with 20s, gain +1.2s per tap! Wheel speeds up every wave."}</p>
+          <div style="font-size:20px; font-weight:900; color:var(--gold); margin:10px 0;">🏆 ${save.lang === "tr" ? "Rekorun" : "Best"}: ${save.endlessBest}</div>
+          <button class="btn-primary" onclick="startGame('endless')">${save.lang === "tr" ? "Sonsuz Modu Başlat" : "Start Endless Mode"}</button>
+        </div>`;
+      } else {
+        const doneToday = save.dailyLastDate === getTodayStr();
+        box.innerHTML = `<div class="chapter-card" style="text-align:center;">
+          <h3>📅 ${t("dailyMode")}</h3>
+          <p style="color:var(--muted); font-size:13px;">${save.lang === "tr" ? "Her gün tarihe özel zorlu parkur! İlk tamamlamada +100 Altın." : "Unique daily puzzle! Earn +100 Coins on first clear."}</p>
+          <div style="font-size:18px; font-weight:900; color:var(--accent); margin:10px 0;">🔥 ${save.lang === "tr" ? "Gün Serisi" : "Streak"}: ${save.dailyStreak} ${doneToday ? "✅" : ""}</div>
+          <button class="btn-primary" onclick="startGame('daily')">${save.lang === "tr" ? "Bugünün Parkurunu Oyna" : "Play Today's Run"}</button>
+        </div>`;
+      }
+    }
+
+    function renderShop() {
+      const box = document.getElementById("shopContent");
+      let html = `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:6px 0;">${save.lang === "tr" ? "ARENA TEMALARI" : "ARENA THEMES"}</div>`;
+      THEMES.forEach(th => {
+        const owned = save.ownedThemes.includes(th.id), eq = save.theme === th.id;
+        html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? th.tr : th.en}</strong></div>
+          <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipTheme('${th.id}', ${th.price})">
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${th.price} 🪙`}
+          </button></div>`;
+      });
+      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">${save.lang === "tr" ? "SAYI TAŞI STİLLERİ" : "NUMBER TILE STYLES"}</div>`;
+      TILES.forEach(tl => {
+        const owned = save.ownedTiles.includes(tl.id), eq = save.tile === tl.id;
+        html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? tl.tr : tl.en}</strong></div>
+          <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipTile('${tl.id}', ${tl.price})">
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${tl.price} 🪙`}
+          </button></div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    window.buyOrEquipTheme = (id, price) => {
+      if (!save.ownedThemes.includes(id)) {
+        if (!spendCoins(price)) return;
+        save.ownedThemes.push(id);
+      }
+      save.theme = id; persist(); applyVisualPrefs(); renderShop();
+    };
+    window.buyOrEquipTile = (id, price) => {
+      if (!save.ownedTiles.includes(id)) {
+        if (!spendCoins(price)) return;
+        save.ownedTiles.push(id);
+      }
+      save.tile = id; persist(); applyVisualPrefs(); renderShop();
+    };
+
+    function renderProfile() {
+      const avgMs = save.totalCorrect > 0 ? Math.round(save.totalReactionMs / save.totalCorrect) : 0;
+      const total = save.totalCorrect + save.totalWrong;
+      const acc = total > 0 ? Math.round((save.totalCorrect / total) * 100) : 100;
+      const brainAge = avgMs > 0 ? Math.max(18, Math.min(60, Math.round(16 + (avgMs - 300) / 35))) : "--";
+      const mindScore = Math.round(save.maxLevel * 12 + acc * 5 + (avgMs > 0 ? Math.max(0, 1000 - avgMs) : 0));
+
+      let html = `<div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">${brainAge}</div><div class="stat-lbl">${save.lang === "tr" ? "Zihin Yaşı" : "Brain Age"}</div></div>
+        <div class="stat-card"><div class="stat-num">${avgMs ? avgMs + " ms" : "--"}</div><div class="stat-lbl">${save.lang === "tr" ? "Tepki Hızı" : "Reaction"}</div></div>
+        <div class="stat-card"><div class="stat-num">%${acc}</div><div class="stat-lbl">${save.lang === "tr" ? "Doğruluk" : "Accuracy"}</div></div>
+        <div class="stat-card"><div class="stat-num">${mindScore}</div><div class="stat-lbl">${save.lang === "tr" ? "Zihin Skoru" : "Mind Score"}</div></div>
+      </div>
+      <button class="btn-share" onclick="shareText(getShareMessage())">📤 ${save.lang === "tr" ? "Karnemi Paylaş" : "Share My Report"}</button>
+      <div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">${save.lang === "tr" ? "BAŞARIMLAR" : "ACHIEVEMENTS"}</div>`;
+
+      ACHIEVEMENTS.forEach(a => {
+        const done = a.check(save), claimed = save.claimedAch.includes(a.id);
+        html += `<div class="ach-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div><div style="font-size:13px; font-weight:800;">${done ? "🏅" : "🔒"} ${save.lang === "tr" ? a.tr : a.en}</div>
+          <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? a.descTr : a.descEn}</div></div>
+          ${claimed ? `<span style="color:var(--success); font-size:12px; font-weight:800;">✓</span>`
+            : done ? `<button class="shop-btn" onclick="claimAch('${a.id}', ${a.reward})">+${a.reward} 🪙</button>`
+            : `<span style="color:var(--muted); font-size:11px;">+${a.reward} 🪙</span>`}
+        </div>`;
+      });
+      document.getElementById("profileContent").innerHTML = html;
+    }
+
+    window.claimAch = (id, reward) => {
+      if (save.claimedAch.includes(id)) return;
+      save.claimedAch.push(id); save.coins += reward; persist(); renderProfile();
+      showToast(`+${reward} 🪙`);
+    };
+
+    function openGuide() {
+      guideStep = 1;
+      document.getElementById("guideTitle").textContent = t("guide1Title");
+      document.getElementById("guideDesc").textContent = t("guide1Desc");
+      document.getElementById("guideNextBtn").textContent = t("guideNext");
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    document.getElementById("guideNextBtn").addEventListener("click", () => {
+      if (guideStep === 1) {
+        guideStep = 2;
+        document.getElementById("guideTitle").textContent = t("guide2Title");
+        document.getElementById("guideDesc").textContent = t("guide2Desc");
+        document.getElementById("guideNextBtn").textContent = t("guideStart");
+      } else {
+        save.guideSeen = true; persist(); closeModals();
+      }
+    });
+
+    document.getElementById("modesBtn").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
+    document.getElementById("shopBtn").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
+    document.getElementById("profileBtn").addEventListener("click", () => { renderProfile(); document.getElementById("profileModal").classList.add("open"); });
+    document.getElementById("settingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
+    document.getElementById("guideBtn").addEventListener("click", () => { closeModals(); openGuide(); });
+    document.getElementById("soundToggleBtn").addEventListener("click", () => { save.soundOn = !save.soundOn; persist(); applyVisualPrefs(); });
+    document.getElementById("langToggleBtn").addEventListener("click", () => { save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs(); startGame(gameMode, save.level); });
+    document.getElementById("unlockTestBtn").addEventListener("click", () => { save.testUnlocked = !save.testUnlocked; persist(); applyVisualPrefs(); });
+    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 50; persist(); showToast("+50 🪙"); }); });
+
+    document.getElementById("rewardBtn").addEventListener("click", addExtraTime);
+    document.getElementById("skipBtn").addEventListener("click", () => { if (!isGameOver) addExtraTime(); });
+    document.getElementById("nextBtn").addEventListener("click", () => startGame("campaign", save.level));
+    document.getElementById("retryBtn").addEventListener("click", () => startGame(gameMode, save.level));
+    document.getElementById("restartBtn").addEventListener("click", () => startGame(gameMode, save.level));
+    document.getElementById("shareBtn").addEventListener("click", () => shareText(getShareMessage()));
+    document.getElementById("modalShareBtn").addEventListener("click", () => shareText(getShareMessage()));
+
+    document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturestart", e => e.preventDefault());
+
+    applyVisualPrefs();
+    startGame("campaign", save.level);
+    if (!save.guideSeen) openGuide();
+  </script>
+</body>
+</html>
