@@ -47,7 +47,8 @@
     body.tile-square { --cell-radius: 12px; }
     body.tile-neon { --cell-bg: #0f172a; --cell-text: var(--accent); --cell-radius: 50%; }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.arena, .cell { touch-action: none; }
     body {
       margin: 0;
       background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 72%);
