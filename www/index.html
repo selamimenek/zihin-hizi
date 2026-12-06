@@ -1,0 +1,345 @@
+New-Item -ItemType Directory -Force -Path "www" | Out-Null; @'
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Zihin Hızı</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #151c2e;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #172038 0%, var(--bg) 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      gap: 8px;
+    }
+    .badge {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .badge span { color: var(--accent); }
+    .timer {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fb7185;
+      letter-spacing: 1px;
+    }
+    .target-box { text-align: center; margin: 6px 0; }
+    .target-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .target-num { font-size: 30px; font-weight: 900; color: var(--accent); }
+    .mode-tag {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+    }
+    .arena-wrap {
+      position: relative;
+      width: min(88vw, 370px);
+      height: min(88vw, 370px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,41,59,0.9) 0%, rgba(15,23,42,0.98) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.12), inset 0 0 25px rgba(0,0,0,0.6);
+      transition: transform 0.1s linear;
+    }
+    .cell {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 900;
+      border-radius: 38% 62% 55% 45% / 48% 42% 58% 52%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+    }
+    .cell:active { transform: translate(-50%, -50%) scale(0.88); }
+    .cell.done { background: rgba(16, 185, 129, 0.22); color: rgba(255,255,255,0.25); box-shadow: none; pointer-events: none; }
+    .cell.wrong { background: var(--danger) !important; color: #fff !important; }
+    .bottom-controls {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      gap: 8px;
+    }
+    .btn-mini {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 10, 19, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+    }
+    .modal-card h2 { margin: 0 0 8px; font-size: 22px; }
+    .modal-card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .btn-primary, .btn-reward, .btn-secondary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090d16; }
+    .btn-reward { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="badge">Seviye <span id="lvlText">1</span> / 250</div>
+    <div class="timer" id="timerText">00:45</div>
+    <div class="badge">Hata <span id="errText">0</span></div>
+  </div>
+  <div class="target-box">
+    <div class="target-label">Sıradaki Sayı</div>
+    <div class="target-num" id="targetText">1</div>
+    <div class="mode-tag" id="modeTag">Klasik Odak</div>
+  </div>
+  <div class="arena-wrap"><div class="arena" id="arena"></div></div>
+  <div class="bottom-controls">
+    <button class="btn-mini" id="soundBtn">Ses: Açık</button>
+    <button class="btn-mini" id="restartBtn">Yeniden Başlat</button>
+    <button class="btn-mini" id="skipBtn">+15 Sn (Reklam)</button>
+  </div>
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h2 id="modalTitle">Seviye Tamamlandı!</h2>
+      <p id="modalDesc">Harika dikkat ve hız.</p>
+      <button class="btn-reward" id="rewardBtn" style="display:none;">Reklam İzle (+15 Sn Devam Et)</button>
+      <button class="btn-primary" id="nextBtn">Sonraki Seviye</button>
+      <button class="btn-secondary" id="retryBtn">Tekrar Oyna</button>
+    </div>
+  </div>
+  <script>
+    const ADMOB_CONFIG = {
+      appId: "ca-app-pub-9534578573629234~3082979702",
+      rewardedInterstitialId: "ca-app-pub-9534578573629234/2514848545"
+    };
+    let currentLevel = parseInt(localStorage.getItem("zh_level") || "1", 10);
+    if (currentLevel < 1 || currentLevel > 250) currentLevel = 1;
+    let soundOn = true, timeLeft = 45, timerInterval = null, rotInterval = null, angle = 0, errors = 0, sequence = [], seqIndex = 0, isGameOver = false;
+    const arena = document.getElementById("arena"), lvlText = document.getElementById("lvlText"), timerText = document.getElementById("timerText"), errText = document.getElementById("errText"), targetText = document.getElementById("targetText"), modeTag = document.getElementById("modeTag"), modal = document.getElementById("modal"), modalTitle = document.getElementById("modalTitle"), modalDesc = document.getElementById("modalDesc"), rewardBtn = document.getElementById("rewardBtn"), nextBtn = document.getElementById("nextBtn"), retryBtn = document.getElementById("retryBtn");
+
+    function playTone(freq, duration = 0.08, type = "sine") {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function getLevelConfig(lvl) {
+      const count = Math.min(50, 12 + Math.floor(lvl * 0.16));
+      const reverse = lvl >= 76 && lvl % 2 === 0;
+      const rotSpeed = lvl < 26 ? 0 : Math.min(1.4, (lvl - 25) * 0.006);
+      const tilt = lvl >= 76;
+      const traps = lvl >= 141 ? Math.min(6, Math.floor((lvl - 130) / 18)) : 0;
+      const hideTarget = lvl >= 201;
+      const baseTime = Math.max(28, Math.round(count * 1.15 - lvl * 0.03));
+      let modeName = hideTarget ? "Büyük Final • Kör Odak" : traps > 0 ? "Tuzak + Dönen Çark" : reverse ? "Ters Sayma + Eğik Rakam" : rotSpeed > 0 ? "Dönen Arena" : "Klasik Odak";
+      return { count, reverse, rotSpeed, tilt, traps, hideTarget, baseTime, modeName };
+    }
+
+    function generatePositions(total) {
+      const pts = [], radiusLimit = 40, minDist = total > 35 ? 10.8 : total > 22 ? 12.5 : 15;
+      let attempts = 0;
+      while (pts.length < total && attempts < 4000) {
+        attempts++;
+        const r = Math.sqrt(Math.random()) * radiusLimit, theta = Math.random() * Math.PI * 2;
+        const x = 50 + r * Math.cos(theta), y = 50 + r * Math.sin(theta);
+        if (pts.every(p => Math.hypot(p.x - x, p.y - y) >= minDist)) pts.push({ x, y });
+      }
+      return pts;
+    }
+
+    function startLevel(lvl) {
+      clearInterval(timerInterval); clearInterval(rotInterval);
+      modal.classList.remove("open");
+      isGameOver = false; errors = 0; angle = 0;
+      arena.style.transform = "rotate(0deg)"; arena.innerHTML = "";
+      const cfg = getLevelConfig(lvl);
+      lvlText.textContent = lvl; errText.textContent = "0"; modeTag.textContent = cfg.modeName;
+      timeLeft = cfg.baseTime; updateTimerUI();
+      sequence = Array.from({ length: cfg.count }, (_, i) => i + 1);
+      if (cfg.reverse) sequence.reverse();
+      seqIndex = 0; updateTargetUI(cfg);
+      const allItems = sequence.map(n => ({ val: n, trap: false }));
+      for (let t = 0; t < cfg.traps; t++) allItems.push({ val: cfg.count + t + 1, trap: true });
+      allItems.sort(() => Math.random() - 0.5);
+      const coords = generatePositions(allItems.length);
+      const cellSize = allItems.length > 36 ? 32 : allItems.length > 24 ? 38 : 44;
+      allItems.forEach((item, idx) => {
+        if (!coords[idx]) return;
+        const el = document.createElement("div");
+        el.className = "cell";
+        el.style.left = coords[idx].x + "%"; el.style.top = coords[idx].y + "%";
+        el.style.width = cellSize + "px"; el.style.height = cellSize + "px";
+        el.style.fontSize = Math.floor(cellSize * 0.42) + "px";
+        const baseRot = cfg.tilt ? (Math.floor(Math.random() * 4) * 90) : 0;
+        el.dataset.rot = baseRot;
+        el.style.transform = `translate(-50%, -50%) rotate(${baseRot}deg)`;
+        el.textContent = item.val;
+        el.addEventListener("pointerdown", () => handleTap(el, item, cfg));
+        arena.appendChild(el);
+      });
+      timerInterval = setInterval(() => {
+        if (!isGameOver && --timeLeft <= 0) endGame(false, "Süre doldu! Ödüllü reklam ile +15 saniye kazanabilirsin.");
+        updateTimerUI();
+      }, 1000);
+      if (cfg.rotSpeed > 0) {
+        rotInterval = setInterval(() => {
+          if (isGameOver) return;
+          angle = (angle + cfg.rotSpeed) % 360;
+          arena.style.transform = `rotate(${angle}deg)`;
+          document.querySelectorAll(".cell").forEach(c => {
+            c.style.transform = `translate(-50%, -50%) rotate(${parseFloat(c.dataset.rot || "0") - angle}deg)`;
+          });
+        }, 30);
+      }
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+      timerText.textContent = `${m}:${s}`;
+    }
+
+    function updateTargetUI(cfg) { targetText.textContent = cfg.hideTarget ? "?" : sequence[seqIndex]; }
+
+    function handleTap(el, item, cfg) {
+      if (isGameOver) return;
+      if (!item.trap && item.val === sequence[seqIndex]) {
+        el.classList.add("done");
+        playTone(520 + seqIndex * 14, 0.07, "triangle");
+        if (++seqIndex >= sequence.length) endGame(true, `Seviye ${currentLevel} tamamlandı! Kalan süre: ${timeLeft} sn.`);
+        else updateTargetUI(cfg);
+      } else {
+        errors++; errText.textContent = errors;
+        timeLeft = Math.max(0, timeLeft - 2); updateTimerUI();
+        el.classList.add("wrong");
+        playTone(150, 0.16, "sawtooth");
+        if (navigator.vibrate) navigator.vibrate(70);
+        setTimeout(() => el.classList.remove("wrong"), 260);
+        if (timeLeft <= 0) endGame(false, "Hata cezasıyla süre bitti!");
+      }
+    }
+
+    function endGame(won, message) {
+      isGameOver = true; clearInterval(timerInterval); clearInterval(rotInterval);
+      modalTitle.textContent = won ? "Tebrikler!" : "Süre Bitti";
+      modalDesc.textContent = message;
+      rewardBtn.style.display = won ? "none" : "block";
+      nextBtn.style.display = won ? "block" : "none";
+      if (won) {
+        playTone(740, 0.25, "sine");
+        if (currentLevel < 250) { currentLevel++; localStorage.setItem("zh_level", String(currentLevel)); }
+      }
+      modal.classList.add("open");
+    }
+
+    async function showRewardedAdAndAddTime() {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+        try {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.prepareRewardInterstitialAd({ adId: ADMOB_CONFIG.rewardedInterstitialId });
+          await AdMob.showRewardInterstitialAd();
+        } catch (err) {}
+      }
+      modal.classList.remove("open"); isGameOver = false; timeLeft += 15; updateTimerUI();
+      const cfg = getLevelConfig(currentLevel);
+      timerInterval = setInterval(() => { if (!isGameOver && --timeLeft <= 0) endGame(false, "Süre tekrar doldu!"); updateTimerUI(); }, 1000);
+      if (cfg.rotSpeed > 0) rotInterval = setInterval(() => { if (!isGameOver) { angle = (angle + cfg.rotSpeed) % 360; arena.style.transform = `rotate(${angle}deg)`; } }, 30);
+    }
+
+    rewardBtn.addEventListener("click", showRewardedAdAndAddTime);
+    document.getElementById("skipBtn").addEventListener("click", () => { if (!isGameOver) showRewardedAdAndAddTime(); });
+    nextBtn.addEventListener("click", () => startLevel(currentLevel));
+    retryBtn.addEventListener("click", () => startLevel(currentLevel));
+    document.getElementById("restartBtn").addEventListener("click", () => startLevel(currentLevel));
+    document.getElementById("soundBtn").addEventListener("click", (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "Ses: Açık" : "Ses: Kapalı"; });
+    startLevel(currentLevel);
+  </script>
+</body>
+</html>
+'@ | Set-Content -Path "www\index.html" -Encoding UTF8
