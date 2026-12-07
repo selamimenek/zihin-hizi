@@ -13,6 +13,27 @@ workflows:
           rm -rf node_modules
           npm install
           npx cap sync ios
+      - name: Generate iOS App Icon and Splash Screen
+        script: |
+          ICON_SRC=""
+          for f in icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
+            if [ -f "$f" ]; then
+              ICON_SRC="$f"
+              break
+            fi
+          done
+          if [ -n "$ICON_SRC" ]; then
+            mkdir -p assets
+            sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
+            cp assets/icon-only.png assets/logo.png
+            npx -y @capacitor/assets generate --ios \
+              --iconBackgroundColor '#070b14' \
+              --iconBackgroundColorDark '#070b14' \
+              --splashBackgroundColor '#070b14' \
+              --splashBackgroundColorDark '#070b14'
+          else
+            echo "Uyari: icon.png bulunamadi."
+          fi
       - name: Build iOS archive without signing
         script: |
           if [ -d "ios/App/App.xcworkspace" ]; then
