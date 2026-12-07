@@ -70,6 +70,89 @@
       75% { transform: translateX(6px); }
     }
 
+    /* ANA EKRAN */
+    .home-screen {
+      position: fixed; inset: 0; z-index: 40;
+      background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 20px) 18px;
+    }
+    .home-screen.hidden { display: none; }
+    .home-top {
+      width: 100%; max-width: 420px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .home-hero {
+      width: 100%; max-width: 390px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .home-logo-ring {
+      width: 108px; height: 108px; border-radius: 50%;
+      background: var(--arena-bg); border: 3px solid var(--accent);
+      box-shadow: 0 0 38px rgba(56,189,248,0.35), inset 0 0 22px rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 46px; margin-bottom: 4px;
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .home-title {
+      margin: 0; font-size: 32px; font-weight: 900; letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff 20%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .home-sub {
+      margin: 0; font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.4;
+    }
+    .home-stats-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      width: 100%; margin: 6px 0 8px;
+    }
+    .home-stat {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 10px 6px; text-align: center;
+    }
+    .home-stat-val { font-size: 16px; font-weight: 900; color: var(--accent); }
+    .home-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .home-actions {
+      width: 100%; max-width: 390px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .btn-play-main {
+      width: 100%; padding: 16px; border-radius: 16px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #090d16; font-size: 17px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(56,189,248,0.35);
+    }
+    .btn-play-main:active { transform: scale(0.98); }
+    .home-mode-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .btn-home-mode {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text); border-radius: 14px; padding: 12px 8px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-home-diag {
+      width: 100%; padding: 12px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(249,115,22,0.22));
+      border: 1px solid rgba(251,191,36,0.45); color: #fde68a;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .home-bottom-nav {
+      width: 100%; max-width: 390px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .home-nav-btn {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.09);
+      color: var(--text); border-radius: 14px; padding: 10px 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .home-nav-btn span:first-child { font-size: 18px; }
+
+    /* OYUN EKRANI */
     .header-row {
       width: 100%; max-width: 440px;
       display: flex; justify-content: space-between; align-items: center; gap: 5px;
@@ -336,8 +419,60 @@
 </head>
 <body>
 
+  <!-- ANA EKRAN -->
+  <div class="home-screen" id="homeScreen">
+    <div class="home-top">
+      <button class="coin-pill" id="homeShopPill">🪙 <span id="homeCoinText">100</span></button>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="homeLangBtn">🌐 TR</button>
+        <button class="icon-btn" id="homeSettingsBtn">⚙️</button>
+      </div>
+    </div>
+
+    <div class="home-hero">
+      <div class="home-logo-ring">⚡</div>
+      <h1 class="home-title" id="homeTitle">ZİHİN HIZI</h1>
+      <p class="home-sub" id="homeSub">Dönen çarkta görsel hızını, odaklanmanı ve reflekslerini test et.</p>
+
+      <div class="home-stats-strip">
+        <div class="home-stat">
+          <div class="home-stat-val" id="homeLvlStat">1 / 300</div>
+          <div class="home-stat-lbl" data-i18n="level">Seviye</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-val" id="homeAgeStat">--</div>
+          <div class="home-stat-lbl" id="homeAgeLbl">Zihin Yaşı</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-val" id="homeStreakStat">0 🔥</div>
+          <div class="home-stat-lbl" id="homeStreakLbl">Seri</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-actions">
+      <button class="btn-play-main" id="homePlayBtn">▶ OYNA (Seviye 1)</button>
+      <button class="btn-home-diag" id="homeDiagBtn">🩺 15 Saniyelik Zihin Testini Yap</button>
+      <div class="home-mode-grid">
+        <button class="btn-home-mode" id="homeEndlessBtn">♾️ <span data-i18n="endless">Sonsuz</span></button>
+        <button class="btn-home-mode" id="homeDailyBtn">📋 <span data-i18n="daily">3 Dk Reçete</span></button>
+      </div>
+    </div>
+
+    <div class="home-bottom-nav">
+      <button class="home-nav-btn" id="homeModesNav"><span>🗺️</span><span data-i18n="modes">Modlar</span></button>
+      <button class="home-nav-btn" id="homeWheelNav"><span>🎰</span><span data-i18n="wheel">Çark</span></button>
+      <button class="home-nav-btn" id="homeShopNav"><span>🛒</span><span id="homeShopLbl">Mağaza</span></button>
+      <button class="home-nav-btn" id="homeProfileNav"><span>📊</span><span id="homeProfLbl">Profil</span></button>
+    </div>
+  </div>
+
+  <!-- OYUN EKRANI -->
   <div class="header-row">
-    <button class="icon-btn" id="modesBtn">☰ <span data-i18n="modes">Modlar</span></button>
+    <div style="display:flex; gap:5px;">
+      <button class="icon-btn" id="homeBackBtn">🏠</button>
+      <button class="icon-btn" id="modesBtn">☰ <span data-i18n="modes">Modlar</span></button>
+    </div>
     <button class="icon-btn wheel-btn" id="wheelBtn">🎰 <span data-i18n="wheel">Çark</span></button>
     <button class="coin-pill" id="shopBtn">🪙 <span id="coinText">100</span></button>
     <div style="display:flex; gap:5px;">
@@ -407,7 +542,7 @@
       <p id="diagDesc" style="color:var(--muted); font-size:13px; line-height:1.5; margin:10px 0 16px;"></p>
       <div id="diagStats" style="display:none;"></div>
       <button class="btn-primary" id="diagActionBtn">Testi Başlat ⚡</button>
-      <button class="btn-secondary" id="diagSkipBtn">Şimdi Değil</button>
+      <button class="btn-secondary" id="diagSkipBtn">Kapat</button>
     </div>
   </div>
 
@@ -627,6 +762,7 @@
         localStorage.setItem("zh_level", String(save.level));
       } catch (e) {}
       document.getElementById("coinText").textContent = save.coins;
+      document.getElementById("homeCoinText").textContent = save.coins;
     }
 
     function getTodayStr(offsetDays = 0) {
@@ -657,11 +793,12 @@
     let timeLeft = 45, maxTime = 45, timerInterval = null, rafId = null;
     let angle = 0, spinDir = 1, rotSpeed = 0.25;
     let freezeUntil = 0, slowUntil = 0, feverUntil = 0;
-    let errors = 0, score = 0, combo = 0, sequence = [], seqIndex = 0, isGameOver = false;
+    let errors = 0, score = 0, combo = 0, sequence = [], seqIndex = 0, isGameOver = true;
     let endlessCount = 0, roundsPlayed = 0, lastTapTs = 0, currentCfg = null;
     let diagTapSum = 0, diagTapCount = 0;
     let wheelAngle = 0, isSpinning = false;
 
+    const homeScreen = document.getElementById("homeScreen");
     const arena = document.getElementById("arena");
     const arenaWrap = document.getElementById("arenaWrap");
     const ringFg = document.getElementById("ringFg");
@@ -677,6 +814,43 @@
 
     function t(key) { return (I18N[save.lang] && I18N[save.lang][key]) || I18N.tr[key] || key; }
 
+    function updateHomeUI() {
+      const m = calcCognitiveMetrics();
+      document.getElementById("homeTitle").textContent = save.lang === "tr" ? "ZİHİN HIZI" : "BRAIN SPEED";
+      document.getElementById("homeSub").textContent = save.lang === "tr"
+        ? "Dönen çarkta görsel hızını, odaklanmanı ve reflekslerini test et."
+        : "Test your visual speed, focus and reflexes on the spinning wheel.";
+      document.getElementById("homeLangBtn").textContent = save.lang === "tr" ? "🌐 TR" : "🌐 EN";
+      document.getElementById("homeCoinText").textContent = save.coins;
+      document.getElementById("homeLvlStat").textContent = `${save.level} / 300`;
+      document.getElementById("homeAgeStat").textContent = save.totalCorrect > 0 ? m.brainAge : "--";
+      document.getElementById("homeAgeLbl").textContent = save.lang === "tr" ? "Zihin Yaşı" : "Brain Age";
+      document.getElementById("homeStreakStat").textContent = `${save.dailyStreak} 🔥`;
+      document.getElementById("homeStreakLbl").textContent = save.lang === "tr" ? "Seri" : "Streak";
+      document.getElementById("homePlayBtn").textContent = save.lang === "tr"
+        ? `▶ OYNA (Seviye ${save.level})`
+        : `▶ PLAY (Level ${save.level})`;
+      document.getElementById("homeDiagBtn").textContent = save.lang === "tr"
+        ? "🩺 15 Saniyelik Zihin Testini Yap"
+        : "🩺 Take 15-Second Brain Test";
+      document.getElementById("homeDiagBtn").style.display = save.diagDone ? "none" : "block";
+      document.getElementById("homeShopLbl").textContent = save.lang === "tr" ? "Mağaza" : "Shop";
+      document.getElementById("homeProfLbl").textContent = save.lang === "tr" ? "Profil" : "Profile";
+    }
+
+    function showHome() {
+      isGameOver = true;
+      clearInterval(timerInterval);
+      cancelAnimationFrame(rafId);
+      closeModals();
+      updateHomeUI();
+      homeScreen.classList.remove("hidden");
+    }
+
+    function hideHome() {
+      homeScreen.classList.add("hidden");
+    }
+
     function applyVisualPrefs() {
       document.body.className = `theme-${save.theme} tile-${save.tile}`;
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -690,6 +864,7 @@
       document.getElementById("retryBtn").textContent = t("playAgain");
       feverBadge.textContent = save.lang === "tr" ? "🔥 ATEŞ MODU x2" : "🔥 FEVER x2";
       document.getElementById("coinText").textContent = save.coins;
+      updateHomeUI();
     }
 
     let toastTimer = null;
@@ -858,6 +1033,7 @@
     }
 
     function startGame(mode = gameMode, lvl = save.level) {
+      hideHome();
       closeModals();
       clearInterval(timerInterval);
       gameMode = mode;
@@ -1031,20 +1207,20 @@
     function openDiagnosticIntro() {
       document.getElementById("diagTitle").textContent = save.lang === "tr" ? "🩺 15 Saniyelik Zihin Testi" : "🩺 15-Second Brain Test";
       document.getElementById("diagDesc").textContent = save.lang === "tr"
-        ? "Başlamadan önce gerçek tepki süreni ve Zihin Yaşını ölçelim. Sadece 1'den 10'a kadar en hızlı şekilde dokun!"
-        : "Before starting, let's measure your real reaction speed and Brain Age. Just tap 1 to 10 as fast as you can!";
+        ? "Gerçek tepki süreni ve Zihin Yaşını ölçelim. Sadece 1'den 10'a kadar en hızlı şekilde dokun!"
+        : "Let's measure your real reaction speed and Brain Age. Just tap 1 to 10 as fast as you can!";
       document.getElementById("diagStats").style.display = "none";
       const act = document.getElementById("diagActionBtn");
       act.textContent = save.lang === "tr" ? "Testi Başlat ⚡" : "Start Baseline Test ⚡";
       act.onclick = () => startGame("diagnostic");
       document.getElementById("diagSkipBtn").style.display = "block";
-      document.getElementById("diagSkipBtn").textContent = save.lang === "tr" ? "Şimdi Değil" : "Skip for Now";
-      document.getElementById("diagSkipBtn").onclick = () => { save.diagDone = true; persist(); closeModals(); };
+      document.getElementById("diagSkipBtn").textContent = save.lang === "tr" ? "Kapat" : "Close";
+      document.getElementById("diagSkipBtn").onclick = () => closeModals();
       document.getElementById("diagModal").classList.add("open");
     }
 
     function showDiagnosticResult() {
-      save.diagDone = true; persist();
+      save.diagDone = true; persist(); updateHomeUI();
       const baseMs = diagTapCount > 0 ? Math.round(diagTapSum / diagTapCount) : 580;
       const bAge = Math.max(18, Math.min(60, Math.round(16 + (baseMs - 300) / 35)));
       const targetAge = Math.max(18, bAge - 7);
@@ -1066,7 +1242,9 @@
       const act = document.getElementById("diagActionBtn");
       act.textContent = save.lang === "tr" ? "14 Günlük Planı Başlat 🚀" : "Start 14-Day Plan 🚀";
       act.onclick = () => startGame("campaign", save.level);
-      document.getElementById("diagSkipBtn").style.display = "none";
+      document.getElementById("diagSkipBtn").style.display = "block";
+      document.getElementById("diagSkipBtn").textContent = save.lang === "tr" ? "Ana Ekrana Dön" : "Back to Home";
+      document.getElementById("diagSkipBtn").onclick = () => showHome();
       document.getElementById("diagModal").classList.add("open");
     }
 
@@ -1550,6 +1728,21 @@
       showToast(`+${reward} 🪙`);
     };
 
+    // Ana Ekran Butonları
+    document.getElementById("homePlayBtn").addEventListener("click", () => startGame("campaign", save.level));
+    document.getElementById("homeDiagBtn").addEventListener("click", openDiagnosticIntro);
+    document.getElementById("homeEndlessBtn").addEventListener("click", () => startGame("endless"));
+    document.getElementById("homeDailyBtn").addEventListener("click", () => { switchModeTab("daily"); document.getElementById("modesModal").classList.add("open"); });
+    document.getElementById("homeModesNav").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
+    document.getElementById("homeWheelNav").addEventListener("click", openWheelModal);
+    document.getElementById("homeShopNav").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
+    document.getElementById("homeShopPill").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
+    document.getElementById("homeProfileNav").addEventListener("click", () => { renderProfile(); document.getElementById("profileModal").classList.add("open"); });
+    document.getElementById("homeSettingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
+    document.getElementById("homeLangBtn").addEventListener("click", () => { save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs(); });
+
+    // Oyun İçi Butonlar
+    document.getElementById("homeBackBtn").addEventListener("click", showHome);
     document.getElementById("modesBtn").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("wheelBtn").addEventListener("click", openWheelModal);
     document.getElementById("spinFreeBtn").addEventListener("click", () => spinWheel(true));
@@ -1559,7 +1752,10 @@
     document.getElementById("settingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
     document.getElementById("retestDiagBtn").addEventListener("click", () => { closeModals(); openDiagnosticIntro(); });
     document.getElementById("soundToggleBtn").addEventListener("click", () => { save.soundOn = !save.soundOn; persist(); applyVisualPrefs(); });
-    document.getElementById("langToggleBtn").addEventListener("click", () => { save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs(); startGame(gameMode, save.level); });
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs();
+      if (homeScreen.classList.contains("hidden")) startGame(gameMode, save.level);
+    });
     document.getElementById("unlockTestBtn").addEventListener("click", () => { save.testUnlocked = !save.testUnlocked; persist(); applyVisualPrefs(); });
     document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 50; persist(); showToast("+50 🪙"); }); });
 
@@ -1575,8 +1771,7 @@
 
     checkStreakHealth();
     applyVisualPrefs();
-    startGame("campaign", save.level);
-    if (!save.diagDone) openDiagnosticIntro();
+    showHome();
   </script>
 </body>
 </html>
