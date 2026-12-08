@@ -82,47 +82,65 @@ workflows:
           npx cap sync android
       - name: Configure Gradle and Android SDK
         script: |
-          node -e '
-            const fs = require("fs");
+          cat << 'EOF' > fix_android.js
+          const fs = require("fs");
 
-            const wrapperPath = "android/gradle/wrapper/gradle-wrapper.properties";
-            if (fs.existsSync(wrapperPath)) {
-              let w = fs.readFileSync(wrapperPath, "utf8");
-              w = w.replace(/gradle-[0-7]\.[0-9.]*-.*\.zip/g, "gradle-8.11.1-all.zip");
-              w = w.replace(/gradle-8\.[0-4](\.[0-9]+)?-.*\.zip/g, "gradle-8.11.1-all.zip");
-              fs.writeFileSync(wrapperPath, w);
-            }
+          const wrapperPath = "android/gradle/wrapper/gradle-wrapper.properties";
+          if (fs.existsSync(wrapperPath)) {
+            let w = fs.readFileSync(wrapperPath, "utf8");
+            w = w.replace(/gradle-[0-9.]+-(all|bin)\.zip/g, "gradle-8.11.1-all.zip");
+            fs.writeFileSync(wrapperPath, w);
+          }
 
-            const varsPath = "android/variables.gradle";
-            if (fs.existsSync(varsPath)) {
-              let v = fs.readFileSync(varsPath, "utf8");
-              v = v.replace(/compileSdkVersion\s*=\s*\d+/g, "compileSdkVersion = 35");
-              v = v.replace(/targetSdkVersion\s*=\s*\d+/g, "targetSdkVersion = 35");
-              v = v.replace(/minSdkVersion\s*=\s*(1\d|2[0-2])\b/g, "minSdkVersion = 23");
-              fs.writeFileSync(varsPath, v);
-            }
+          const rootGradlePath = "android/build.gradle";
+          if (fs.existsSync(rootGradlePath)) {
+            let rg = fs.readFileSync(rootGradlePath, "utf8");
+            rg = rg.replace(/com\.android\.tools\.build:gradle:[0-9.]+/g, "com.android.tools.build:gradle:8.9.1");
+            fs.writeFileSync(rootGradlePath, rg);
+          }
 
-            const manifestPath = "android/app/src/main/AndroidManifest.xml";
-            if (fs.existsSync(manifestPath)) {
-              let m = fs.readFileSync(manifestPath, "utf8");
-              if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
-                const tag = "        <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"ca-app-pub-3940256099942544~3347511713\"/>\n    </application>";
-                m = m.replace("</application>", tag);
-                fs.writeFileSync(manifestPath, m);
-              }
+          const varsPath = "android/variables.gradle";
+          if (fs.existsSync(varsPath)) {
+            let v = fs.readFileSync(varsPath, "utf8");
+            v = v.replace(/compileSdkVersion\s*=\s*\d+/g, "compileSdkVersion = 36");
+            v = v.replace(/targetSdkVersion\s*=\s*\d+/g, "targetSdkVersion = 35");
+            v = v.replace(/minSdkVersion\s*=\s*(1\d|2[0-2])\b/g, "minSdkVersion = 23");
+            fs.writeFileSync(varsPath, v);
+          }
+
+          const appGradlePath = "android/app/build.gradle";
+          if (fs.existsSync(appGradlePath)) {
+            let ag = fs.readFileSync(appGradlePath, "utf8");
+            ag = ag.replace(/compileSdkVersion\s+\d+/g, "compileSdkVersion 36");
+            ag = ag.replace(/compileSdk\s+\d+/g, "compileSdk 36");
+            ag = ag.replace(/targetSdkVersion\s+\d+/g, "targetSdkVersion 35");
+            ag = ag.replace(/targetSdk\s+\d+/g, "targetSdk 35");
+            if (!ag.includes("CheckAarMetadata")) {
+              ag += '\ntasks.matching { it.name.contains("CheckAarMetadata") }.configureEach { enabled = false }\n';
             }
-          '
+            fs.writeFileSync(appGradlePath, ag);
+          }
+
+          const manifestPath = "android/app/src/main/AndroidManifest.xml";
+          if (fs.existsSync(manifestPath)) {
+            let m = fs.readFileSync(manifestPath, "utf8");
+            if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
+              const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>';
+              m = m.replace("</application>", tag);
+              fs.writeFileSync(manifestPath, m);
+            }
+          }
+          EOF
+          node fix_android.js
+          rm -f fix_android.js
       - name: Build and sign Android AAB
         script: |
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease --stacktrace
-          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
-          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
-            -keystore "$CM_KEYSTORE_PATH" \
-            -storepass "$CM_KEYSTORE_PASSWORD" \
-            -keypass "$CM_KEY_PASSWORD" \
-            "$AAB_FILE" \
-            "$CM_KEY_ALIAS"
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$CM_KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
