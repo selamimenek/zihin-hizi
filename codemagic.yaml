@@ -57,3 +57,36 @@ workflows:
           fi
     artifacts:
       - build/**/*.xcarchive
+
+  android-workflow:
+    name: Zihin Hizi Android Build
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      android_signing:
+        - zihin_hizi_keystore
+      java: 17
+      node: latest
+    scripts:
+      - name: Install dependencies and sync Android
+        script: |
+          npm install
+          npm run build --if-present
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+      - name: Build and sign Android AAB
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$CM_KEYSTORE_PATH" \
+            -storepass "$CM_KEYSTORE_PASSWORD" \
+            -keypass "$CM_KEY_PASSWORD" \
+            "$AAB_FILE" \
+            "$CM_KEY_ALIAS"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
