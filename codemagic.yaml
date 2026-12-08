@@ -73,6 +73,17 @@ workflows:
           npm install
           chmod -R +x node_modules/.bin
           npm run build --if-present
+          node -e '
+          const fs = require("fs");
+          for (const f of ["capacitor.config.ts", "capacitor.config.json"]) {
+            if (fs.existsSync(f)) {
+              let s = fs.readFileSync(f, "utf8");
+              s = s.replace(/(["'\'']?appId["'\'']?\s*:\s*["'\''])[^"'\'']+(["'\''])/, "$1com.selamimenek.zihinhizi$2");
+              fs.writeFileSync(f, s);
+            }
+          }
+          '
+          grep -E "appId" capacitor.config.* || true
           if [ ! -d "android" ]; then
             CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]" 2>/dev/null || echo "latest")
             npm install "@capacitor/android@$CAP_VER"
