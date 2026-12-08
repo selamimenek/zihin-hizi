@@ -69,9 +69,14 @@ workflows:
     scripts:
       - name: Install dependencies and sync Android
         script: |
+          rm -rf node_modules
           npm install
+          chmod -R +x node_modules/.bin
           npm run build --if-present
           if [ ! -d "android" ]; then
+            CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]" 2>/dev/null || echo "latest")
+            npm install "@capacitor/android@$CAP_VER"
+            chmod -R +x node_modules/.bin
             npx cap add android
           fi
           npx cap sync android
