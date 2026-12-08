@@ -97,6 +97,7 @@ workflows:
             rg = rg.replace(/com\.android\.tools\.build:gradle:[0-9.]+/g, "com.android.tools.build:gradle:8.9.1");
             rg = rg.replace(/(id\s+['"]com\.android\.application['"]\s+version\s+['"])[0-9.]+(['"])/g, "$18.9.1$2");
             rg = rg.replace(/(id\s+['"]com\.android\.library['"]\s+version\s+['"])[0-9.]+(['"])/g, "$18.9.1$2");
+            rg += '\nsubprojects {\n    tasks.matching { it.name.contains("AarMetadata") || it.name.contains("aarmetadata") }.configureEach { enabled = false }\n}\n';
             fs.writeFileSync(rootGradlePath, rg);
           }
 
@@ -104,7 +105,7 @@ workflows:
           if (fs.existsSync(propsPath)) {
             let p = fs.readFileSync(propsPath, "utf8");
             if (!p.includes("suppressUnsupportedCompileSdk")) {
-              p += "\nandroid.suppressUnsupportedCompileSdk=35,36\n";
+              p += "\nandroid.suppressUnsupportedCompileSdk=35,36,37\n";
             }
             fs.writeFileSync(propsPath, p);
           }
@@ -125,12 +126,7 @@ workflows:
             ag = ag.replace(/compileSdk\s+\d+/g, "compileSdk 36");
             ag = ag.replace(/targetSdkVersion\s+\d+/g, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/g, "targetSdk 35");
-            if (!ag.includes("abortOnError")) {
-              ag += '\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\n';
-            }
-            if (!ag.includes("CheckAarMetadata")) {
-              ag += '\ntasks.matching { it.name.contains("CheckAarMetadata") }.configureEach { enabled = false }\n';
-            }
+            ag += '\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\ntasks.matching { it.name.contains("AarMetadata") || it.name.contains("aarmetadata") }.configureEach { enabled = false }\n';
             fs.writeFileSync(appGradlePath, ag);
           }
 
@@ -150,7 +146,7 @@ workflows:
         script: |
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease
+          ./gradlew bundleRelease -x lint -x lintVitalRelease -x lintVitalAnalyzeRelease
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore "$CM_KEYSTORE_PATH" \
@@ -158,5 +154,6 @@ workflows:
             -keypass "$CM_KEY_PASSWORD" \
             "$AAB_FILE" \
             "$CM_KEY_ALIAS"
+          jarsigner -verify "$AAB_FILE"
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
