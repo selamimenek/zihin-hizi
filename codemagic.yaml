@@ -85,67 +85,17 @@ workflows:
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
             yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
-            yes | "$SDKMGR" "platforms;android-36" "platforms;android-35" "build-tools;35.0.0" >/dev/null 2>&1 || true
+            yes | "$SDKMGR" "platforms;android-37" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0" >/dev/null 2>&1 || true
           fi
 
           cat << 'EOF' > fix_android.js
           const fs = require("fs");
 
-          const gradleExtra = `
-          allprojects {
-              configurations.all {
-                  resolutionStrategy {
-                      force 'androidx.core:core:1.15.0'
-                      force 'androidx.core:core-ktx:1.15.0'
-                  }
-              }
-          }
-          gradle.taskGraph.whenReady { graph ->
-              graph.allTasks.each { task ->
-                  if (task.name.toLowerCase().contains("aarmetadata")) {
-                      task.enabled = false
-                  }
-              }
-          }
-          `;
-
           const rootGradlePath = "android/build.gradle";
           if (fs.existsSync(rootGradlePath)) {
             let rg = fs.readFileSync(rootGradlePath, "utf8");
-            rg = rg.replace(/com\.android\.tools\.build:gradle:[0-9.]+/g, "com.android.tools.build:gradle:8.9.1");
-            rg = rg.replace(/(id\s+['"]com\.android\.application['"]\s+version\s+['"])[0-9.]+(['"])/g, "$18.9.1$2");
-            rg = rg.replace(/(id\s+['"]com\.android\.library['"]\s+version\s+['"])[0-9.]+(['"])/g, "$18.9.1$2");
-            rg += gradleExtra;
+            rg += '\ngradle.taskGraph.whenReady { graph ->\n    graph.allTasks.each { task ->\n        if (task.name.toLowerCase().contains("lint")) {\n            task.enabled = false\n        }\n    }\n}\n';
             fs.writeFileSync(rootGradlePath, rg);
-          }
-
-          const propsPath = "android/gradle.properties";
-          if (fs.existsSync(propsPath)) {
-            let p = fs.readFileSync(propsPath, "utf8");
-            if (!p.includes("suppressUnsupportedCompileSdk")) {
-              p += "\nandroid.suppressUnsupportedCompileSdk=35,36,37\n";
-            }
-            fs.writeFileSync(propsPath, p);
-          }
-
-          const varsPath = "android/variables.gradle";
-          if (fs.existsSync(varsPath)) {
-            let v = fs.readFileSync(varsPath, "utf8");
-            v = v.replace(/compileSdkVersion\s*=\s*\d+/g, "compileSdkVersion = 36");
-            v = v.replace(/targetSdkVersion\s*=\s*\d+/g, "targetSdkVersion = 35");
-            v = v.replace(/minSdkVersion\s*=\s*(1\d|2[0-2])\b/g, "minSdkVersion = 23");
-            fs.writeFileSync(varsPath, v);
-          }
-
-          const appGradlePath = "android/app/build.gradle";
-          if (fs.existsSync(appGradlePath)) {
-            let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/compileSdkVersion\s+\d+/g, "compileSdkVersion 36");
-            ag = ag.replace(/compileSdk\s+\d+/g, "compileSdk 36");
-            ag = ag.replace(/targetSdkVersion\s+\d+/g, "targetSdkVersion 35");
-            ag = ag.replace(/targetSdk\s+\d+/g, "targetSdk 35");
-            ag += '\nandroid {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}\n';
-            fs.writeFileSync(appGradlePath, ag);
           }
 
           const manifestPath = "android/app/src/main/AndroidManifest.xml";
@@ -165,7 +115,7 @@ workflows:
           set -e
           cd android
           chmod +x gradlew
-          ./gradlew bundleRelease -x lint -x lintVitalRelease -x lintVitalAnalyzeRelease
+          ./gradlew bundleRelease
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore "$CM_KEYSTORE_PATH" \
