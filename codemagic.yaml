@@ -84,6 +84,12 @@ workflows:
         script: |
           cd android
           chmod +x gradlew
+          if [ -f "app/src/main/AndroidManifest.xml" ] && ! grep -q "com.google.android.gms.ads.APPLICATION_ID" app/src/main/AndroidManifest.xml; then
+            sed -i.bak 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>|' app/src/main/AndroidManifest.xml
+          fi
+          if [ -f "app/build.gradle" ] && ! grep -q "kotlin-bom" app/build.gradle; then
+            printf '\ndependencies {\n    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))\n}\n' >> app/build.gradle
+          fi
           ./gradlew bundleRelease
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
