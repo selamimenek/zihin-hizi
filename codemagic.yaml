@@ -83,12 +83,32 @@ workflows:
             }
           }
           '
-          grep -E "appId" capacitor.config.* || true
           if [ ! -d "android" ]; then
             CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]" 2>/dev/null || echo "latest")
             npm install "@capacitor/android@$CAP_VER"
             chmod -R +x node_modules/.bin
             npx cap add android
+          fi
+          ICON_SRC=""
+          for f in icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
+            if [ -f "$f" ]; then
+              ICON_SRC="$f"
+              break
+            fi
+          done
+          if [ -n "$ICON_SRC" ]; then
+            mkdir -p assets
+            if command -v sips >/dev/null 2>&1; then
+              sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
+            else
+              cp "$ICON_SRC" assets/icon-only.png
+            fi
+            cp assets/icon-only.png assets/logo.png
+            npx -y @capacitor/assets generate --android \
+              --iconBackgroundColor '#070b14' \
+              --iconBackgroundColorDark '#070b14' \
+              --splashBackgroundColor '#070b14' \
+              --splashBackgroundColorDark '#070b14' || true
           fi
           npx cap sync android
       - name: Configure Android SDK and Gradle
@@ -96,7 +116,7 @@ workflows:
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
             yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
-            yes | "$SDKMGR" "platforms;android-37" "platforms;android-36" "build-tools;36.0.0" "build-tools;35.0.0" >/dev/null 2>&1 || true
+            yes | "$SDKMGR" "platforms;android-37" "platforms;android-36" "platforms;android-35" "build-tools;36.0.0" "build-tools;35.0.0" >/dev/null 2>&1 || true
           fi
 
           cat << 'EOF' > fix_android.js
@@ -109,14 +129,32 @@ workflows:
             fs.writeFileSync(rootGradlePath, rg);
           }
 
+          const varsPath = "android/variables.gradle";
+          if (fs.existsSync(varsPath)) {
+            let v = fs.readFileSync(varsPath, "utf8");
+            v = v.replace(/targetSdkVersion\s*=\s*\d+/, "targetSdkVersion = 35");
+            fs.writeFileSync(varsPath, v);
+          }
+
+          const appGradlePath = "android/app/build.gradle";
+          if (fs.existsSync(appGradlePath)) {
+            let ag = fs.readFileSync(appGradlePath, "utf8");
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 2");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.1"');
+            ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
+            ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
+            ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
+            ag = ag.replace(/shrinkResources\s+true/g, "shrinkResources false");
+            fs.writeFileSync(appGradlePath, ag);
+          }
+
           const manifestPath = "android/app/src/main/AndroidManifest.xml";
           if (fs.existsSync(manifestPath)) {
             let m = fs.readFileSync(manifestPath, "utf8");
-            if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
-              const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>';
-              m = m.replace("</application>", tag);
-              fs.writeFileSync(manifestPath, m);
-            }
+            m = m.replace(/<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>/g, "");
+            const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>';
+            m = m.replace("</application>", tag);
+            fs.writeFileSync(manifestPath, m);
           }
           EOF
           node fix_android.js
