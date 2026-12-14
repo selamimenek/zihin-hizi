@@ -16,7 +16,7 @@ workflows:
       - name: Generate iOS App Icon and Splash Screen
         script: |
           ICON_SRC=""
-          for f in icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
+          for f in icon.png.jpg icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
             if [ -f "$f" ]; then
               ICON_SRC="$f"
               break
@@ -31,8 +31,6 @@ workflows:
               --iconBackgroundColorDark '#070b14' \
               --splashBackgroundColor '#070b14' \
               --splashBackgroundColorDark '#070b14'
-          else
-            echo "Uyari: icon.png bulunamadi."
           fi
       - name: Build iOS archive without signing
         script: |
@@ -90,7 +88,7 @@ workflows:
             npx cap add android
           fi
           ICON_SRC=""
-          for f in icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
+          for f in icon.png.jpg icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
             if [ -f "$f" ]; then
               ICON_SRC="$f"
               break
@@ -98,12 +96,24 @@ workflows:
           done
           if [ -n "$ICON_SRC" ]; then
             mkdir -p assets
-            if command -v sips >/dev/null 2>&1; then
-              sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
-            else
-              cp "$ICON_SRC" assets/icon-only.png
-            fi
-            cp assets/icon-only.png assets/logo.png
+            python3 - "$ICON_SRC" << 'PYEOF'
+          import sys
+          src = sys.argv[1]
+          try:
+              from PIL import Image
+              img = Image.open(src).convert("RGBA").resize((1024, 1024), Image.LANCZOS)
+              img.save("assets/icon-only.png", "PNG")
+              img.save("assets/icon-foreground.png", "PNG")
+              img.save("assets/logo.png", "PNG")
+              bg = Image.new("RGBA", (1024, 1024), (7, 11, 20, 255))
+              bg.save("assets/icon-background.png", "PNG")
+              print("PNG icons generated with Pillow")
+          except Exception as e:
+              import shutil
+              shutil.copyfile(src, "assets/icon-only.png")
+              shutil.copyfile(src, "assets/logo.png")
+              print("Fallback copy:", e)
+          PYEOF
             npx -y @capacitor/assets generate --android \
               --iconBackgroundColor '#070b14' \
               --iconBackgroundColorDark '#070b14' \
@@ -139,8 +149,8 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 2");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.1"');
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 3");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.2"');
             ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
@@ -152,7 +162,7 @@ workflows:
           if (fs.existsSync(manifestPath)) {
             let m = fs.readFileSync(manifestPath, "utf8");
             m = m.replace(/<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>/g, "");
-            const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>';
+            const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>';
             m = m.replace("</application>", tag);
             fs.writeFileSync(manifestPath, m);
           }
