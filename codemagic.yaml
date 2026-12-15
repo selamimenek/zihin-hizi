@@ -149,8 +149,8 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 3");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.2"');
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 4");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.3"');
             ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
@@ -161,6 +161,9 @@ workflows:
           const manifestPath = "android/app/src/main/AndroidManifest.xml";
           if (fs.existsSync(manifestPath)) {
             let m = fs.readFileSync(manifestPath, "utf8");
+            if (!m.includes("android:hardwareAccelerated")) {
+              m = m.replace("<application", '<application android:hardwareAccelerated="true"');
+            }
             m = m.replace(/<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>/g, "");
             const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>';
             m = m.replace("</application>", tag);
