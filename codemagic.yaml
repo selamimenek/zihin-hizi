@@ -12,7 +12,6 @@ workflows:
         script: |
           rm -rf node_modules
           npm install
-          npm install cordova-plugin-purchase --no-save || true
           npx cap sync ios
       - name: Generate iOS App Icon and Splash Screen
         script: |
@@ -70,7 +69,6 @@ workflows:
         script: |
           rm -rf node_modules
           npm install
-          npm install cordova-plugin-purchase --no-save || true
           chmod -R +x node_modules/.bin
           npm run build --if-present
           node -e '
@@ -123,7 +121,7 @@ workflows:
               --splashBackgroundColorDark '#070b14' || true
           fi
           npx cap sync android
-      - name: Configure Android SDK and Gradle
+      - name: Configure Android SDK, Billing 8.0.0 and Gradle
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
@@ -133,6 +131,7 @@ workflows:
 
           cat << 'EOF' > fix_android.js
           const fs = require("fs");
+          const path = require("path");
 
           const rootGradlePath = "android/build.gradle";
           if (fs.existsSync(rootGradlePath)) {
@@ -151,12 +150,15 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 6");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.5"');
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 7");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.6"');
             ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
             ag = ag.replace(/shrinkResources\s+true/g, "shrinkResources false");
+            if (!ag.includes("com.android.billingclient:billing")) {
+              ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\nconfigurations.all {\n    resolutionStrategy {\n        force 'com.android.billingclient:billing:8.0.0'\n    }\n}\n";
+            }
             fs.writeFileSync(appGradlePath, ag);
           }
 
@@ -174,6 +176,172 @@ workflows:
             m = m.replace("</application>", tag);
             fs.writeFileSync(manifestPath, m);
           }
+
+          const mainActDir = "android/app/src/main/java/com/selamimenek/zihinhizi";
+          fs.mkdirSync(mainActDir, { recursive: true });
+          const mainActJava = `package com.selamimenek.zihinhizi;
+
+          import android.os.Bundle;
+          import com.android.billingclient.api.AcknowledgePurchaseParams;
+          import com.android.billingclient.api.BillingClient;
+          import com.android.billingclient.api.BillingClientStateListener;
+          import com.android.billingclient.api.BillingFlowParams;
+          import com.android.billingclient.api.BillingResult;
+          import com.android.billingclient.api.ConsumeParams;
+          import com.android.billingclient.api.PendingPurchasesParams;
+          import com.android.billingclient.api.ProductDetails;
+          import com.android.billingclient.api.Purchase;
+          import com.android.billingclient.api.PurchasesUpdatedListener;
+          import com.android.billingclient.api.QueryProductDetailsParams;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import java.lang.reflect.InvocationHandler;
+          import java.lang.reflect.Method;
+          import java.lang.reflect.Proxy;
+          import java.util.Collections;
+          import java.util.List;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(PlayBillingPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+
+              @CapacitorPlugin(name = "PlayBilling")
+              public static class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListener {
+                  private BillingClient billingClient;
+
+                  @Override
+                  public void load() {
+                      billingClient = BillingClient.newBuilder(getContext())
+                          .setListener(this)
+                          .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
+                          .build();
+                      connectBilling(null);
+                  }
+
+                  private void connectBilling(Runnable onReady) {
+                      if (billingClient == null) return;
+                      if (billingClient.isReady()) {
+                          if (onReady != null) onReady.run();
+                          return;
+                      }
+                      billingClient.startConnection(new BillingClientStateListener() {
+                          @Override
+                          public void onBillingSetupFinished(BillingResult result) {
+                              if (result.getResponseCode() == BillingClient.BillingResponseCode.OK && onReady != null) {
+                                  onReady.run();
+                              }
+                          }
+                          @Override
+                          public void onBillingServiceDisconnected() {}
+                      });
+                  }
+
+                  @PluginMethod
+                  public void purchase(PluginCall call) {
+                      String sku = call.getString("sku");
+                      if (sku == null || sku.isEmpty()) {
+                          call.reject("Missing sku");
+                          return;
+                      }
+                      connectBilling(() -> {
+                          try {
+                              QueryProductDetailsParams.Product prod = QueryProductDetailsParams.Product.newBuilder()
+                                  .setProductId(sku)
+                                  .setProductType(BillingClient.ProductType.INAPP)
+                                  .build();
+                              QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
+                                  .setProductList(Collections.singletonList(prod))
+                                  .build();
+
+                              Class<?> listenerCls = Class.forName("com.android.billingclient.api.ProductDetailsResponseListener");
+                              Object listener = Proxy.newProxyInstance(
+                                  listenerCls.getClassLoader(),
+                                  new Class<?>[]{listenerCls},
+                                  new InvocationHandler() {
+                                      @Override
+                                      public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+                                          String mName = method.getName();
+                                          if ("hashCode".equals(mName)) return System.identityHashCode(proxy);
+                                          if ("equals".equals(mName)) return proxy == args[0];
+                                          if ("toString".equals(mName)) return "BillingListener";
+                                          if ("onProductDetailsResponse".equals(mName) && args != null && args.length >= 2) {
+                                              Object second = args[1];
+                                              List<?> list = null;
+                                              if (second instanceof List) {
+                                                  list = (List<?>) second;
+                                              } else if (second != null) {
+                                                  Method getter = second.getClass().getMethod("getProductDetailsList");
+                                                  list = (List<?>) getter.invoke(second);
+                                              }
+                                              if (list != null && !list.isEmpty()) {
+                                                  ProductDetails pd = (ProductDetails) list.get(0);
+                                                  getActivity().runOnUiThread(() -> {
+                                                      BillingFlowParams.ProductDetailsParams pdp =
+                                                          BillingFlowParams.ProductDetailsParams.newBuilder()
+                                                              .setProductDetails(pd)
+                                                              .build();
+                                                      BillingFlowParams flow = BillingFlowParams.newBuilder()
+                                                          .setProductDetailsParamsList(Collections.singletonList(pdp))
+                                                          .build();
+                                                      billingClient.launchBillingFlow(getActivity(), flow);
+                                                  });
+                                                  call.resolve();
+                                              } else {
+                                                  call.reject("Product not ready in Play Store");
+                                              }
+                                          }
+                                          return null;
+                                      }
+                                  }
+                              );
+                              Method queryMethod = BillingClient.class.getMethod("queryProductDetailsAsync", QueryProductDetailsParams.class, listenerCls);
+                              queryMethod.invoke(billingClient, params, listener);
+                          } catch (Exception e) {
+                              call.reject(e.getMessage());
+                          }
+                      });
+                  }
+
+                  @Override
+                  public void onPurchasesUpdated(BillingResult billingResult, List<Purchase> purchases) {
+                      if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
+                          for (Purchase p : purchases) {
+                              if (p.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                                  List<String> prods = p.getProducts();
+                                  if (prods == null || prods.isEmpty()) continue;
+                                  String sku = prods.get(0);
+                                  if ("zh_vip_pass".equals(sku)) {
+                                      if (!p.isAcknowledged()) {
+                                          AcknowledgePurchaseParams ack = AcknowledgePurchaseParams.newBuilder()
+                                              .setPurchaseToken(p.getPurchaseToken())
+                                              .build();
+                                          billingClient.acknowledgePurchase(ack, res -> {});
+                                      }
+                                  } else {
+                                      ConsumeParams consume = ConsumeParams.newBuilder()
+                                          .setPurchaseToken(p.getPurchaseToken())
+                                          .build();
+                                      billingClient.consumeAsync(consume, (res, tok) -> {});
+                                  }
+                                  if (getActivity() != null && getBridge() != null) {
+                                      getActivity().runOnUiThread(() ->
+                                          getBridge().eval("window.onPlayBillingSuccess && window.onPlayBillingSuccess('" + sku + "')", null)
+                                      );
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          `;
+          fs.writeFileSync(path.join(mainActDir, "MainActivity.java"), mainActJava);
           EOF
           node fix_android.js
           rm -f fix_android.js
