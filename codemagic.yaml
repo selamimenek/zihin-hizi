@@ -12,6 +12,7 @@ workflows:
         script: |
           rm -rf node_modules
           npm install
+          npm install cordova-plugin-purchase --no-save || true
           npx cap sync ios
       - name: Generate iOS App Icon and Splash Screen
         script: |
@@ -69,6 +70,7 @@ workflows:
         script: |
           rm -rf node_modules
           npm install
+          npm install cordova-plugin-purchase --no-save || true
           chmod -R +x node_modules/.bin
           npm run build --if-present
           node -e '
@@ -149,8 +151,8 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 5");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.4"');
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 6");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.5"');
             ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
@@ -163,6 +165,9 @@ workflows:
             let m = fs.readFileSync(manifestPath, "utf8");
             if (!m.includes("android:hardwareAccelerated")) {
               m = m.replace("<application", '<application android:hardwareAccelerated="true"');
+            }
+            if (!m.includes("com.android.vending.BILLING")) {
+              m = m.replace("<application", '<uses-permission android:name="com.android.vending.BILLING" />\n    <application');
             }
             m = m.replace(/<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>/g, "");
             const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>';
