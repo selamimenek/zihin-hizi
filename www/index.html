@@ -8,7 +8,7 @@
     :root {
       --bg: #070b14;
       --bg-glow: #172544;
-      --card: rgba(21, 28, 46, 0.95);
+      --card: #151c2e;
       --card-solid: #151c2e;
       --accent: #38bdf8;
       --accent-2: #818cf8;
@@ -17,30 +17,30 @@
       --gold: #fbbf24;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --arena-bg: radial-gradient(circle, rgba(30,41,59,0.95) 0%, rgba(12,18,34,0.99) 100%);
+      --arena-bg: radial-gradient(circle, #1e293b 0%, #0c1222 100%);
       --arena-border: rgba(56, 189, 248, 0.35);
       --cell-bg: #f8fafc;
       --cell-text: #0f172a;
-      --cell-radius: 38% 62% 55% 45% / 48% 42% 58% 52%;
+      --cell-radius: 50%;
     }
     body.theme-gold {
       --bg: #120d06; --bg-glow: #3b260b; --accent: #fbbf24; --accent-2: #f97316;
-      --arena-bg: radial-gradient(circle, rgba(55,37,16,0.95) 0%, rgba(20,13,6,0.99) 100%);
+      --arena-bg: radial-gradient(circle, #372510 0%, #140d06 100%);
       --arena-border: rgba(251, 191, 36, 0.45);
     }
     body.theme-cosmos {
       --bg: #090514; --bg-glow: #2b1354; --accent: #c084fc; --accent-2: #ec4899;
-      --arena-bg: radial-gradient(circle, rgba(42,20,76,0.95) 0%, rgba(12,6,26,0.99) 100%);
+      --arena-bg: radial-gradient(circle, #2a144c 0%, #0c061a 100%);
       --arena-border: rgba(192, 132, 252, 0.45);
     }
     body.theme-emerald {
       --bg: #04120e; --bg-glow: #0b3b2c; --accent: #34d399; --accent-2: #14b8a6;
-      --arena-bg: radial-gradient(circle, rgba(14,52,40,0.95) 0%, rgba(5,20,15,0.99) 100%);
+      --arena-bg: radial-gradient(circle, #0e3428 0%, #05140f 100%);
       --arena-border: rgba(52, 211, 153, 0.45);
     }
     body.theme-obsidian {
       --bg: #050507; --bg-glow: #18181b; --accent: #e2e8f0; --accent-2: #94a3b8;
-      --arena-bg: radial-gradient(circle, rgba(28,28,34,0.96) 0%, rgba(8,8,10,0.99) 100%);
+      --arena-bg: radial-gradient(circle, #1c1c22 0%, #08080a 100%);
       --arena-border: rgba(226, 232, 240, 0.35);
     }
     body.tile-circle { --cell-radius: 50%; }
@@ -62,11 +62,11 @@
       overflow: hidden;
       padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px calc(env(safe-area-inset-bottom, 0px) + 42px) 12px;
     }
-    body.shake { animation: shakeAnim 0.25s ease; }
+    body.shake { animation: shakeAnim 0.22s ease; }
     @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-5px, 0, 0); }
+      75% { transform: translate3d(5px, 0, 0); }
     }
 
     /* ANA EKRAN */
@@ -92,16 +92,10 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .home-logo-ring {
-      width: 96px; height: 96px; border-radius: 50%;
+      width: 92px; height: 92px; border-radius: 50%;
       background: var(--arena-bg); border: 3px solid var(--accent);
-      box-shadow: 0 0 28px rgba(56,189,248,0.3);
       display: flex; align-items: center; justify-content: center;
-      font-size: 42px; margin-bottom: 2px;
-      animation: logoFloat 3s ease-in-out infinite;
-    }
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      font-size: 40px; margin-bottom: 2px;
     }
     .home-title {
       margin: 0; font-size: 30px; font-weight: 900; letter-spacing: 0.5px;
@@ -128,7 +122,6 @@
       width: 100%; padding: 15px; border-radius: 16px; border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #090d16; font-size: 17px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(56,189,248,0.3);
     }
     .btn-play-main:active { transform: scale(0.98); }
     .home-mode-grid {
@@ -141,7 +134,7 @@
     }
     .btn-home-diag {
       width: 100%; padding: 11px; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(249,115,22,0.22));
+      background: rgba(251,191,36,0.18);
       border: 1px solid rgba(251,191,36,0.45); color: #fde68a;
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
@@ -169,7 +162,7 @@
       display: inline-flex; align-items: center; gap: 4px;
     }
     .wheel-btn {
-      background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(236,72,153,0.25));
+      background: rgba(245,158,11,0.22);
       border-color: rgba(251,191,36,0.5); color: #fde68a;
     }
     .coin-pill {
@@ -212,12 +205,12 @@
     .combo-badge {
       font-size: 12px; font-weight: 900; padding: 4px 9px; border-radius: 999px;
       background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
-      opacity: 0; transform: scale(0.8); transition: all 0.2s ease;
+      opacity: 0; transform: scale(0.8); transition: opacity 0.15s ease, transform 0.15s ease;
     }
     .combo-badge.show { opacity: 1; transform: scale(1); }
     .fever-badge {
       font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, #f97316, #ef4444, #fbbf24); color: #fff;
+      background: linear-gradient(135deg, #f97316, #ef4444); color: #fff;
       display: none;
     }
     .fever-badge.show { display: inline-block; }
@@ -231,6 +224,7 @@
       width: min(76vw, 310px);
       height: min(76vw, 310px);
       display: flex; align-items: center; justify-content: center;
+      contain: layout style;
     }
     .timer-ring {
       position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
@@ -238,46 +232,51 @@
     }
     .timer-ring circle { fill: none; stroke-width: 4; }
     .ring-bg { stroke: rgba(255,255,255,0.08); }
-    .ring-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease; }
+    .ring-fg { stroke: var(--accent); stroke-linecap: round; }
 
     .arena {
+      --neg-angle: 0deg;
       position: relative; width: 100%; height: 100%; border-radius: 50%;
       background: var(--arena-bg);
       border: 2px solid var(--arena-border);
-      box-shadow: 0 0 24px rgba(0,0,0,0.45);
+      will-change: transform;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      backface-visibility: hidden;
+      contain: layout style;
     }
     .arena.frozen { border-color: #38bdf8; }
     .arena.fever { border-color: #f97316; }
 
     .cell {
       position: absolute;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0) rotate(var(--neg-angle));
       background: var(--cell-bg);
       color: var(--cell-text);
       font-weight: 900;
       border-radius: var(--cell-radius);
+      border: 2px solid rgba(15, 23, 42, 0.25);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
       cursor: pointer;
+      backface-visibility: hidden;
     }
     body.tile-neon .cell { border: 2px solid var(--accent); }
-    .cell.done { background: rgba(16, 185, 129, 0.18) !important; color: rgba(255,255,255,0.2) !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none; }
+    .cell.done { background: rgba(16, 185, 129, 0.16) !important; color: rgba(255,255,255,0.2) !important; border-color: transparent !important; pointer-events: none; }
     .cell.wrong { background: var(--danger) !important; color: #fff !important; }
     .cell.ghost { opacity: 0.28; }
     .cell.hint-glow {
       background: var(--gold) !important; color: #090d16 !important;
-      box-shadow: 0 0 18px var(--gold) !important;
+      border-color: #fff !important;
       z-index: 10; opacity: 1 !important;
     }
 
     .particle {
-      position: absolute; width: 7px; height: 7px; border-radius: 50%;
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
       pointer-events: none; z-index: 20;
-      animation: popOut 0.42s ease-out forwards;
+      animation: popOut 0.36s ease-out forwards;
     }
     @keyframes popOut {
-      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
+      0% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate3d(calc(-50% + var(--dx)), calc(-50% + var(--dy)), 0) scale(0); opacity: 0; }
     }
 
     .powerups-bar {
@@ -306,7 +305,7 @@
       font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
     }
     .btn-mini.ad-btn {
-      background: linear-gradient(135deg, rgba(245,158,11,0.24), rgba(239,68,68,0.24));
+      background: rgba(245,158,11,0.22);
       border-color: rgba(245,158,11,0.5); color: #fde68a;
     }
 
@@ -399,15 +398,14 @@
     }
     #luckyCanvas {
       width: 240px; height: 240px; border-radius: 50%;
-      box-shadow: 0 0 25px rgba(251,191,36,0.3);
       transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.25, 1);
     }
 
     .toast {
       position: fixed; bottom: 115px; left: 50%; transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 23, 42, 0.98); border: 1px solid var(--accent);
+      background: #0f172a; border: 1px solid var(--accent);
       color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 90;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 90;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -706,8 +704,8 @@
     ];
 
     const TILES = [
-      { id: "organic", tr: "Organik Taş", en: "Organic Pebble", price: 0 },
-      { id: "circle", tr: "Klasik Daire", en: "Classic Circle", price: 120 },
+      { id: "organic", tr: "Klasik Daire", en: "Classic Circle", price: 0 },
+      { id: "circle", tr: "Tam Yuvarlak", en: "Full Round", price: 120 },
       { id: "neon", tr: "Neon Halka", en: "Neon Ring", price: 220 },
       { id: "square", tr: "Modern Kare", en: "Modern Square", price: 300 }
     ];
@@ -789,6 +787,7 @@
     }
 
     let save = loadSave();
+    let saveDirty = false;
 
     function regenHearts() {
       if (save.isVip) {
@@ -812,6 +811,7 @@
 
     function persist() {
       regenHearts();
+      saveDirty = false;
       try {
         localStorage.setItem("zh_save_v2", JSON.stringify(save));
         localStorage.setItem("zh_level", String(save.level));
@@ -822,6 +822,10 @@
       document.getElementById("homeHeartsPill").textContent = hTxt;
       document.getElementById("gameHeartsPill").textContent = hTxt;
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && saveDirty) persist();
+    });
 
     function getTodayStr(offsetDays = 0) {
       const d = new Date();
@@ -845,7 +849,6 @@
       }
     }
 
-    // AdMob Başlatma ve Ödüllü Reklam Yönetimi
     let admobInitialized = false;
     function getAdMobPlugin() {
       return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob
@@ -909,6 +912,7 @@
     let diagTapSum = 0, diagTapCount = 0;
     let wheelAngle = 0, isSpinning = false;
     let lastEarnedCoins = 0, doubleClaimed = false;
+    let lastTimerStr = "", lastStrokeColor = "", lastFeverState = false, lastFrozenState = false;
 
     const homeScreen = document.getElementById("homeScreen");
     const arena = document.getElementById("arena");
@@ -928,7 +932,8 @@
 
     function clearArenaVisuals() {
       arena.innerHTML = "";
-      arenaWrap.querySelectorAll(".particle").forEach(p => p.remove());
+      const pts = arenaWrap.querySelectorAll(".particle");
+      for (let i = 0; i < pts.length; i++) pts[i].remove();
     }
 
     function updateHomeUI() {
@@ -961,6 +966,7 @@
       isGameOver = true;
       clearInterval(timerInterval);
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (saveDirty) persist();
       clearArenaVisuals();
       closeModals();
       updateHomeUI();
@@ -992,7 +998,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     let audioCtx = null;
@@ -1011,21 +1017,26 @@
       } catch (e) {}
     }
 
+    // DOM Reflow (getBoundingClientRect) olmadan matematiksel parçacık efekti
     function spawnParticles(el, color) {
-      if (arenaWrap.querySelectorAll(".particle").length > 20) return;
-      const rect = el.getBoundingClientRect(), wrapRect = arenaWrap.getBoundingClientRect();
-      const cx = rect.left - wrapRect.left + rect.width / 2;
-      const cy = rect.top - wrapRect.top + rect.height / 2;
-      for (let i = 0; i < 6; i++) {
+      if (arenaWrap.childElementCount > 14) return;
+      const px = (parseFloat(el.style.left) || 50) - 50;
+      const py = (parseFloat(el.style.top) || 50) - 50;
+      const rad = (angle * Math.PI) / 180;
+      const cosA = Math.cos(rad), sinA = Math.sin(rad);
+      const cxPct = 50 + px * cosA - py * sinA;
+      const cyPct = 50 + px * sinA + py * cosA;
+      for (let i = 0; i < 4; i++) {
         const p = document.createElement("div");
         p.className = "particle";
-        p.style.left = cx + "px"; p.style.top = cy + "px";
+        p.style.left = cxPct + "%";
+        p.style.top = cyPct + "%";
         p.style.background = color;
-        const a = (Math.PI * 2 * i) / 6, d = 20 + Math.random() * 16;
-        p.style.setProperty("--dx", Math.cos(a) * d + "px");
-        p.style.setProperty("--dy", Math.sin(a) * d + "px");
+        const a = (Math.PI * 2 * i) / 4, d = 18 + Math.random() * 14;
+        p.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px");
+        p.style.setProperty("--dy", Math.round(Math.sin(a) * d) + "px");
         arenaWrap.appendChild(p);
-        setTimeout(() => { if (p.parentNode) p.remove(); }, 430);
+        setTimeout(() => { if (p.parentNode) p.remove(); }, 370);
       }
     }
 
@@ -1040,7 +1051,6 @@
       };
     }
 
-    // 1. Seviye: 5 sayı, 2. Seviye: 6 sayı ... 31-500. Seviye: max 35 sayı (Şaşırtmacasız)
     function getLevelConfig(lvl) {
       const ch = CHAPTERS.find(c => lvl >= c.start && lvl <= c.end) || CHAPTERS[CHAPTERS.length - 1];
       const count = Math.min(MAX_NUMBERS, 4 + lvl);
@@ -1079,31 +1089,37 @@
       return pts;
     }
 
+    // Tek CSS değişkeni ile GPU hızlandırmalı akıcı döngü
     function startLoop() {
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      lastFeverState = false; lastFrozenState = false;
       let last = performance.now();
       function frame(now) {
         if (isGameOver) { rafId = null; return; }
         const dt = Math.min(40, now - last) / 16.67;
         last = now;
         const isFever = now < feverUntil;
-        const isFrozen = now < freezeUntil;
+        const isFrozen = !isFever && (now < freezeUntil);
         const isSlow = now < slowUntil;
-        arena.classList.toggle("fever", isFever);
-        arena.classList.toggle("frozen", !isFever && isFrozen);
-        timerText.classList.toggle("fever", isFever);
-        timerText.classList.toggle("frozen", !isFever && isFrozen);
-        feverBadge.classList.toggle("show", isFever);
+
+        if (isFever !== lastFeverState) {
+          lastFeverState = isFever;
+          arena.classList.toggle("fever", isFever);
+          timerText.classList.toggle("fever", isFever);
+          feverBadge.classList.toggle("show", isFever);
+        }
+        if (isFrozen !== lastFrozenState) {
+          lastFrozenState = isFrozen;
+          arena.classList.toggle("frozen", isFrozen);
+          timerText.classList.toggle("frozen", isFrozen);
+        }
 
         if (!isFrozen) {
           const mult = isSlow ? 0.3 : isFever ? 0.75 : 1;
           angle = (angle + rotSpeed * spinDir * mult * dt + 360) % 360;
-          arena.style.transform = `rotate(${angle}deg)`;
-          const cells = arena.children;
-          const counterRot = `translate(-50%, -50%) rotate(${-angle}deg)`;
-          for (let i = 0; i < cells.length; i++) {
-            cells[i].style.transform = counterRot;
-          }
+          const deg = angle.toFixed(2);
+          arena.style.transform = `translate3d(0, 0, 0) rotate(${deg}deg)`;
+          arena.style.setProperty("--neg-angle", `${-deg}deg`);
         }
         rafId = requestAnimationFrame(frame);
       }
@@ -1112,6 +1128,7 @@
 
     function buildBoard(cfg, rng = Math.random) {
       clearArenaVisuals();
+      arena.style.setProperty("--neg-angle", `${-angle.toFixed(2)}deg`);
       sequence = [];
       if (cfg.step2) {
         const startOdd = (save.level % 2 === 1) ? 1 : 2;
@@ -1129,20 +1146,23 @@
       }
       const coords = generatePositions(allItems.length, rng);
       const cellSize = allItems.length > 28 ? 31 : allItems.length > 18 ? 36 : 42;
+      const frag = document.createDocumentFragment();
       allItems.forEach((item, idx) => {
         if (!coords[idx]) return;
         const el = document.createElement("div");
         el.className = "cell" + (cfg.ghost && rng() > 0.45 ? " ghost" : "");
-        el.style.left = coords[idx].x + "%"; el.style.top = coords[idx].y + "%";
-        el.style.width = cellSize + "px"; el.style.height = cellSize + "px";
+        el.style.left = coords[idx].x.toFixed(2) + "%";
+        el.style.top = coords[idx].y.toFixed(2) + "%";
+        el.style.width = cellSize + "px";
+        el.style.height = cellSize + "px";
         el.style.fontSize = Math.floor(cellSize * 0.44) + "px";
         el.dataset.val = item.val;
         el.dataset.outer = coords[idx].r > 26 ? "1" : "0";
-        el.style.transform = `translate(-50%, -50%) rotate(${-angle}deg)`;
         el.textContent = item.val;
         el.addEventListener("pointerdown", (e) => { e.preventDefault(); handleTap(el, item); });
-        arena.appendChild(el);
+        frag.appendChild(el);
       });
+      arena.appendChild(frag);
       updateTargetUI();
     }
 
@@ -1171,7 +1191,7 @@
       gameMode = mode;
       isGameOver = false; errors = 0; score = 0; combo = 0; angle = 0; spinDir = 1;
       freezeUntil = 0; slowUntil = 0; feverUntil = 0; lastTapTs = performance.now();
-      doubleClaimed = false; lastEarnedCoins = 0;
+      doubleClaimed = false; lastEarnedCoins = 0; lastTimerStr = ""; lastStrokeColor = "";
       scoreText.textContent = "0"; errText.textContent = "0";
       comboBadge.classList.remove("show"); feverBadge.classList.remove("show");
 
@@ -1238,12 +1258,18 @@
 
     function updateTimerUI() {
       const sec = Math.ceil(Math.max(0, timeLeft));
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      timerText.textContent = `${m}:${s}`;
+      const str = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      if (str !== lastTimerStr) {
+        lastTimerStr = str;
+        timerText.textContent = str;
+      }
       const ratio = Math.max(0, Math.min(1, timeLeft / maxTime));
-      ringFg.style.strokeDashoffset = 351.86 * (1 - ratio);
-      ringFg.style.stroke = performance.now() < feverUntil ? "#f97316" : ratio < 0.25 ? "#f43f5e" : ratio < 0.5 ? "#fbbf24" : "var(--accent)";
+      ringFg.style.strokeDashoffset = (351.86 * (1 - ratio)).toFixed(1);
+      const col = performance.now() < feverUntil ? "#f97316" : ratio < 0.25 ? "#f43f5e" : ratio < 0.5 ? "#fbbf24" : "var(--accent)";
+      if (col !== lastStrokeColor) {
+        lastStrokeColor = col;
+        ringFg.style.stroke = col;
+      }
     }
 
     function updateTargetUI() {
@@ -1256,7 +1282,7 @@
       if (item.val === sequence[seqIndex]) {
         const react = Math.min(3500, Math.max(120, now - lastTapTs));
         lastTapTs = now;
-        save.totalCorrect++; save.totalReactionMs += react;
+        save.totalCorrect++; save.totalReactionMs += react; saveDirty = true;
         if (timeLeft <= 10) save.clutchCorrect++;
         if (el.dataset.outer === "1") { save.outerCorrect++; save.outerReactionMs += react; }
         if (gameMode === "diagnostic") { diagTapSum += react; diagTapCount++; }
@@ -1304,7 +1330,7 @@
           updateTargetUI();
         }
       } else {
-        errors++; save.totalWrong++; combo = 0; feverUntil = 0;
+        errors++; save.totalWrong++; combo = 0; feverUntil = 0; saveDirty = true;
         if (timeLeft <= 10) save.clutchWrong++;
         comboBadge.classList.remove("show"); feverBadge.classList.remove("show");
         errText.textContent = errors;
@@ -1314,10 +1340,9 @@
         document.body.classList.add("shake");
         playTone(150, 0.16, "sawtooth");
         if (navigator.vibrate) navigator.vibrate(65);
-        setTimeout(() => { el.classList.remove("wrong"); document.body.classList.remove("shake"); }, 260);
+        setTimeout(() => { el.classList.remove("wrong"); document.body.classList.remove("shake"); }, 230);
         if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Hata cezasıyla süre bitti!" : "Time ran out from mistake penalty!");
       }
-      persist();
     }
 
     function calcCognitiveMetrics() {
@@ -1453,8 +1478,8 @@
         if (gameMode === "campaign" && !save.isVip && save.hearts > 0) {
           save.hearts--;
           if (!save.lastHeartTs) save.lastHeartTs = Date.now();
-          persist();
         }
+        persist();
 
         const progressInfo = save.lang === "tr"
           ? `${sequence.length} sayının ${seqIndex} tanesini buldun! İlerlemeni kaybetme.`
@@ -1886,7 +1911,6 @@
       showToast(`+${reward} 🪙`);
     };
 
-    // Ana Ekran Butonları
     document.getElementById("homePlayBtn").addEventListener("click", () => startGame("campaign", save.level));
     document.getElementById("homeDiagBtn").addEventListener("click", openDiagnosticIntro);
     document.getElementById("homeEndlessBtn").addEventListener("click", () => startGame("endless"));
@@ -1900,7 +1924,6 @@
     document.getElementById("homeSettingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
     document.getElementById("homeLangBtn").addEventListener("click", () => { save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs(); });
 
-    // Can & Satın Alma Modal Butonları
     document.getElementById("adHeartBtn").addEventListener("click", () => {
       showRewardedAd(() => {
         save.hearts = Math.min(MAX_HEARTS, save.hearts + 1);
@@ -1921,7 +1944,6 @@
       document.getElementById("shopModal").classList.add("open");
     });
 
-    // Oyun İçi Butonlar
     document.getElementById("homeBackBtn").addEventListener("click", showHome);
     document.getElementById("modesBtn").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("wheelBtn").addEventListener("click", openWheelModal);
