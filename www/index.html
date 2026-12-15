@@ -982,9 +982,8 @@
       }
     }
 
-    /* GOOGLE PLAY BILLING (TL GOLD PAKETLERİ & VIP) */
+    /* GOOGLE PLAY BILLING 8.0.0 (TL GOLD PAKETLERİ & VIP) */
     let storePrices = {};
-    let billingReady = false;
 
     function grantPurchasedProduct(productId) {
       if (productId === VIP_SKU) {
@@ -1004,49 +1003,22 @@
       }
     }
 
-    function initBilling() {
-      if (billingReady) return;
-      if (!window.CdvPurchase || !window.CdvPurchase.store) return;
-      try {
-        const { store, ProductType, Platform } = window.CdvPurchase;
-        const allProds = TL_GOLD_PACKS.map(p => ({
-          id: p.sku, type: ProductType.CONSUMABLE, platform: Platform.GOOGLE_PLAY
-        }));
-        allProds.push({ id: VIP_SKU, type: ProductType.NON_CONSUMABLE, platform: Platform.GOOGLE_PLAY });
-        store.register(allProds);
+    window.onPlayBillingSuccess = (sku) => {
+      grantPurchasedProduct(sku);
+    };
 
-        store.when().productUpdated(prod => {
-          if (prod && prod.id && prod.pricing && prod.pricing.price) {
-            storePrices[prod.id] = prod.pricing.price;
-          }
-        }).approved(tx => {
-          const pid = tx.products && tx.products[0] ? tx.products[0].id : "";
-          grantPurchasedProduct(pid);
-          tx.finish();
-        });
+    function initBilling() {}
 
-        store.initialize([Platform.GOOGLE_PLAY]);
-        billingReady = true;
-      } catch (e) {}
-    }
-
-    window.purchaseTlProduct = (sku) => {
-      initBilling();
-      if (!window.CdvPurchase || !window.CdvPurchase.store) {
+    window.purchaseTlProduct = async (sku) => {
+      const billing = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PlayBilling;
+      if (!billing) {
         showToast(save.lang === "tr" ? "💳 Google Play mağazasına bağlanılamadı." : "💳 Google Play store unavailable.");
         return;
       }
       try {
-        const { store, Platform } = window.CdvPurchase;
-        const prod = store.get(sku, Platform.GOOGLE_PLAY);
-        const offer = prod && prod.getOffer ? prod.getOffer() : null;
-        if (offer) {
-          offer.order();
-        } else {
-          showToast(save.lang === "tr" ? "⏳ Paket Play Store'da onay aşamasında." : "⏳ Pack pending Play Store approval.");
-        }
+        await billing.purchase({ sku });
       } catch (e) {
-        showToast(save.lang === "tr" ? "Ödeme başlatılamadı." : "Could not start purchase.");
+        showToast(save.lang === "tr" ? "⏳ Paket Play Store'da onay aşamasında." : "⏳ Pack pending Play Store approval.");
       }
     };
 
