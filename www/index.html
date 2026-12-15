@@ -58,7 +58,7 @@
       position: fixed; inset: 0; z-index: 40;
       background: linear-gradient(180deg, var(--bg-glow) 0%, var(--bg) 70%);
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 0px) + 16px) 18px calc(env(safe-area-inset-bottom, 0px) + 44px) 18px;
+      padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 42px) 16px;
     }
     .home-screen.hidden { display: none; }
     .home-top {
@@ -71,30 +71,36 @@
       font-size: 12px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
     }
+    .player-badge-btn {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text); border-radius: 999px; padding: 5px 12px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
     .home-hero {
       width: 100%; max-width: 390px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
     .home-logo-ring {
-      width: 92px; height: 92px; border-radius: 50%;
+      width: 82px; height: 82px; border-radius: 50%;
       background: var(--arena-bg); border: 3px solid var(--accent);
       display: flex; align-items: center; justify-content: center;
-      font-size: 40px; margin-bottom: 2px;
+      font-size: 36px; margin-bottom: 2px;
     }
     .home-title {
-      margin: 0; font-size: 30px; font-weight: 900; letter-spacing: 0.5px;
+      margin: 0; font-size: 28px; font-weight: 900; letter-spacing: 0.5px;
       color: var(--accent);
     }
     .home-sub {
-      margin: 0; font-size: 12px; color: var(--muted); max-width: 300px; line-height: 1.4;
+      margin: 0; font-size: 12px; color: var(--muted); max-width: 310px; line-height: 1.35;
     }
     .home-stats-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      width: 100%; margin: 4px 0 6px;
+      width: 100%; margin: 4px 0;
     }
     .home-stat {
       background: var(--card); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px; padding: 9px 6px; text-align: center;
+      border-radius: 14px; padding: 8px 6px; text-align: center;
     }
     .home-stat-val { font-size: 15px; font-weight: 900; color: var(--accent); }
     .home-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
@@ -102,11 +108,17 @@
       width: 100%; max-width: 390px; display: flex; flex-direction: column; gap: 8px;
     }
     .btn-play-main {
-      width: 100%; padding: 15px; border-radius: 16px; border: none;
+      width: 100%; padding: 14px; border-radius: 16px; border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #090d16; font-size: 17px; font-weight: 900; cursor: pointer;
+      color: #090d16; font-size: 16px; font-weight: 900; cursor: pointer;
     }
     .btn-play-main:active { transform: scale(0.98); }
+    .btn-home-pvp {
+      width: 100%; padding: 12px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(249,115,22,0.22));
+      border: 1px solid rgba(251,113,133,0.55); color: #fecdd3;
+      font-size: 13px; font-weight: 900; cursor: pointer;
+    }
     .home-mode-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
@@ -115,23 +127,17 @@
       color: var(--text); border-radius: 14px; padding: 11px 8px;
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .btn-home-diag {
-      width: 100%; padding: 11px; border-radius: 14px;
-      background: rgba(251,191,36,0.18);
-      border: 1px solid rgba(251,191,36,0.45); color: #fde68a;
-      font-size: 13px; font-weight: 800; cursor: pointer;
-    }
     .home-bottom-nav {
-      width: 100%; max-width: 390px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      width: 100%; max-width: 400px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
     }
     .home-nav-btn {
       background: var(--card); border: 1px solid rgba(255,255,255,0.09);
-      color: var(--text); border-radius: 14px; padding: 9px 4px;
+      color: var(--text); border-radius: 14px; padding: 8px 2px;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      font-size: 10px; font-weight: 700; cursor: pointer;
     }
-    .home-nav-btn span:first-child { font-size: 18px; }
+    .home-nav-btn span:first-child { font-size: 17px; }
 
     /* OYUN EKRANI */
     .header-row {
@@ -174,6 +180,19 @@
     .timer-display.frozen { color: #38bdf8; }
     .timer-display.fever { color: #f97316; }
 
+    /* 1v1 CANLI YARIŞ BARI */
+    .pvp-bar {
+      display: none; width: 100%; max-width: 440px;
+      background: var(--card); border: 1px solid rgba(244,63,94,0.45);
+      border-radius: 12px; padding: 6px 10px; gap: 8px; align-items: center;
+    }
+    .pvp-bar.show { display: grid; grid-template-columns: 1fr 1fr; }
+    .pvp-side { display: flex; flex-direction: column; gap: 3px; }
+    .pvp-name { font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; }
+    .pvp-track { width: 100%; height: 7px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .pvp-fill-me { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
+    .pvp-fill-opp { height: 100%; width: 0%; background: #f43f5e; transition: width 0.25s; }
+
     .target-strip {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; max-width: 440px;
@@ -204,8 +223,8 @@
 
     .arena-wrap {
       position: relative;
-      width: min(76vw, 310px);
-      height: min(76vw, 310px);
+      width: min(74vw, 300px);
+      height: min(74vw, 300px);
       border-radius: 50%;
       background: var(--arena-bg);
       border: 3px solid var(--arena-border);
@@ -246,16 +265,16 @@
 
     .modal {
       position: fixed; inset: 0; background: rgba(5, 8, 16, 0.95);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
     }
     .modal.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 390px; max-height: 85dvh; overflow-y: auto;
+      width: 100%; max-width: 400px; max-height: 86dvh; overflow-y: auto;
       background: var(--card-solid); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 22px; padding: 20px; text-align: center;
+      border-radius: 22px; padding: 18px; text-align: center;
     }
     .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
     .modal-header h2 { margin: 0; font-size: 18px; }
     .close-x {
@@ -275,6 +294,7 @@
     .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); margin-bottom: 0; }
 
     .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
       color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
@@ -283,7 +303,7 @@
 
     .chapter-card, .shop-item, .ach-item, .stat-card {
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px; padding: 12px; margin-bottom: 8px; text-align: left;
+      border-radius: 14px; padding: 11px; margin-bottom: 8px; text-align: left;
     }
     .chapter-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .chapter-title { font-size: 14px; font-weight: 800; }
@@ -296,13 +316,67 @@
     .lvl-btn.locked { opacity: 0.35; cursor: not-allowed; }
     .lvl-btn.current { border-color: var(--accent); background: rgba(56,189,248,0.2); }
 
+    .gold-pack-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    .gold-pack-card {
+      background: linear-gradient(180deg, rgba(251,191,36,0.14), rgba(251,191,36,0.04));
+      border: 1px solid rgba(251,191,36,0.4); border-radius: 14px; padding: 10px 8px; text-align: center;
+    }
+    .gold-pack-amt { font-size: 16px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .gold-pack-tag { font-size: 10px; color: #fde68a; font-weight: 700; margin-bottom: 6px; }
+
     .shop-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .shop-btn {
       padding: 8px 12px; border-radius: 10px; border: none; font-size: 12px; font-weight: 800; cursor: pointer;
       background: var(--gold); color: #090d16; white-space: nowrap;
     }
+    .shop-btn.tl-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .shop-btn.equipped { background: var(--success); color: #04120e; }
     .shop-btn.owned { background: rgba(255,255,255,0.15); color: var(--text); }
+
+    /* SIRALAMA TABLOSU */
+    .rank-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 6px; text-align: left;
+    }
+    .rank-row.me { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+    .rank-pos { width: 28px; font-size: 13px; font-weight: 900; color: var(--gold); text-align: center; }
+    .rank-info { flex: 1; min-width: 0; }
+    .rank-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-sub { font-size: 10px; color: var(--muted); }
+    .rank-score { font-size: 13px; font-weight: 900; color: var(--accent); text-align: right; }
+    .my-rank-footer {
+      margin-top: 10px; padding: 10px; border-radius: 12px;
+      background: rgba(56,189,248,0.16); border: 1px solid var(--accent);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;
+    }
+
+    /* 1v1 ODA KUTULARI */
+    .room-code-box {
+      font-size: 28px; font-weight: 900; letter-spacing: 5px; color: var(--gold);
+      background: rgba(251,191,36,0.12); border: 2px dashed rgba(251,191,36,0.5);
+      border-radius: 14px; padding: 12px; margin: 10px 0;
+    }
+    .code-input {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.07); color: #fff; font-size: 18px; font-weight: 900;
+      text-align: center; letter-spacing: 3px; margin-bottom: 10px; outline: none;
+    }
+    .bet-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; }
+    .bet-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .bet-btn.active { border-color: var(--gold); background: rgba(251,191,36,0.2); color: var(--gold); }
+
+    .flag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 14px; }
+    .flag-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 7px 0; font-size: 18px; cursor: pointer;
+    }
+    .flag-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.22); }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .stat-card { margin-bottom: 0; text-align: center; }
@@ -340,7 +414,7 @@
       position: fixed; bottom: 115px; left: 50%; transform: translateX(-50%);
       background: #0f172a; border: 1px solid var(--accent);
       color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      display: none; z-index: 90;
+      display: none; z-index: 95; text-align: center; max-width: 90vw;
     }
     .toast.show { display: block; }
   </style>
@@ -363,6 +437,7 @@
     <div class="home-hero">
       <div class="home-logo-ring">⚡</div>
       <h1 class="home-title" id="homeTitle">ZİHİN HIZI</h1>
+      <button class="player-badge-btn" id="homePlayerBadge">🇹🇷 Oyuncu ✏️</button>
       <p class="home-sub" id="homeSub">Dönen çarkta görsel hızını, odaklanmanı ve reflekslerini test et.</p>
 
       <div class="home-stats-strip">
@@ -383,7 +458,7 @@
 
     <div class="home-actions">
       <button class="btn-play-main" id="homePlayBtn">▶ OYNA (Seviye 1)</button>
-      <button class="btn-home-diag" id="homeDiagBtn">🩺 15 Saniyelik Zihin Testini Yap</button>
+      <button class="btn-home-pvp" id="homePvpBtn">⚔️ 1v1 Arkadaş Odası (Hızlı Olan Kazanır)</button>
       <div class="home-mode-grid">
         <button class="btn-home-mode" id="homeEndlessBtn">♾️ <span data-i18n="endless">Sonsuz</span></button>
         <button class="btn-home-mode" id="homeDailyBtn">📋 <span data-i18n="daily">3 Dk Reçete</span></button>
@@ -392,6 +467,7 @@
 
     <div class="home-bottom-nav">
       <button class="home-nav-btn" id="homeModesNav"><span>🗺️</span><span data-i18n="modes">Modlar</span></button>
+      <button class="home-nav-btn" id="homeRankNav"><span>🏆</span><span data-i18n="world">Dünya</span></button>
       <button class="home-nav-btn" id="homeWheelNav"><span>🎰</span><span data-i18n="wheel">Çark</span></button>
       <button class="home-nav-btn" id="homeShopNav"><span>🛒</span><span id="homeShopLbl">Mağaza</span></button>
       <button class="home-nav-btn" id="homeProfileNav"><span>📊</span><span id="homeProfLbl">Profil</span></button>
@@ -404,13 +480,11 @@
       <button class="icon-btn" id="homeBackBtn">🏠</button>
       <button class="icon-btn" id="modesBtn">☰</button>
     </div>
-    <button class="icon-btn wheel-btn" id="wheelBtn">🎰 <span data-i18n="wheel">Çark</span></button>
+    <button class="icon-btn wheel-btn" id="wheelBtn">🎰</button>
+    <button class="icon-btn" id="rankBtn">🏆</button>
     <button class="hearts-pill" id="gameHeartsPill">❤️❤️❤️</button>
     <button class="coin-pill" id="shopBtn">🪙 <span id="coinText">100</span></button>
-    <div style="display:flex; gap:4px;">
-      <button class="icon-btn" id="profileBtn">👤</button>
-      <button class="icon-btn" id="settingsBtn">⚙️</button>
-    </div>
+    <button class="icon-btn" id="settingsBtn">⚙️</button>
   </div>
 
   <div class="hud-bar">
@@ -422,6 +496,18 @@
     <div class="hud-box right">
       <span class="hud-sub" data-i18n="scoreErr">SKOR / HATA</span>
       <span class="hud-val"><span id="scoreText">0</span> • <span id="errText" style="color:#fb7185">0</span></span>
+    </div>
+  </div>
+
+  <!-- 1v1 CANLI İLERLEME ÇUBUĞU -->
+  <div class="pvp-bar" id="pvpBar">
+    <div class="pvp-side">
+      <div class="pvp-name"><span id="pvpMeLbl">Sen</span><span id="pvpMeCount">0/20</span></div>
+      <div class="pvp-track"><div class="pvp-fill-me" id="pvpMeFill"></div></div>
+    </div>
+    <div class="pvp-side">
+      <div class="pvp-name"><span id="pvpOppLbl">Rakip</span><span id="pvpOppCount">0/20</span></div>
+      <div class="pvp-track"><div class="pvp-fill-opp" id="pvpOppFill"></div></div>
     </div>
   </div>
 
@@ -448,7 +534,7 @@
 
   <div class="bottom-controls">
     <button class="btn-mini" id="restartBtn">↻ <span data-i18n="restart">Yenile</span></button>
-    <button class="btn-mini ad-btn" id="skipBtn">🎬 +30 Sn</button>
+    <button class="btn-mini ad-btn" id="skipBtn">🎬 +15 Sn</button>
     <button class="btn-mini" id="shareBtn">📸 <span data-i18n="story">Story Kartı</span></button>
   </div>
 
@@ -458,12 +544,82 @@
       <h2 id="endTitle">Tebrikler!</h2>
       <div class="stars-row" id="starsRow">⭐⭐⭐</div>
       <p id="endDesc" style="color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.45;"></p>
-      <button class="btn-reward" id="doubleCoinBtn" style="display:none;">🎬 Reklam İzle (Altını 2'ye Katla)</button>
-      <button class="btn-reward" id="rewardBtn" style="display:none;">🎬 Reklam İzle (+30 Sn Devam Et)</button>
-      <button class="btn-vip" id="coinContinueBtn" style="display:none;">🪙 50 Altın ile +30 Sn Devam Et</button>
+      <button class="btn-reward" id="doubleCoinBtn" style="display:none;">🎬 Reklam İzle (+5 Altın Bonus)</button>
+      <button class="btn-reward" id="rewardBtn" style="display:none;">🎬 Reklam İzle (+15 Sn Devam Et)</button>
+      <button class="btn-vip" id="coinContinueBtn" style="display:none;">🪙 50 Altın ile +25 Sn Devam Et</button>
       <button class="btn-primary" id="nextBtn">Sonraki Seviye</button>
       <button class="btn-story" id="modalStoryBtn">📸 Story Kartı Paylaş</button>
       <button class="btn-secondary" id="retryBtn">Tekrar Oyna</button>
+    </div>
+  </div>
+
+  <!-- DÜNYA SIRALAMASI MODALI -->
+  <div class="modal" id="rankModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏆 <span data-i18n="worldTitle">Dünya Sıralaması</span></h2>
+        <button class="close-x" onclick="closeModals()">✕</button>
+      </div>
+      <div class="tab-row-2">
+        <button class="tab-btn active" id="tabRankWeekly" onclick="loadLeaderboard('weekly')">🔥 Bu Hafta</button>
+        <button class="tab-btn" id="tabRankAll" onclick="loadLeaderboard('all')">🌍 Tüm Zamanlar</button>
+      </div>
+      <div id="rankList" style="max-height:50dvh; overflow-y:auto;"></div>
+      <div class="my-rank-footer">
+        <span id="myRankBar">Sen: #--</span>
+        <button class="icon-btn" id="rankEditNameBtn" style="padding:4px 8px;">✏️ İsim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1v1 ARKADAŞ ODASI MODALI -->
+  <div class="modal" id="pvpModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>⚔️ 1v1 Arkadaş Odası</h2>
+        <button class="close-x" onclick="closePvpModal()">✕</button>
+      </div>
+      <div class="tab-row-2">
+        <button class="tab-btn active" id="tabPvpCreate" onclick="switchPvpTab('create')">Oda Kur</button>
+        <button class="tab-btn" id="tabPvpJoin" onclick="switchPvpTab('join')">Odaya Katıl</button>
+      </div>
+
+      <div id="pvpCreatePane">
+        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Ödül havuzunu seç, oda kodunu arkadaşına gönder. 20 sayıyı ilk bitiren kazanır!</p>
+        <div class="bet-row" id="pvpBetRow">
+          <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
+          <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
+          <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
+        </div>
+        <button class="btn-primary" id="pvpCreateBtn" onclick="createPvpRoom()">Oda Kodu Oluştur ⚔️</button>
+
+        <div id="pvpRoomBox" style="display:none;">
+          <div class="room-code-box" id="pvpCodeDisplay">-----</div>
+          <button class="btn-share" id="pvpShareCodeBtn" onclick="sharePvpCode()">📲 Kodu Arkadaşına Gönder</button>
+          <p id="pvpWaitStatus" style="color:var(--accent); font-size:13px; font-weight:800; margin:8px 0;">⏳ Arkadaşının katılması bekleniyor...</p>
+          <button class="btn-secondary" id="pvpCancelBtn" onclick="cancelPvpRoom()">Odayı İptal Et</button>
+        </div>
+      </div>
+
+      <div id="pvpJoinPane" style="display:none;">
+        <p style="color:var(--muted); font-size:12px; margin:0 0 10px;">Arkadaşının paylaştığı 5 haneli oda kodunu gir:</p>
+        <input class="code-input" id="pvpJoinInput" maxlength="5" placeholder="KODU GİR" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" />
+        <button class="btn-primary" id="pvpJoinBtn" onclick="joinPvpRoom()">Odaya Katıl & Başla ⚡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OYUNCU İSMİ & BAYRAK MODALI -->
+  <div class="modal" id="nameModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🪪 Oyuncu Kartı</h2>
+        <button class="close-x" onclick="closeModals()">✕</button>
+      </div>
+      <p style="color:var(--muted); font-size:12px; margin:0 0 8px;">Dünya Sıralaması ve 1v1 odalarında görünecek adını ve bayrağını seç:</p>
+      <input class="code-input" id="nickInput" maxlength="14" style="letter-spacing:1px; font-size:16px;" placeholder="Takma Adın" />
+      <div class="flag-grid" id="flagGrid"></div>
+      <button class="btn-primary" id="saveNameBtn" onclick="savePlayerIdentity()">Kaydet ✓</button>
     </div>
   </div>
 
@@ -529,10 +685,10 @@
   <div class="modal" id="shopModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 data-i18n="shopTitle">Mağaza & VIP</h2>
+        <h2 data-i18n="shopTitle">Mağaza & Altın Paketleri</h2>
         <button class="close-x" onclick="closeModals()">✕</button>
       </div>
-      <button class="btn-reward" id="freeCoinAdBtn" style="margin-bottom:12px;">🎬 Reklam İzle (+50 Altın Kazan)</button>
+      <button class="btn-reward" id="freeCoinAdBtn" style="margin-bottom:10px;">🎬 Reklam İzle (+5 Altın Kazan)</button>
       <div id="shopContent"></div>
     </div>
   </div>
@@ -569,6 +725,7 @@
     const MAX_NUMBERS = 35;
     const MAX_HEARTS = 3;
     const HEART_REGEN_MS = 15 * 60 * 1000;
+    const FIREBASE_DB_URL = "https://zihin-hizi-default-rtdb.europe-west1.firebasedatabase.app";
 
     const ADMOB_CONFIG = {
       appId: "ca-app-pub-9534578573629234~3082979702",
@@ -576,39 +733,66 @@
       interstitialId: "ca-app-pub-9534578573629234/1348487987"
     };
 
+    const TL_GOLD_PACKS = [
+      { sku: "zh_gold_250", coins: 250, defaultPrice: "29,99 TL", tagTr: "Başlangıç", tagEn: "Starter" },
+      { sku: "zh_gold_750", coins: 750, defaultPrice: "79,99 TL", tagTr: "Popüler 🔥", tagEn: "Popular 🔥" },
+      { sku: "zh_gold_2000", coins: 2000, defaultPrice: "179,99 TL", tagTr: "Avantajlı", tagEn: "Best Value" },
+      { sku: "zh_gold_5000", coins: 5000, defaultPrice: "399,99 TL", tagTr: "Efsane Kasa", tagEn: "Mega Vault" }
+    ];
+    const VIP_SKU = "zh_vip_pass";
+    const VIP_DEFAULT_PRICE = "99,99 TL";
+
+    const UPGRADES = [
+      { id: "time", tr: "Ekstra Başlangıç Süresi", en: "Extra Start Time", descTr: "Her tura +1 sn fazla süreyle başla", descEn: "+1s starting time per level", maxLvl: 5, costs: [150, 300, 550, 900, 1400] },
+      { id: "fever", tr: "Uzun Ateş Modu", en: "Extended Fever Mode", descTr: "Ateş Modu süresini +1 sn uzatır", descEn: "+1s Fever Mode duration", maxLvl: 5, costs: [180, 350, 600, 950, 1500] },
+      { id: "gold", tr: "Altın Çarpanı", en: "Gold Multiplier", descTr: "Bölüm sonu altın ödülünü +%10 artırır", descEn: "+10% level completion coins", maxLvl: 5, costs: [200, 400, 700, 1100, 1750] }
+    ];
+
+    const FRAMES = [
+      { id: "none", tr: "Standart Çerçeve", en: "Standard Frame", ico: "⚪", price: 0 },
+      { id: "gold", tr: "Altın Taç", en: "Golden Crown", ico: "👑", price: 250 },
+      { id: "fire", tr: "Alev Halkası", en: "Flame Ring", ico: "🔥", price: 450 },
+      { id: "bolt", tr: "Şimşek Ustası", en: "Lightning Master", ico: "⚡", price: 700 },
+      { id: "diamond", tr: "Elmas Efsane", en: "Diamond Legend", ico: "💎", price: 1200 }
+    ];
+
+    const FLAGS = ["🇹🇷", "🇦🇿", "🇩🇪", "🇺🇸", "🇬🇧", "🇫🇷", "🇳🇱", "🇧🇪", "🇦🇹", "🇨🇭", "🇸🇦", "🌍"];
+
     const I18N = {
       tr: {
-        modes: "Modlar", wheel: "Çark", scoreErr: "SKOR / HATA", nextNum: "Sıradaki",
+        modes: "Modlar", world: "Dünya", wheel: "Çark", scoreErr: "SKOR / HATA", nextNum: "Sıradaki",
         pwHint: "İpucu", pwFreeze: "Dondur", pwSlow: "Yavaşlat", pwClear: "Çöz (2x)",
         restart: "Yenile", story: "Story Kartı", modesTitle: "Modlar & Bölümler",
-        wheelTitle: "🎰 Günlük Şans Çarkı",
+        worldTitle: "Dünya Sıralaması", wheelTitle: "🎰 Günlük Şans Çarkı",
         campaign: "Sefer (500)", endless: "Sonsuz", daily: "3 Dk Reçete",
-        shopTitle: "Mağaza & VIP", profileTitle: "Bilişsel Telemetri",
+        shopTitle: "Mağaza & Altın Paketleri", profileTitle: "Bilişsel Telemetri",
         settingsTitle: "Ayarlar", level: "Seviye", endlessMode: "SONSUZ MOD", dailyMode: "GÜNLÜK 3 DK REÇETE",
-        campaignMode: "SEFER", diagMode: "ZİHİN TESTİ", congrats: "Tebrikler!", timeUp: "Süre Bitti",
+        campaignMode: "SEFER", diagMode: "ZİHİN TESTİ", pvpMode: "1v1 DÜELLO",
+        congrats: "Tebrikler!", timeUp: "Süre Bitti",
         nextLevel: "Sonraki Seviye", playAgain: "Tekrar Oyna", shareStory: "📸 F1 Kıyaslamalı Story Paylaş",
-        rewardAddTime: "🎬 Reklam İzle (+30 Sn Devam Et)", freeCoinsAd: "🎬 Reklam İzle (+50 Altın Kazan)",
-        notEnoughCoins: "Yetersiz altın! Reklam izleyerek veya mağazadan altın alabilirsin.",
+        rewardAddTime: "🎬 Reklam İzle (+15 Sn Devam Et)", freeCoinsAd: "🎬 Reklam İzle (+5 Altın Kazan)",
+        notEnoughCoins: "Yetersiz altın! Mağazadan altın paketi alabilirsin.",
         storySaved: "📸 Story kartı indirildi! Instagram/TikTok'ta paylaşabilirsin.",
         frozenMsg: "❄️ Zaman ve çark 5 saniye donduruldu!", slowMsg: "🐢 Çark 8 saniye yavaşlatıldı!",
-        feverMsg: "🔥 ATEŞ MODU! 5 sn zaman durdu & 2x Puan!",
+        feverMsg: "🔥 ATEŞ MODU! Zaman durdu & 2x Puan!",
         autoClearMsg: "⚡ Sıradaki 2 sayı otomatik çözüldü!"
       },
       en: {
-        modes: "Modes", wheel: "Wheel", scoreErr: "SCORE / ERR", nextNum: "Next",
+        modes: "Modes", world: "World", wheel: "Wheel", scoreErr: "SCORE / ERR", nextNum: "Next",
         pwHint: "Hint", pwFreeze: "Freeze", pwSlow: "Slow-Mo", pwClear: "Solve (2x)",
         restart: "Reset", story: "Story Card", modesTitle: "Modes & Chapters",
-        wheelTitle: "🎰 Daily Lucky Wheel",
+        worldTitle: "World Leaderboard", wheelTitle: "🎰 Daily Lucky Wheel",
         campaign: "Campaign", endless: "Endless", daily: "3-Min Plan",
-        shopTitle: "Shop & VIP", profileTitle: "Cognitive Telemetry",
+        shopTitle: "Shop & Gold Packs", profileTitle: "Cognitive Telemetry",
         settingsTitle: "Settings", level: "Level", endlessMode: "ENDLESS MODE", dailyMode: "DAILY 3-MIN PLAN",
-        campaignMode: "CAMPAIGN", diagMode: "BRAIN TEST", congrats: "Awesome!", timeUp: "Time's Up",
+        campaignMode: "CAMPAIGN", diagMode: "BRAIN TEST", pvpMode: "1v1 DUEL",
+        congrats: "Awesome!", timeUp: "Time's Up",
         nextLevel: "Next Level", playAgain: "Play Again", shareStory: "📸 Share F1 Status Story",
-        rewardAddTime: "🎬 Watch Ad (+30s Continue)", freeCoinsAd: "🎬 Watch Ad (+50 Free Coins)",
-        notEnoughCoins: "Not enough coins! Watch an ad or visit the Shop.",
+        rewardAddTime: "🎬 Watch Ad (+15s Continue)", freeCoinsAd: "🎬 Watch Ad (+5 Free Coins)",
+        notEnoughCoins: "Not enough coins! Get a Gold Pack in the Shop.",
         storySaved: "📸 Story card downloaded! Ready for Instagram/TikTok.",
         frozenMsg: "❄️ Time & wheel frozen for 5s!", slowMsg: "🐢 Wheel slowed for 8s!",
-        feverMsg: "🔥 FEVER MODE! 5s Freeze & 2x Points!",
+        feverMsg: "🔥 FEVER MODE! Freeze & 2x Points!",
         autoClearMsg: "⚡ Next 2 numbers auto-solved!"
       }
     };
@@ -642,28 +826,47 @@
     ];
 
     const ACHIEVEMENTS = [
-      { id: "first_win", tr: "İlk Zafer", en: "First Victory", descTr: "1. seviyeyi tamamla", descEn: "Complete level 1", reward: 30, check: s => s.maxLevel > 1 },
-      { id: "combo_10", tr: "Ateş Ustası", en: "Fever Master", descTr: "x10 kombo ile Ateş Modu aç", descEn: "Trigger Fever Mode (x10)", reward: 50, check: s => s.bestCombo >= 10 },
-      { id: "flawless_5", tr: "Keskin Göz", en: "Sharp Eye", descTr: "5 bölümü hatasız bitir", descEn: "5 flawless levels", reward: 75, check: s => s.flawlessWins >= 5 },
-      { id: "lvl_25", tr: "Çark Ustası", en: "Wheel Master", descTr: "25. seviyeye ulaş", descEn: "Reach level 25", reward: 100, check: s => s.maxLevel >= 25 },
-      { id: "lvl_100", tr: "Zihin Efsanesi", en: "Mind Legend", descTr: "100. seviyeye ulaş", descEn: "Reach level 100", reward: 200, check: s => s.maxLevel >= 100 },
-      { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 80, check: s => s.endlessBest >= 30 },
-      { id: "daily_1", tr: "Reçete Şampiyonu", en: "Plan Champ", descTr: "1 Günlük 3 Dk Reçete bitir", descEn: "Complete 1 Daily 3-Min Plan", reward: 60, check: s => s.dailyStreak >= 1 },
-      { id: "fast_react", tr: "Şimşek Tepki", en: "Lightning Reflex", descTr: "100 doğru dokunuşa ulaş", descEn: "Reach 100 correct taps", reward: 60, check: s => s.totalCorrect >= 100 }
+      { id: "first_win", tr: "İlk Zafer", en: "First Victory", descTr: "1. seviyeyi tamamla", descEn: "Complete level 1", reward: 15, check: s => s.maxLevel > 1 },
+      { id: "combo_10", tr: "Ateş Ustası", en: "Fever Master", descTr: "x10 kombo ile Ateş Modu aç", descEn: "Trigger Fever Mode (x10)", reward: 25, check: s => s.bestCombo >= 10 },
+      { id: "flawless_5", tr: "Keskin Göz", en: "Sharp Eye", descTr: "5 bölümü hatasız bitir", descEn: "5 flawless levels", reward: 35, check: s => s.flawlessWins >= 5 },
+      { id: "pvp_1", tr: "Düello Şampiyonu", en: "Duel Champ", descTr: "1v1 arkadaş odasında maç kazan", descEn: "Win a 1v1 friend match", reward: 40, check: s => (s.pvpWins || 0) >= 1 },
+      { id: "lvl_25", tr: "Çark Ustası", en: "Wheel Master", descTr: "25. seviyeye ulaş", descEn: "Reach level 25", reward: 50, check: s => s.maxLevel >= 25 },
+      { id: "lvl_100", tr: "Zihin Efsanesi", en: "Mind Legend", descTr: "100. seviyeye ulaş", descEn: "Reach level 100", reward: 100, check: s => s.maxLevel >= 100 },
+      { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 40, check: s => s.endlessBest >= 30 },
+      { id: "fast_react", tr: "Şimşek Tepki", en: "Lightning Reflex", descTr: "100 doğru dokunuşa ulaş", descEn: "Reach 100 correct taps", reward: 30, check: s => s.totalCorrect >= 100 }
     ];
 
     const WHEEL_PRIZES = [
-      { label: "+25 🪙", coins: 25, color: "#1e3a8a" },
-      { label: "+100 🪙", coins: 100, color: "#9333ea" },
-      { label: "+15 🪙", coins: 15, color: "#0f766e" },
-      { label: "+250 🪙", coins: 250, color: "#d97706" },
-      { label: "+40 🪙", coins: 40, color: "#1d4ed8" },
-      { label: "+75 🪙", coins: 75, color: "#be185d" },
-      { label: "+30 🪙", coins: 30, color: "#047857" },
-      { label: "+150 🪙", coins: 150, color: "#b91c1c" }
+      { label: "+5 🪙", coins: 5, color: "#1e3a8a" },
+      { label: "+15 🪙", coins: 15, color: "#9333ea" },
+      { label: "+5 🪙", coins: 5, color: "#0f766e" },
+      { label: "+25 🪙", coins: 25, color: "#d97706" },
+      { label: "+10 🪙", coins: 10, color: "#1d4ed8" },
+      { label: "+15 🪙", coins: 15, color: "#be185d" },
+      { label: "+5 🪙", coins: 5, color: "#047857" },
+      { label: "+20 🪙", coins: 20, color: "#b91c1c" }
     ];
 
+    function getWeekKey() {
+      const d = new Date();
+      const jan1 = new Date(d.getFullYear(), 0, 1);
+      const days = Math.floor((d - jan1) / 86400000);
+      const week = Math.ceil((days + jan1.getDay() + 1) / 7);
+      return `${d.getFullYear()}-W${week}`;
+    }
+
     const defaultSave = {
+      playerId: "zh_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36),
+      nickname: "Oyuncu#" + Math.floor(1000 + Math.random() * 9000),
+      flag: (navigator.language || "tr").startsWith("en") ? "🌍" : "🇹🇷",
+      frame: "none",
+      ownedFrames: ["none"],
+      upgTime: 0,
+      upgFever: 0,
+      upgGold: 0,
+      pvpWins: 0,
+      weeklyKey: getWeekKey(),
+      weeklyPoints: 0,
       level: 1,
       maxLevel: 1,
       coins: 100,
@@ -700,11 +903,7 @@
 
     function loadSave() {
       let parsed = {};
-      try {
-        parsed = JSON.parse(localStorage.getItem("zh_save_v2") || "{}") || {};
-      } catch (e) {
-        parsed = {};
-      }
+      try { parsed = JSON.parse(localStorage.getItem("zh_save_v2") || "{}") || {}; } catch (e) {}
       const s = Object.assign({}, defaultSave, parsed);
       s.level = Math.max(1, Math.min(MAX_LEVEL, parseInt(s.level, 10) || 1));
       s.maxLevel = Math.max(s.level, Math.min(MAX_LEVEL, parseInt(s.maxLevel, 10) || 1));
@@ -713,18 +912,23 @@
       if (!s.stars || typeof s.stars !== "object") s.stars = {};
       if (!Array.isArray(s.ownedThemes)) s.ownedThemes = ["cyber"];
       if (!Array.isArray(s.ownedTiles)) s.ownedTiles = ["organic"];
+      if (!Array.isArray(s.ownedFrames)) s.ownedFrames = ["none"];
       if (!Array.isArray(s.claimedAch)) s.claimedAch = [];
+      const curWk = getWeekKey();
+      if (s.weeklyKey !== curWk) { s.weeklyKey = curWk; s.weeklyPoints = 0; }
       return s;
     }
 
     let save = loadSave();
     let saveDirty = false;
 
+    function getFrameIcon(id) {
+      const f = FRAMES.find(x => x.id === id);
+      return f && f.id !== "none" ? f.ico : "";
+    }
+
     function regenHearts() {
-      if (save.isVip) {
-        save.hearts = MAX_HEARTS;
-        return;
-      }
+      if (save.isVip) { save.hearts = MAX_HEARTS; return; }
       if (save.hearts < MAX_HEARTS && save.lastHeartTs > 0) {
         const elapsed = Date.now() - save.lastHeartTs;
         if (elapsed >= HEART_REGEN_MS) {
@@ -754,9 +958,7 @@
       document.getElementById("gameHeartsPill").textContent = hTxt;
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && saveDirty) persist();
-    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && saveDirty) persist(); });
 
     function getTodayStr(offsetDays = 0) {
       const d = new Date();
@@ -780,28 +982,90 @@
       }
     }
 
+    /* GOOGLE PLAY BILLING (TL GOLD PAKETLERİ & VIP) */
+    let storePrices = {};
+    let billingReady = false;
+
+    function grantPurchasedProduct(productId) {
+      if (productId === VIP_SKU) {
+        save.isVip = true;
+        save.hearts = MAX_HEARTS;
+        persist();
+        renderShop();
+        showToast(save.lang === "tr" ? "👑 VIP Üyelik aktif edildi!" : "👑 VIP Pass activated!");
+        return;
+      }
+      const pack = TL_GOLD_PACKS.find(p => p.sku === productId);
+      if (pack) {
+        save.coins += pack.coins;
+        persist();
+        renderShop();
+        showToast(`🎉 +${pack.coins} 🪙 hesabına eklendi!`);
+      }
+    }
+
+    function initBilling() {
+      if (billingReady) return;
+      if (!window.CdvPurchase || !window.CdvPurchase.store) return;
+      try {
+        const { store, ProductType, Platform } = window.CdvPurchase;
+        const allProds = TL_GOLD_PACKS.map(p => ({
+          id: p.sku, type: ProductType.CONSUMABLE, platform: Platform.GOOGLE_PLAY
+        }));
+        allProds.push({ id: VIP_SKU, type: ProductType.NON_CONSUMABLE, platform: Platform.GOOGLE_PLAY });
+        store.register(allProds);
+
+        store.when().productUpdated(prod => {
+          if (prod && prod.id && prod.pricing && prod.pricing.price) {
+            storePrices[prod.id] = prod.pricing.price;
+          }
+        }).approved(tx => {
+          const pid = tx.products && tx.products[0] ? tx.products[0].id : "";
+          grantPurchasedProduct(pid);
+          tx.finish();
+        });
+
+        store.initialize([Platform.GOOGLE_PLAY]);
+        billingReady = true;
+      } catch (e) {}
+    }
+
+    window.purchaseTlProduct = (sku) => {
+      initBilling();
+      if (!window.CdvPurchase || !window.CdvPurchase.store) {
+        showToast(save.lang === "tr" ? "💳 Google Play mağazasına bağlanılamadı." : "💳 Google Play store unavailable.");
+        return;
+      }
+      try {
+        const { store, Platform } = window.CdvPurchase;
+        const prod = store.get(sku, Platform.GOOGLE_PLAY);
+        const offer = prod && prod.getOffer ? prod.getOffer() : null;
+        if (offer) {
+          offer.order();
+        } else {
+          showToast(save.lang === "tr" ? "⏳ Paket Play Store'da onay aşamasında." : "⏳ Pack pending Play Store approval.");
+        }
+      } catch (e) {
+        showToast(save.lang === "tr" ? "Ödeme başlatılamadı." : "Could not start purchase.");
+      }
+    };
+
+    /* ADMOB (6 OYUNDA BİR GEÇİŞ + DÜŞÜK ÖDÜLLÜ REKLAM) */
     let admobInitialized = false;
     function getAdMobPlugin() {
       return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob
-        ? window.Capacitor.Plugins.AdMob
-        : null;
+        ? window.Capacitor.Plugins.AdMob : null;
     }
 
     async function initAdMob() {
       const AdMob = getAdMobPlugin();
       if (!AdMob || admobInitialized) return;
-      try {
-        await AdMob.initialize({ initializeForTesting: false });
-        admobInitialized = true;
-      } catch (e) {}
+      try { await AdMob.initialize({ initializeForTesting: false }); admobInitialized = true; } catch (e) {}
     }
 
     async function showRewardedAd(onReward) {
       const AdMob = getAdMobPlugin();
-      if (!AdMob) {
-        onReward();
-        return;
-      }
+      if (!AdMob) { onReward(); return; }
       await initAdMob();
       showToast(save.lang === "tr" ? "🎬 Reklam hazırlanıyor..." : "🎬 Loading ad...");
       try {
@@ -822,7 +1086,7 @@
     async function maybeShowInterstitial() {
       if (save.isVip) return;
       roundsPlayed++;
-      if (roundsPlayed % 3 !== 0 || !ADMOB_CONFIG.interstitialId) return;
+      if (roundsPlayed % 6 !== 0 || !ADMOB_CONFIG.interstitialId) return;
       const AdMob = getAdMobPlugin();
       if (!AdMob) return;
       await initAdMob();
@@ -832,6 +1096,7 @@
       } catch (e) {}
     }
 
+    /* OYUN & FİREBASE DURUM DEĞİŞKENLERİ */
     let gameMode = "campaign";
     let rxCurrentStage = 1;
     let ddaFailStreak = 0, ddaSpeedMult = 1;
@@ -842,9 +1107,338 @@
     let endlessCount = 0, roundsPlayed = 0, lastTapTs = 0, currentCfg = null;
     let diagTapSum = 0, diagTapCount = 0;
     let wheelAngle = 0, isSpinning = false;
-    let lastEarnedCoins = 0, doubleClaimed = false;
     let lastTimerStr = "", lastFeverState = false, lastFrozenState = false;
 
+    /* 1v1 ODA DEĞİŞKENLERİ */
+    let pvpSelectedBet = 0;
+    let pvpRoomCode = "";
+    let pvpRole = "";
+    let pvpSeed = "";
+    let pvpBet = 0;
+    let pvpOppName = "Rakip";
+    let pvpStartTime = 0;
+    let pvpPollTimer = null;
+
+    function clearPvpTimers() {
+      if (pvpPollTimer) { clearInterval(pvpPollTimer); pvpPollTimer = null; }
+    }
+
+    window.selectPvpBet = (b) => {
+      pvpSelectedBet = b;
+      document.querySelectorAll("#pvpBetRow .bet-btn").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.dataset.bet, 10) === b);
+      });
+    };
+
+    window.switchPvpTab = (tab) => {
+      document.getElementById("tabPvpCreate").classList.toggle("active", tab === "create");
+      document.getElementById("tabPvpJoin").classList.toggle("active", tab === "join");
+      document.getElementById("pvpCreatePane").style.display = tab === "create" ? "block" : "none";
+      document.getElementById("pvpJoinPane").style.display = tab === "join" ? "block" : "none";
+    };
+
+    window.createPvpRoom = async () => {
+      if (pvpSelectedBet > 0 && save.coins < pvpSelectedBet) {
+        showToast(t("notEnoughCoins"));
+        return;
+      }
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      const seed = "PVP_" + code + "_" + Date.now();
+      const roomObj = {
+        code,
+        seed,
+        bet: pvpSelectedBet,
+        status: "waiting",
+        createdAt: Date.now(),
+        host: {
+          id: save.playerId,
+          name: `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname}`.trim(),
+          progress: 0,
+          finishMs: 0
+        },
+        guest: null
+      };
+
+      document.getElementById("pvpCreateBtn").disabled = true;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(roomObj)
+        });
+        pvpRoomCode = code;
+        pvpRole = "host";
+        pvpSeed = seed;
+        pvpBet = pvpSelectedBet;
+        document.getElementById("pvpCodeDisplay").textContent = code;
+        document.getElementById("pvpRoomBox").style.display = "block";
+        document.getElementById("pvpCreateBtn").style.display = "none";
+        document.getElementById("pvpBetRow").style.display = "none";
+
+        clearPvpTimers();
+        pvpPollTimer = setInterval(async () => {
+          if (!pvpRoomCode) return;
+          try {
+            const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`);
+            const data = await res.json();
+            if (data && data.guest && data.status === "playing") {
+              clearPvpTimers();
+              if (pvpBet > 0) { save.coins = Math.max(0, save.coins - pvpBet); persist(); }
+              pvpOppName = data.guest.name || "Rakip";
+              resetPvpModalUI();
+              startGame("pvp");
+            }
+          } catch (e) {}
+        }, 1200);
+      } catch (e) {
+        showToast(save.lang === "tr" ? "Bağlantı hatası! İnternetini kontrol et." : "Connection error!");
+      }
+      document.getElementById("pvpCreateBtn").disabled = false;
+    };
+
+    window.sharePvpCode = async () => {
+      if (!pvpRoomCode) return;
+      const msg = save.lang === "tr"
+        ? `⚔️ Zihin Hızı 1v1 Düello! Oda Kodum: ${pvpRoomCode} — Gel kapışalım!`
+        : `⚔️ Brain Speed 1v1 Duel! Room Code: ${pvpRoomCode} — Join now!`;
+      if (navigator.share) {
+        try { await navigator.share({ title: "Zihin Hızı 1v1", text: msg }); return; } catch (e) {}
+      }
+      if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(pvpRoomCode); } catch (e) {}
+      }
+      showToast(save.lang === "tr" ? `📋 Oda kodu kopyalandı: ${pvpRoomCode}` : `📋 Code copied: ${pvpRoomCode}`);
+    };
+
+    function resetPvpModalUI() {
+      document.getElementById("pvpRoomBox").style.display = "none";
+      document.getElementById("pvpCreateBtn").style.display = "block";
+      document.getElementById("pvpBetRow").style.display = "grid";
+    }
+
+    window.cancelPvpRoom = async () => {
+      clearPvpTimers();
+      if (pvpRoomCode) {
+        fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`, { method: "DELETE" }).catch(() => {});
+        pvpRoomCode = "";
+      }
+      resetPvpModalUI();
+    };
+
+    window.closePvpModal = () => {
+      cancelPvpRoom();
+      closeModals();
+    };
+
+    window.joinPvpRoom = async () => {
+      const code = (document.getElementById("pvpJoinInput").value || "").trim().toUpperCase();
+      if (code.length < 4) {
+        showToast(save.lang === "tr" ? "5 haneli oda kodunu gir!" : "Enter the 5-char room code!");
+        return;
+      }
+      document.getElementById("pvpJoinBtn").disabled = true;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`);
+        const room = await res.json();
+        if (!room || room.status !== "waiting") {
+          showToast(save.lang === "tr" ? "Oda bulunamadı veya oyun başlamış!" : "Room not found or already started!");
+          document.getElementById("pvpJoinBtn").disabled = false;
+          return;
+        }
+        if (room.host && room.host.id === save.playerId) {
+          showToast(save.lang === "tr" ? "Kendi kurduğun odaya katılamazsın!" : "Cannot join your own room!");
+          document.getElementById("pvpJoinBtn").disabled = false;
+          return;
+        }
+        const bet = room.bet || 0;
+        if (bet > 0 && save.coins < bet) {
+          showToast(t("notEnoughCoins"));
+          document.getElementById("pvpJoinBtn").disabled = false;
+          return;
+        }
+        if (bet > 0) { save.coins -= bet; persist(); }
+
+        const guestObj = {
+          id: save.playerId,
+          name: `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname}`.trim(),
+          progress: 0,
+          finishMs: 0
+        };
+        await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "playing", guest: guestObj })
+        });
+
+        pvpRoomCode = code;
+        pvpRole = "guest";
+        pvpSeed = room.seed;
+        pvpBet = bet;
+        pvpOppName = (room.host && room.host.name) || "Rakip";
+        document.getElementById("pvpJoinInput").value = "";
+        startGame("pvp");
+      } catch (e) {
+        showToast(save.lang === "tr" ? "Odaya bağlanılamadı!" : "Failed to join room!");
+      }
+      document.getElementById("pvpJoinBtn").disabled = false;
+    };
+
+    function updatePvpHud() {
+      const total = sequence.length || 20;
+      document.getElementById("pvpMeCount").textContent = `${seqIndex}/${total}`;
+      document.getElementById("pvpMeFill").style.width = `${Math.min(100, Math.round((seqIndex / total) * 100))}%`;
+    }
+
+    function startPvpSyncLoop() {
+      clearPvpTimers();
+      const total = sequence.length || 20;
+      document.getElementById("pvpBar").classList.add("show");
+      document.getElementById("pvpMeLbl").textContent = `${save.flag} ${save.nickname}`;
+      document.getElementById("pvpOppLbl").textContent = pvpOppName;
+      document.getElementById("pvpMeCount").textContent = `0/${total}`;
+      document.getElementById("pvpOppCount").textContent = `0/${total}`;
+      document.getElementById("pvpMeFill").style.width = "0%";
+      document.getElementById("pvpOppFill").style.width = "0%";
+
+      const oppRole = pvpRole === "host" ? "guest" : "host";
+      pvpPollTimer = setInterval(async () => {
+        if (isGameOver || gameMode !== "pvp" || !pvpRoomCode) return;
+        try {
+          fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${pvpRole}/progress.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(seqIndex)
+          }).catch(() => {});
+
+          const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${oppRole}.json`);
+          const opp = await res.json();
+          if (opp) {
+            const oProg = opp.progress || 0;
+            document.getElementById("pvpOppCount").textContent = `${oProg}/${total}`;
+            document.getElementById("pvpOppFill").style.width = `${Math.min(100, Math.round((oProg / total) * 100))}%`;
+            if (opp.finishMs && opp.finishMs > 0 && !isGameOver) {
+              endGame(false, save.lang === "tr"
+                ? `${pvpOppName} 20 sayıyı ${(opp.finishMs / 1000).toFixed(2)} sn sürede bitirdi!`
+                : `${pvpOppName} finished first in ${(opp.finishMs / 1000).toFixed(2)}s!`);
+            }
+          }
+        } catch (e) {}
+      }, 1000);
+    }
+
+    /* DÜNYA SIRALAMASI (FIREBASE) */
+    async function syncScoreToWorld() {
+      const m = calcCognitiveMetrics();
+      const curWk = getWeekKey();
+      if (save.weeklyKey !== curWk) { save.weeklyKey = curWk; save.weeklyPoints = 0; }
+      save.weeklyPoints = Math.max(save.weeklyPoints || 0, Math.round(save.totalCorrect * 10 + (save.pvpWins || 0) * 50));
+
+      const payload = {
+        id: save.playerId,
+        name: save.nickname,
+        flag: save.flag,
+        frame: save.frame,
+        mindScore: m.mindScore,
+        weeklyScore: save.weeklyPoints,
+        weeklyKey: curWk,
+        avgMs: m.avgMs,
+        maxLevel: save.maxLevel,
+        pvpWins: save.pvpWins || 0,
+        updatedAt: Date.now()
+      };
+      try {
+        await fetch(`${FIREBASE_DB_URL}/leaderboard/${save.playerId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    window.openRankModal = () => {
+      document.getElementById("rankModal").classList.add("open");
+      loadLeaderboard("weekly");
+    };
+
+    window.loadLeaderboard = async (tab) => {
+      document.getElementById("tabRankWeekly").classList.toggle("active", tab === "weekly");
+      document.getElementById("tabRankAll").classList.toggle("active", tab === "all");
+      const listEl = document.getElementById("rankList");
+      listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">⏳ ${save.lang === "tr" ? "Sıralama yükleniyor..." : "Loading leaderboard..."}</p>`;
+
+      await syncScoreToWorld();
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
+        const raw = await res.json();
+        const curWk = getWeekKey();
+        let arr = raw ? Object.values(raw).filter(Boolean) : [];
+        if (tab === "weekly") {
+          arr = arr.filter(x => x.weeklyKey === curWk && (x.weeklyScore || 0) > 0);
+          arr.sort((a, b) => (b.weeklyScore || 0) - (a.weeklyScore || 0));
+        } else {
+          arr.sort((a, b) => (b.mindScore || 0) - (a.mindScore || 0));
+        }
+
+        const myIdx = arr.findIndex(x => x.id === save.playerId);
+        const myScoreVal = tab === "weekly" ? (save.weeklyPoints || 0) : calcCognitiveMetrics().mindScore;
+        document.getElementById("myRankBar").textContent = `${save.flag} ${save.nickname}: ${myIdx >= 0 ? `#${myIdx + 1}` : "#--"} (${myScoreVal} P)`;
+
+        if (arr.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Henüz bu listede skor yok. İlk sırayı sen kap!" : "No scores yet. Claim #1!"}</p>`;
+          return;
+        }
+
+        let html = "";
+        arr.slice(0, 50).forEach((p, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+          const isMe = p.id === save.playerId;
+          const sc = tab === "weekly" ? (p.weeklyScore || 0) : (p.mindScore || 0);
+          html += `<div class="rank-row ${isMe ? "me" : ""}">
+            <div class="rank-pos">${medal}</div>
+            <div class="rank-info">
+              <div class="rank-name">${p.flag || "🌍"} ${getFrameIcon(p.frame)} ${p.name || "Oyuncu"}</div>
+              <div class="rank-sub">Sv.${p.maxLevel || 1} • ${p.avgMs || 600} ms • ⚔️ ${p.pvpWins || 0}</div>
+            </div>
+            <div class="rank-score">${sc} P</div>
+          </div>`;
+        });
+        listEl.innerHTML = html;
+      } catch (e) {
+        listEl.innerHTML = `<p style="color:#fb7185; font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Bağlantı hatası! Tekrar dene." : "Connection error!"}</p>`;
+      }
+    };
+
+    /* OYUNCU ADI VE BAYRAK SEÇİMİ */
+    let selectedFlagTemp = save.flag;
+    window.openNameModal = () => {
+      selectedFlagTemp = save.flag;
+      document.getElementById("nickInput").value = save.nickname;
+      renderFlagGrid();
+      document.getElementById("nameModal").classList.add("open");
+    };
+
+    function renderFlagGrid() {
+      document.getElementById("flagGrid").innerHTML = FLAGS.map(fl =>
+        `<button class="flag-btn ${fl === selectedFlagTemp ? "active" : ""}" onclick="pickFlag('${fl}')">${fl}</button>`
+      ).join("");
+    }
+
+    window.pickFlag = (fl) => { selectedFlagTemp = fl; renderFlagGrid(); };
+
+    window.savePlayerIdentity = () => {
+      const val = (document.getElementById("nickInput").value || "").trim();
+      if (val.length >= 2) save.nickname = val;
+      save.flag = selectedFlagTemp;
+      persist();
+      updateHomeUI();
+      closeModals();
+      syncScoreToWorld();
+      showToast(`${save.flag} ${save.nickname} ✓`);
+    };
+
+    /* CANVAS OYUN MOTORU */
     const homeScreen = document.getElementById("homeScreen");
     const arenaWrap = document.getElementById("arenaWrap");
     const gameCanvas = document.getElementById("gameCanvas");
@@ -859,7 +1453,7 @@
     const comboBadge = document.getElementById("comboBadge");
     const feverBadge = document.getElementById("feverBadge");
 
-    let canvasSize = 304;
+    let canvasSize = 294;
     let canvasDpr = 1;
     let boardNodes = [];
     let spriteCache = {};
@@ -869,7 +1463,7 @@
 
     function syncCanvasResolution() {
       const rect = arenaWrap.getBoundingClientRect();
-      const s = Math.max(220, Math.round(rect.width - 6));
+      const s = Math.max(210, Math.round(rect.width - 6));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (gameCanvas.width !== s * dpr || gameCanvas.height !== s * dpr) {
         canvasSize = s;
@@ -951,9 +1545,7 @@
 
     function getTileSprite(val, size, state) {
       const key = `${save.theme}_${save.tile}_${size}_${state}_${val}`;
-      if (!spriteCache[key]) {
-        spriteCache[key] = createTileSprite(val, size, state);
-      }
+      if (!spriteCache[key]) spriteCache[key] = createTileSprite(val, size, state);
       return spriteCache[key];
     }
 
@@ -999,10 +1591,7 @@
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.life -= 0.06;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
         p.x += p.vx;
         p.y += p.vy;
         gCtx.globalAlpha = p.life;
@@ -1019,13 +1608,7 @@
       for (let i = 0; i < 6; i++) {
         const a = (Math.PI * 2 * i) / 6;
         const spd = 1.6 + Math.random() * 1.4;
-        particles.push({
-          x, y,
-          vx: Math.cos(a) * spd,
-          vy: Math.sin(a) * spd,
-          life: 1,
-          color
-        });
+        particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, color });
       }
     }
 
@@ -1041,6 +1624,8 @@
       document.getElementById("homeLangBtn").textContent = save.lang === "tr" ? "🌐 TR" : "🌐 EN";
       document.getElementById("homeCoinText").textContent = save.coins;
       document.getElementById("homeHeartsPill").textContent = formatHeartsText();
+      const fIco = getFrameIcon(save.frame);
+      document.getElementById("homePlayerBadge").textContent = `${save.flag} ${fIco} ${save.nickname} ✏️`;
       document.getElementById("homeLvlStat").textContent = `${t("level")} ${save.level}`;
       document.getElementById("homeAgeStat").textContent = save.totalCorrect > 0 ? m.brainAge : "--";
       document.getElementById("homeAgeLbl").textContent = save.lang === "tr" ? "Zihin Yaşı" : "Brain Age";
@@ -1049,10 +1634,9 @@
       document.getElementById("homePlayBtn").textContent = save.lang === "tr"
         ? `▶ OYNA (Seviye ${save.level})`
         : `▶ PLAY (Level ${save.level})`;
-      document.getElementById("homeDiagBtn").textContent = save.lang === "tr"
-        ? "🩺 15 Saniyelik Zihin Testini Yap"
-        : "🩺 Take 15-Second Brain Test";
-      document.getElementById("homeDiagBtn").style.display = save.diagDone ? "none" : "block";
+      document.getElementById("homePvpBtn").textContent = save.lang === "tr"
+        ? "⚔️ 1v1 Arkadaş Odası (Hızlı Olan Kazanır)"
+        : "⚔️ 1v1 Friend Room (Fastest Wins)";
       document.getElementById("homeShopLbl").textContent = save.lang === "tr" ? "Mağaza" : "Shop";
       document.getElementById("homeProfLbl").textContent = save.lang === "tr" ? "Profil" : "Profile";
     }
@@ -1060,6 +1644,8 @@
     function showHome() {
       isGameOver = true;
       clearInterval(timerInterval);
+      clearPvpTimers();
+      document.getElementById("pvpBar").classList.remove("show");
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       if (saveDirty) persist();
       boardNodes = [];
@@ -1070,9 +1656,7 @@
       homeScreen.classList.remove("hidden");
     }
 
-    function hideHome() {
-      homeScreen.classList.add("hidden");
-    }
+    function hideHome() { homeScreen.classList.add("hidden"); }
 
     function applyVisualPrefs() {
       document.body.className = `theme-${save.theme}`;
@@ -1096,7 +1680,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
     let audioCtx = null;
@@ -1138,7 +1722,8 @@
       const step2 = ch.id === 5;
       const ghost = ch.id === 6 || ch.id === 9 || ch.id === 10;
       const speed = Math.min(1.05, (0.20 + lvl * 0.0018) * ddaSpeedMult);
-      const baseTime = Math.max(24, Math.round(count * 1.45 - Math.floor(lvl / 25)));
+      const bonusStartSec = save.upgTime || 0;
+      const baseTime = Math.max(24, Math.round(count * 1.45 - Math.floor(lvl / 25))) + bonusStartSec;
       const chName = save.lang === "tr" ? ch.tr : ch.en;
       return {
         ch, count, reverseWind, reverseSeq, step2, ghost, speed, baseTime,
@@ -1266,7 +1851,8 @@
         if (combo > save.bestCombo) save.bestCombo = combo;
 
         if (combo > 0 && combo % 10 === 0 && gameMode !== "diagnostic") {
-          feverUntil = now + 5000;
+          const feverDur = 5000 + (save.upgFever || 0) * 1000;
+          feverUntil = now + feverDur;
           playTone(880, 0.14, "sine");
           showToast(t("feverMsg"));
         }
@@ -1279,6 +1865,8 @@
         playTone(480 + Math.min(seqIndex, 25) * 18, 0.06, "triangle");
         if (currentCfg.reverseWind && (seqIndex + 1) % 5 === 0) spinDir *= -1;
         seqIndex++;
+
+        if (gameMode === "pvp") updatePvpHud();
 
         if (gameMode === "endless") {
           endlessCount++;
@@ -1330,14 +1918,8 @@
         const n = boardNodes[i];
         if (n.done) continue;
         const d = Math.hypot(n.sx - tx, n.sy - ty);
-        if (n.val === targetVal) {
-          targetNode = n;
-          targetDist = d;
-        }
-        if (d < nearestDist) {
-          nearestDist = d;
-          nearestNode = n;
-        }
+        if (n.val === targetVal) { targetNode = n; targetDist = d; }
+        if (d < nearestDist) { nearestDist = d; nearestNode = n; }
       }
 
       if (targetNode && targetDist <= targetNode.size * 0.78) {
@@ -1368,16 +1950,29 @@
       closeModals();
       clearInterval(timerInterval);
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (mode !== "pvp") {
+        clearPvpTimers();
+        document.getElementById("pvpBar").classList.remove("show");
+      }
 
       gameMode = mode;
       isGameOver = false; errors = 0; score = 0; combo = 0; angle = 0; spinDir = 1;
       freezeUntil = 0; slowUntil = 0; feverUntil = 0; lastTapTs = performance.now();
-      doubleClaimed = false; lastEarnedCoins = 0; lastTimerStr = "";
+      lastTimerStr = "";
       scoreText.textContent = "0"; errText.textContent = "0";
       comboBadge.classList.remove("show"); feverBadge.classList.remove("show");
 
       let rng = Math.random;
-      if (mode === "diagnostic") {
+      if (mode === "pvp") {
+        pvpStartTime = performance.now();
+        rng = seededRandom(pvpSeed || ("PVP_" + Date.now()));
+        currentCfg = { count: 20, reverseWind: true, reverseSeq: false, step2: false, ghost: false, speed: 0.42 };
+        modeLabel.textContent = t("pvpMode");
+        lvlText.textContent = `Oda #${pvpRoomCode}`;
+        modeTag.textContent = save.lang === "tr" ? "⚔️ 20 Sayıyı İlk Bitiren Kazanır!" : "⚔️ First to 20 Wins!";
+        timeLeft = maxTime = 45;
+        rotSpeed = 0.42;
+      } else if (mode === "diagnostic") {
         diagTapSum = 0; diagTapCount = 0;
         currentCfg = { count: 10, reverseWind: false, reverseSeq: false, step2: false, ghost: false, speed: 0.26 };
         modeLabel.textContent = t("diagMode");
@@ -1400,24 +1995,25 @@
         modeLabel.textContent = t("endlessMode");
         lvlText.textContent = `${save.lang === "tr" ? "Rekor" : "Best"}: ${save.endlessBest}`;
         modeTag.textContent = save.lang === "tr" ? "Her doğru +1.2 Sn • Hayatta Kal" : "+1.2s per tap • Survive";
-        timeLeft = maxTime = 20;
+        timeLeft = maxTime = 20 + (save.upgTime || 0);
         rotSpeed = 0.34;
       } else if (mode === "rx") {
         const today = getTodayStr();
         rxCurrentStage = Math.min(3, (save.rxStageDone || 0) + 1);
         rng = seededRandom(`ZH_RX_${today}_S${rxCurrentStage}`);
+        const extraT = save.upgTime || 0;
         if (rxCurrentStage === 1) {
           currentCfg = { count: 12, reverseWind: false, reverseSeq: false, step2: false, ghost: false, speed: 0.30 };
           modeTag.textContent = save.lang === "tr" ? "Aşama 1/3 • Isınma" : "Stage 1/3 • Warm-Up";
-          timeLeft = maxTime = 24;
+          timeLeft = maxTime = 24 + extraT;
         } else if (rxCurrentStage === 2) {
           currentCfg = { count: 18, reverseWind: true, reverseSeq: false, step2: false, ghost: false, speed: 0.45 };
           modeTag.textContent = save.lang === "tr" ? "Aşama 2/3 • Hız & Ters Rüzgar" : "Stage 2/3 • Speed & Reverse";
-          timeLeft = maxTime = 30;
+          timeLeft = maxTime = 30 + extraT;
         } else {
           currentCfg = { count: 24, reverseWind: true, reverseSeq: true, step2: false, ghost: true, speed: 0.56 };
           modeTag.textContent = save.lang === "tr" ? "Aşama 3/3 • Baskı Testi" : "Stage 3/3 • Pressure Test";
-          timeLeft = maxTime = 38;
+          timeLeft = maxTime = 38 + extraT;
         }
         modeLabel.textContent = t("dailyMode");
         lvlText.textContent = `${save.lang === "tr" ? "Aşama" : "Stage"} ${rxCurrentStage}`;
@@ -1427,28 +2023,24 @@
       buildBoard(currentCfg, rng);
       updateTimerUI();
       startLoop();
+      if (mode === "pvp") startPvpSyncLoop();
 
       timerInterval = setInterval(() => {
         const now = performance.now();
         if (isGameOver || now < freezeUntil || now < feverUntil) return;
         timeLeft = Math.max(0, +(timeLeft - 0.5).toFixed(1));
         updateTimerUI();
-        if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Süre doldu! İlerlemeni kaybetmeden devam edebilirsin." : "Time's up! Continue without losing progress.");
+        if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Süre doldu!" : "Time's up!");
       }, 500);
     }
 
     function updateTimerUI() {
       const sec = Math.ceil(Math.max(0, timeLeft));
       const str = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-      if (str !== lastTimerStr) {
-        lastTimerStr = str;
-        timerText.textContent = str;
-      }
+      if (str !== lastTimerStr) { lastTimerStr = str; timerText.textContent = str; }
     }
 
-    function updateTargetUI() {
-      targetText.textContent = sequence[seqIndex];
-    }
+    function updateTargetUI() { targetText.textContent = sequence[seqIndex]; }
 
     function calcCognitiveMetrics() {
       const avgMs = save.totalCorrect > 0 ? Math.round(save.totalReactionMs / save.totalCorrect) : 620;
@@ -1504,7 +2096,7 @@
         🏎️ ${save.lang === "tr" ? `İlk %${pct} dilimindesin! (F1 Pilotları: 250 ms)` : `You're in the Top ${pct}%! (F1 Drivers: 250 ms)`}
       </div>`;
       const act = document.getElementById("diagActionBtn");
-      act.textContent = save.lang === "tr" ? "14 Günlük Planı Başlat 🚀" : "Start 14-Day Plan 🚀";
+      act.textContent = save.lang === "tr" ? "Oyuna Başla 🚀" : "Start Playing 🚀";
       act.onclick = () => startGame("campaign", save.level);
       document.getElementById("diagSkipBtn").style.display = "block";
       document.getElementById("diagSkipBtn").textContent = save.lang === "tr" ? "Ana Ekrana Dön" : "Back to Home";
@@ -1517,10 +2109,7 @@
       clearInterval(timerInterval);
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
 
-      if (gameMode === "diagnostic") {
-        showDiagnosticResult();
-        return;
-      }
+      if (gameMode === "diagnostic") { showDiagnosticResult(); return; }
 
       const starsRow = document.getElementById("starsRow");
       const endTitle = document.getElementById("endTitle");
@@ -1529,6 +2118,44 @@
       const coinContinueBtn = document.getElementById("coinContinueBtn");
       const doubleCoinBtn = document.getElementById("doubleCoinBtn");
       const nextBtn = document.getElementById("nextBtn");
+
+      if (gameMode === "pvp") {
+        clearPvpTimers();
+        document.getElementById("pvpBar").classList.remove("show");
+        const finishMs = Math.round(performance.now() - pvpStartTime);
+        if (pvpRoomCode) {
+          fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${pvpRole}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ progress: seqIndex, finishMs })
+          }).catch(() => {});
+        }
+        if (won) {
+          save.pvpWins = (save.pvpWins || 0) + 1;
+          const prize = pvpBet > 0 ? pvpBet * 2 : 15;
+          save.coins += prize;
+          persist();
+          starsRow.textContent = "🏆⚔️🏆";
+          endTitle.textContent = save.lang === "tr" ? "Düelloyu Kazandın!" : "You Won the Duel!";
+          endDesc.textContent = save.lang === "tr"
+            ? `${pvpOppName} karşısında ${(finishMs / 1000).toFixed(2)} sn sürede bitirdin! +${prize} Altın 🪙`
+            : `Finished in ${(finishMs / 1000).toFixed(2)}s vs ${pvpOppName}! +${prize} Coins 🪙`;
+        } else {
+          starsRow.textContent = "⚔️";
+          endTitle.textContent = save.lang === "tr" ? "Düello Bitti" : "Duel Over";
+          endDesc.textContent = failMsg || (save.lang === "tr" ? "Rakibin daha hızlı davrandı!" : "Your opponent was faster!");
+        }
+        pvpRoomCode = "";
+        doubleCoinBtn.style.display = "none";
+        rewardBtn.style.display = "none";
+        coinContinueBtn.style.display = "none";
+        nextBtn.style.display = "block";
+        nextBtn.textContent = save.lang === "tr" ? "Yeni 1v1 Oda Kur" : "New 1v1 Room";
+        nextBtn.onclick = () => { closeModals(); switchPvpTab("create"); document.getElementById("pvpModal").classList.add("open"); };
+        document.getElementById("endModal").classList.add("open");
+        syncScoreToWorld();
+        return;
+      }
 
       if (won) {
         ddaFailStreak = 0;
@@ -1539,7 +2166,9 @@
         const stars = errors === 0 ? 3 : errors <= 2 ? 2 : 1;
         if (errors === 0) save.flawlessWins++;
         starsRow.textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
-        let earnedCoins = (stars * 10 + 10) * (save.isVip ? 2 : 1);
+
+        const goldMult = (1 + (save.upgGold || 0) * 0.10) * (save.isVip ? 2 : 1);
+        let baseCoins = stars === 3 ? 8 : stars === 2 ? 6 : 4;
 
         if (gameMode === "campaign") {
           save.stars[save.level] = Math.max(save.stars[save.level] || 0, stars);
@@ -1556,17 +2185,17 @@
           if (rxCurrentStage > save.rxStageDone) save.rxStageDone = rxCurrentStage;
           if (save.rxStageDone >= 3) {
             if (save.dailyLastDate !== today) {
-              save.dailyLastDate = today; save.dailyStreak++; earnedCoins = 120 * (save.isVip ? 2 : 1);
-            } else { earnedCoins = 30 * (save.isVip ? 2 : 1); }
+              save.dailyLastDate = today; save.dailyStreak++; baseCoins = 35;
+            } else { baseCoins = 10; }
             nextBtn.style.display = "none";
           } else {
-            earnedCoins = 25 * (save.isVip ? 2 : 1);
+            baseCoins = 8;
             nextBtn.style.display = "block";
             nextBtn.textContent = save.lang === "tr" ? `Aşama ${save.rxStageDone + 1}/3'e Geç →` : `Next Stage (${save.rxStageDone + 1}/3) →`;
             nextBtn.onclick = () => startGame("rx");
           }
         }
-        lastEarnedCoins = earnedCoins;
+        const earnedCoins = Math.max(1, Math.round(baseCoins * goldMult));
         save.coins += earnedCoins;
         persist();
         endTitle.textContent = t("congrats");
@@ -1574,7 +2203,7 @@
           ? `Skor: ${score} • Kalan Süre: ${Math.ceil(timeLeft)} sn • +${earnedCoins} Altın 🪙`
           : `Score: ${score} • Time Left: ${Math.ceil(timeLeft)}s • +${earnedCoins} Coins 🪙`;
         doubleCoinBtn.style.display = "block";
-        doubleCoinBtn.textContent = save.lang === "tr" ? `🎬 Reklam İzle (+${earnedCoins} Ekstra Altın 2x)` : `🎬 Watch Ad (+${earnedCoins} Extra Coins 2x)`;
+        doubleCoinBtn.textContent = save.lang === "tr" ? "🎬 Reklam İzle (+5 Altın Bonus)" : "🎬 Watch Ad (+5 Bonus Coins)";
         rewardBtn.style.display = "none";
         coinContinueBtn.style.display = "none";
       } else {
@@ -1597,17 +2226,18 @@
         doubleCoinBtn.style.display = "none";
         rewardBtn.style.display = "block";
         coinContinueBtn.style.display = "block";
-        coinContinueBtn.textContent = save.lang === "tr" ? "🪙 50 Altın ile +30 Sn Devam Et" : "🪙 Continue +30s (50 Coins)";
+        coinContinueBtn.textContent = save.lang === "tr" ? "🪙 50 Altın ile +25 Sn Devam Et" : "🪙 Continue +25s (50 Coins)";
         nextBtn.style.display = "none";
       }
       document.getElementById("endModal").classList.add("open");
+      syncScoreToWorld();
       maybeShowInterstitial();
     }
 
-    function resumeWithExtraSeconds() {
+    function resumeWithExtraSeconds(sec = 15) {
       closeModals();
       isGameOver = false;
-      timeLeft += 30;
+      timeLeft += sec;
       if (timeLeft > maxTime) maxTime = timeLeft;
       updateTimerUI();
       startLoop();
@@ -1619,14 +2249,10 @@
         updateTimerUI();
         if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Süre tekrar doldu!" : "Time ran out again!");
       }, 500);
-      showToast("+30 Sn ⏱️");
+      showToast(`+${sec} Sn ⏱️`);
     }
 
-    function addExtraTime() {
-      showRewardedAd(() => {
-        resumeWithExtraSeconds();
-      });
-    }
+    function addExtraTime() { showRewardedAd(() => resumeWithExtraSeconds(15)); }
 
     function drawLuckyWheel() {
       const canvas = document.getElementById("luckyCanvas");
@@ -1760,7 +2386,7 @@
 
       ctx.fillStyle = "#fbbf24";
       ctx.font = "800 36px -apple-system, sans-serif";
-      ctx.fillText(save.lang === "tr" ? `🏆 İLK %${m.percentile} DİLİMİNDEYİM` : `🏆 TOP ${m.percentile}% WORLDWIDE`, 540, 275);
+      ctx.fillText(`${save.flag} ${save.nickname} • ${save.lang === "tr" ? `İLK %${m.percentile}` : `TOP ${m.percentile}%`}`, 540, 275);
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "700 34px -apple-system, sans-serif";
@@ -1906,7 +2532,7 @@
         const s3 = done >= 3 ? "done" : done === 2 ? "active" : "";
         box.innerHTML = `<div class="chapter-card" style="text-align:center;">
           <h3>📋 ${t("dailyMode")}</h3>
-          <p style="color:var(--muted); font-size:12px; margin:4px 0 8px;">${save.lang === "tr" ? "3 kısa aşamayı bitir, +120 Altın kazan ve günlük serini büyüt!" : "Clear 3 short stages for +120 Coins and grow your streak!"}</p>
+          <p style="color:var(--muted); font-size:12px; margin:4px 0 8px;">${save.lang === "tr" ? "3 kısa aşamayı bitir, +35 Altın kazan ve günlük serini büyüt!" : "Clear 3 short stages for +35 Coins and grow your streak!"}</p>
           <div style="font-size:14px; font-weight:800; color:var(--accent);">🔥 ${save.lang === "tr" ? "Seri" : "Streak"}: ${save.dailyStreak} &nbsp;•&nbsp; 🛡️ ${save.lang === "tr" ? "Kalkan" : "Shields"}: ${save.streakFreezes}</div>
           <div class="rx-steps">
             <div class="rx-step ${s1}">1. ${save.lang === "tr" ? "Isınma" : "Warm-Up"} ${done >= 1 ? "✅" : ""}</div>
@@ -1920,12 +2546,48 @@
 
     function renderShop() {
       const box = document.getElementById("shopContent");
-      let html = `<div style="text-align:left; font-size:12px; color:var(--gold); font-weight:800; margin:6px 0;">👑 ${save.lang === "tr" ? "VIP & CAN PAKETLERİ" : "VIP & HEART PACKS"}</div>
-        <div class="shop-item" style="border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.08);">
-          <div><strong>👑 ${save.lang === "tr" ? "VIP Üyelik" : "VIP Pass"}</strong>
-          <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "Reklamsız oyun + Sınırsız Can + 2x Altın" : "No Ads + Unlimited Hearts + 2x Coins"}</div></div>
-          <button class="shop-btn ${save.isVip ? "equipped" : ""}" onclick="buyVip()">${save.isVip ? "VIP ✓" : "1500 🪙"}</button>
-        </div>
+      const vipPrice = storePrices[VIP_SKU] || VIP_DEFAULT_PRICE;
+
+      let html = `<div style="text-align:left; font-size:12px; color:#6ee7b7; font-weight:800; margin:4px 0 6px;">💳 ${save.lang === "tr" ? "ALTIN PAKETLERİ (GOOGLE PLAY TL)" : "GOLD PACKS (GOOGLE PLAY)"}</div>
+      <div class="gold-pack-grid">`;
+      TL_GOLD_PACKS.forEach(pk => {
+        const pTxt = storePrices[pk.sku] || pk.defaultPrice;
+        html += `<div class="gold-pack-card">
+          <div class="gold-pack-tag">${save.lang === "tr" ? pk.tagTr : pk.tagEn}</div>
+          <div class="gold-pack-amt">🪙 ${pk.coins}</div>
+          <button class="shop-btn tl-btn" style="width:100%;" onclick="purchaseTlProduct('${pk.sku}')">${pTxt}</button>
+        </div>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="shop-item" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08);">
+        <div><strong>👑 ${save.lang === "tr" ? "VIP Üyelik" : "VIP Pass"}</strong>
+        <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "Reklamsız + Sınırsız Can + 2x Altın" : "No Ads + Unlimited Hearts + 2x Coins"}</div></div>
+        <button class="shop-btn ${save.isVip ? "equipped" : "tl-btn"}" onclick="${save.isVip ? "" : `purchaseTlProduct('${VIP_SKU}')`}">${save.isVip ? "VIP ✓" : vipPrice}</button>
+      </div>`;
+
+      html += `<div style="text-align:left; font-size:12px; color:var(--accent); font-weight:800; margin:12px 0 6px;">⚡ ${save.lang === "tr" ? "KALICI GÜÇ YÜKSELTMELERİ" : "PERMANENT UPGRADES"}</div>`;
+      UPGRADES.forEach(u => {
+        const curLvl = u.id === "time" ? (save.upgTime || 0) : u.id === "fever" ? (save.upgFever || 0) : (save.upgGold || 0);
+        const maxed = curLvl >= u.maxLvl;
+        const cost = maxed ? 0 : u.costs[curLvl];
+        html += `<div class="shop-item">
+          <div><strong>${save.lang === "tr" ? u.tr : u.en} (Sv.${curLvl}/${u.maxLvl})</strong>
+          <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? u.descTr : u.descEn}</div></div>
+          <button class="shop-btn ${maxed ? "equipped" : ""}" onclick="buyUpgrade('${u.id}')">${maxed ? "MAX ✓" : `${cost} 🪙`}</button>
+        </div>`;
+      });
+
+      html += `<div style="text-align:left; font-size:12px; color:var(--gold); font-weight:800; margin:12px 0 6px;">👑 ${save.lang === "tr" ? "PROFİL ÇERÇEVELERİ (SIRALAMA & 1v1)" : "PROFILE FRAMES"}</div>`;
+      FRAMES.forEach(fr => {
+        const owned = save.ownedFrames.includes(fr.id), eq = save.frame === fr.id;
+        html += `<div class="shop-item"><div><strong>${fr.ico} ${save.lang === "tr" ? fr.tr : fr.en}</strong></div>
+          <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipFrame('${fr.id}', ${fr.price})">
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${fr.price} 🪙`}
+          </button></div>`;
+      });
+
+      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">❤️ ${save.lang === "tr" ? "CAN & KALKAN" : "HEARTS & SHIELD"}</div>
         <div class="shop-item">
           <div><strong>❤️ ${save.lang === "tr" ? "Canları Doldur" : "Refill Hearts"}</strong>
           <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "Tüm canları anında yeniler" : "Instantly refills all hearts"}</div></div>
@@ -1936,7 +2598,8 @@
           <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "1 gün kaçırsan da serini korur" : "Protects your streak if you miss a day"}</div></div>
           <button class="shop-btn" onclick="buyShield()">100 🪙</button>
         </div>`;
-      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">${save.lang === "tr" ? "ARENA TEMALARI" : "ARENA THEMES"}</div>`;
+
+      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">🎨 ${save.lang === "tr" ? "ARENA TEMALARI" : "ARENA THEMES"}</div>`;
       THEMES.forEach(th => {
         const owned = save.ownedThemes.includes(th.id), eq = save.theme === th.id;
         html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? th.tr : th.en}</strong></div>
@@ -1944,7 +2607,8 @@
             ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${th.price} 🪙`}
           </button></div>`;
       });
-      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">${save.lang === "tr" ? "SAYI TAŞI STİLLERİ" : "NUMBER TILE STYLES"}</div>`;
+
+      html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">⚪ ${save.lang === "tr" ? "SAYI TAŞI STİLLERİ" : "NUMBER TILE STYLES"}</div>`;
       TILES.forEach(tl => {
         const owned = save.ownedTiles.includes(tl.id), eq = save.tile === tl.id;
         html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? tl.tr : tl.en}</strong></div>
@@ -1955,12 +2619,33 @@
       box.innerHTML = html;
     }
 
-    window.buyVip = () => {
-      if (save.isVip) return;
-      if (!spendCoins(1500)) return;
-      save.isVip = true; save.hearts = MAX_HEARTS; persist(); renderShop();
-      showToast(save.lang === "tr" ? "👑 VIP Üyelik aktif edildi!" : "👑 VIP Pass activated!");
+    window.buyUpgrade = (id) => {
+      const u = UPGRADES.find(x => x.id === id);
+      if (!u) return;
+      const curLvl = id === "time" ? (save.upgTime || 0) : id === "fever" ? (save.upgFever || 0) : (save.upgGold || 0);
+      if (curLvl >= u.maxLvl) return;
+      const cost = u.costs[curLvl];
+      if (!spendCoins(cost)) return;
+      if (id === "time") save.upgTime = curLvl + 1;
+      else if (id === "fever") save.upgFever = curLvl + 1;
+      else save.upgGold = curLvl + 1;
+      persist();
+      renderShop();
+      showToast(`⚡ ${save.lang === "tr" ? u.tr : u.en} Sv.${curLvl + 1}!`);
     };
+
+    window.buyOrEquipFrame = (id, price) => {
+      if (!save.ownedFrames.includes(id)) {
+        if (!spendCoins(price)) return;
+        save.ownedFrames.push(id);
+      }
+      save.frame = id;
+      persist();
+      updateHomeUI();
+      renderShop();
+      syncScoreToWorld();
+    };
+
     window.buyHeartsPack = () => {
       if (save.hearts >= MAX_HEARTS && !save.isVip) {
         showToast(save.lang === "tr" ? "Canların zaten dolu!" : "Hearts already full!");
@@ -1986,7 +2671,10 @@
 
     function renderProfile() {
       const m = calcCognitiveMetrics();
-      let html = `<div class="radar-wrap"><canvas id="radarCanvas" width="260" height="200"></canvas></div>
+      let html = `<div style="margin-bottom:10px;">
+        <button class="player-badge-btn" onclick="openNameModal()">${save.flag} ${getFrameIcon(save.frame)} ${save.nickname} ✏️</button>
+      </div>
+      <div class="radar-wrap"><canvas id="radarCanvas" width="260" height="200"></canvas></div>
       <div class="stat-grid">
         <div class="stat-card"><div class="stat-num">${m.brainAge}</div><div class="stat-lbl">${save.lang === "tr" ? "Zihin Yaşı" : "Brain Age"}</div></div>
         <div class="stat-card"><div class="stat-num">${m.avgMs} ms</div><div class="stat-lbl">${save.lang === "tr" ? `İlk %${m.percentile}` : `Top ${m.percentile}%`}</div></div>
@@ -2017,10 +2705,13 @@
     };
 
     document.getElementById("homePlayBtn").addEventListener("click", () => startGame("campaign", save.level));
-    document.getElementById("homeDiagBtn").addEventListener("click", openDiagnosticIntro);
+    document.getElementById("homePvpBtn").addEventListener("click", () => { switchPvpTab("create"); document.getElementById("pvpModal").classList.add("open"); });
+    document.getElementById("homePlayerBadge").addEventListener("click", openNameModal);
+    document.getElementById("rankEditNameBtn").addEventListener("click", openNameModal);
     document.getElementById("homeEndlessBtn").addEventListener("click", () => startGame("endless"));
     document.getElementById("homeDailyBtn").addEventListener("click", () => { switchModeTab("daily"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("homeModesNav").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
+    document.getElementById("homeRankNav").addEventListener("click", openRankModal);
     document.getElementById("homeWheelNav").addEventListener("click", openWheelModal);
     document.getElementById("homeShopNav").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
     document.getElementById("homeShopPill").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
@@ -2052,11 +2743,11 @@
     document.getElementById("homeBackBtn").addEventListener("click", showHome);
     document.getElementById("modesBtn").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("wheelBtn").addEventListener("click", openWheelModal);
+    document.getElementById("rankBtn").addEventListener("click", openRankModal);
     document.getElementById("gameHeartsPill").addEventListener("click", openHeartsModal);
     document.getElementById("spinFreeBtn").addEventListener("click", () => spinWheel(true));
     document.getElementById("spinAdBtn").addEventListener("click", () => { if (!isSpinning) showRewardedAd(() => spinWheel(false)); });
     document.getElementById("shopBtn").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
-    document.getElementById("profileBtn").addEventListener("click", () => { renderProfile(); document.getElementById("profileModal").classList.add("open"); });
     document.getElementById("settingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
     document.getElementById("retestDiagBtn").addEventListener("click", () => { closeModals(); openDiagnosticIntro(); });
     document.getElementById("soundToggleBtn").addEventListener("click", () => { save.soundOn = !save.soundOn; persist(); applyVisualPrefs(); });
@@ -2065,39 +2756,38 @@
       if (homeScreen.classList.contains("hidden")) startGame(gameMode, save.level);
     });
     document.getElementById("unlockTestBtn").addEventListener("click", () => { save.testUnlocked = !save.testUnlocked; persist(); applyVisualPrefs(); });
-    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 50; persist(); showToast("+50 🪙"); }); });
+    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 5; persist(); showToast("+5 🪙"); }); });
 
     document.getElementById("doubleCoinBtn").addEventListener("click", () => {
-      if (doubleClaimed || lastEarnedCoins <= 0) return;
       showRewardedAd(() => {
-        doubleClaimed = true;
-        save.coins += lastEarnedCoins;
+        save.coins += 5;
         persist();
         document.getElementById("doubleCoinBtn").style.display = "none";
-        showToast(`+${lastEarnedCoins} 🪙 (2x)!`);
+        showToast("+5 🪙 Bonus!");
       });
     });
     document.getElementById("coinContinueBtn").addEventListener("click", () => {
       if (!spendCoins(50)) return;
-      resumeWithExtraSeconds();
+      resumeWithExtraSeconds(25);
     });
     document.getElementById("rewardBtn").addEventListener("click", addExtraTime);
-    document.getElementById("skipBtn").addEventListener("click", () => { if (!isGameOver) addExtraTime(); });
+    document.getElementById("skipBtn").addEventListener("click", () => { if (!isGameOver && gameMode !== "pvp") addExtraTime(); });
     document.getElementById("retryBtn").addEventListener("click", () => startGame(gameMode, save.level));
-    document.getElementById("restartBtn").addEventListener("click", () => startGame(gameMode, save.level));
+    document.getElementById("restartBtn").addEventListener("click", () => { if (gameMode !== "pvp") startGame(gameMode, save.level); });
     document.getElementById("shareBtn").addEventListener("click", generateAndShareStoryCard);
     document.getElementById("modalStoryBtn").addEventListener("click", generateAndShareStoryCard);
 
     window.addEventListener("resize", () => {
       if (!isGameOver && currentCfg) syncCanvasResolution();
     });
+    document.addEventListener("deviceready", initBilling, false);
     document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
     document.addEventListener("gesturestart", e => e.preventDefault());
 
     checkStreakHealth();
     applyVisualPrefs();
     showHome();
-    setTimeout(() => { initAdMob(); }, 4000);
+    setTimeout(() => { initAdMob(); initBilling(); syncScoreToWorld(); }, 3500);
   </script>
 </body>
 </html>
