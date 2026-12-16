@@ -354,7 +354,10 @@ workflows:
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
             -keystore "$CM_KEYSTORE_PATH" \
-            -storepass "$CM_KEYSTORE_PASSWORD" \
-            -keypass "$CM_KEY_PASSWORD" \
+            -storepass:env CM_KEYSTORE_PASSWORD \
+            -keypass:env CM_KEY_PASSWORD \
             "$AAB_FILE" \
-            "$CM
+            "$CM_KEY_ALIAS"
+          jarsigner -verify "$AAB_FILE"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
