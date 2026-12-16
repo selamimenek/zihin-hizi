@@ -270,4 +270,94 @@ workflows:
                                           if ("hashCode".equals(mName)) return System.identityHashCode(proxy);
                                           if ("equals".equals(mName)) return proxy == args[0];
                                           if ("toString".equals(mName)) return "BillingListener";
-                                          if ("onProductDetailsResponse".equals(mName) && args != null && args.
+                                          if ("onProductDetailsResponse".equals(mName) && args != null && args.length >= 2) {
+                                              Object second = args[1];
+                                              List<?> list = null;
+                                              if (second instanceof List) {
+                                                  list = (List<?>) second;
+                                              } else if (second != null) {
+                                                  Method getter = second.getClass().getMethod("getProductDetailsList");
+                                                  list = (List<?>) getter.invoke(second);
+                                              }
+                                              if (list != null && !list.isEmpty()) {
+                                                  ProductDetails pd = (ProductDetails) list.get(0);
+                                                  getActivity().runOnUiThread(() -> {
+                                                      BillingFlowParams.ProductDetailsParams pdp =
+                                                          BillingFlowParams.ProductDetailsParams.newBuilder()
+                                                              .setProductDetails(pd)
+                                                              .build();
+                                                      BillingFlowParams flow = BillingFlowParams.newBuilder()
+                                                          .setProductDetailsParamsList(Collections.singletonList(pdp))
+                                                          .build();
+                                                      billingClient.launchBillingFlow(getActivity(), flow);
+                                                  });
+                                                  call.resolve();
+                                              } else {
+                                                  call.reject("Product not ready in Play Store");
+                                              }
+                                          }
+                                          return null;
+                                      }
+                                  }
+                              );
+                              Method queryMethod = BillingClient.class.getMethod("queryProductDetailsAsync", QueryProductDetailsParams.class, listenerCls);
+                              queryMethod.invoke(billingClient, params, listener);
+                          } catch (Exception e) {
+                              call.reject(e.getMessage());
+                          }
+                      });
+                  }
+
+                  @Override
+                  public void onPurchasesUpdated(BillingResult billingResult, List<Purchase> purchases) {
+                      if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
+                          for (Purchase p : purchases) {
+                              if (p.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                                  List<String> prods = p.getProducts();
+                                  if (prods == null || prods.isEmpty()) continue;
+                                  String sku = prods.get(0);
+                                  if ("zh_vip_pass".equals(sku)) {
+                                      if (!p.isAcknowledged()) {
+                                          AcknowledgePurchaseParams ack = AcknowledgePurchaseParams.newBuilder()
+                                              .setPurchaseToken(p.getPurchaseToken())
+                                              .build();
+                                          billingClient.acknowledgePurchase(ack, res -> {});
+                                      }
+                                  } else {
+                                      ConsumeParams consume = ConsumeParams.newBuilder()
+                                          .setPurchaseToken(p.getPurchaseToken())
+                                          .build();
+                                      billingClient.consumeAsync(consume, (res, tok) -> {});
+                                  }
+                                  if (getActivity() != null && getBridge() != null) {
+                                      getActivity().runOnUiThread(() ->
+                                          getBridge().eval("window.onPlayBillingSuccess && window.onPlayBillingSuccess('" + sku + "')", null)
+                                      );
+                                  }
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          `;
+          fs.writeFileSync(path.join(mainActDir, "MainActivity.java"), mainActJava);
+          EOF
+          node fix_android.js
+          rm -f fix_android.js
+      - name: Build and sign Android AAB
+        script: |
+          set -e
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$CM_KEYSTORE_PATH" \
+            -storepass "$CM_KEYSTORE_PASSWORD" \
+            -keypass "$CM_KEY_PASSWORD" \
+            "$AAB_FILE" \
+            "$CM_KEY_ALIAS"
+          jarsigner -verify "$AAB_FILE"
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
