@@ -297,7 +297,7 @@
     .tab-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
-      color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: #090d16; border-color: transparent; }
 
@@ -336,6 +336,11 @@
     .shop-btn.owned { background: rgba(255,255,255,0.15); color: var(--text); }
 
     /* SIRALAMA TABLOSU */
+    .rank-prize-banner {
+      background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.1));
+      border: 1px solid rgba(251,191,36,0.45); border-radius: 12px;
+      padding: 8px 10px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: #fde68a;
+    }
     .rank-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
@@ -347,6 +352,11 @@
     .rank-name { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rank-sub { font-size: 10px; color: var(--muted); }
     .rank-score { font-size: 13px; font-weight: 900; color: var(--accent); text-align: right; }
+    .rank-gift-tag {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      background: rgba(251,191,36,0.2); color: var(--gold);
+      border: 1px solid rgba(251,191,36,0.45); border-radius: 6px; padding: 1px 5px; margin-top: 2px;
+    }
     .my-rank-footer {
       margin-top: 10px; padding: 10px; border-radius: 12px;
       background: rgba(56,189,248,0.16); border: 1px solid var(--accent);
@@ -370,6 +380,11 @@
       color: var(--text); padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .bet-btn.active { border-color: var(--gold); background: rgba(251,191,36,0.2); color: var(--gold); }
+    .open-room-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 6px; text-align: left;
+    }
 
     .flag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 14px; }
     .flag-btn {
@@ -458,7 +473,7 @@
 
     <div class="home-actions">
       <button class="btn-play-main" id="homePlayBtn">▶ OYNA (Seviye 1)</button>
-      <button class="btn-home-pvp" id="homePvpBtn">⚔️ 1v1 Arkadaş Odası (Hızlı Olan Kazanır)</button>
+      <button class="btn-home-pvp" id="homePvpBtn">⚔️ 1v1 Düello (Şifresiz & Arkadaş Odası)</button>
       <div class="home-mode-grid">
         <button class="btn-home-mode" id="homeEndlessBtn">♾️ <span data-i18n="endless">Sonsuz</span></button>
         <button class="btn-home-mode" id="homeDailyBtn">📋 <span data-i18n="daily">3 Dk Reçete</span></button>
@@ -538,18 +553,23 @@
     <button class="btn-mini" id="shareBtn">📸 <span data-i18n="story">Story Kartı</span></button>
   </div>
 
-  <!-- BİTİŞ MODALI -->
+  <!-- BİTİŞ MODALI (✕ VE ANA EKRAN BUTONLU) -->
   <div class="modal" id="endModal">
     <div class="modal-card">
-      <h2 id="endTitle">Tebrikler!</h2>
+      <div class="modal-header" style="margin-bottom:4px;">
+        <span style="font-size:12px; color:var(--muted); font-weight:700;">ZİHİN HIZI</span>
+        <button class="close-x" onclick="showHome()">✕</button>
+      </div>
+      <h2 id="endTitle" style="margin-top:0;">Tebrikler!</h2>
       <div class="stars-row" id="starsRow">⭐⭐⭐</div>
       <p id="endDesc" style="color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.45;"></p>
-      <button class="btn-reward" id="doubleCoinBtn" style="display:none;">🎬 Reklam İzle (+5 Altın Bonus)</button>
+      <button class="btn-reward" id="doubleCoinBtn" style="display:none;">🎬 Reklam İzle (+25 Altın Bonus)</button>
       <button class="btn-reward" id="rewardBtn" style="display:none;">🎬 Reklam İzle (+15 Sn Devam Et)</button>
       <button class="btn-vip" id="coinContinueBtn" style="display:none;">🪙 50 Altın ile +25 Sn Devam Et</button>
       <button class="btn-primary" id="nextBtn">Sonraki Seviye</button>
       <button class="btn-story" id="modalStoryBtn">📸 Story Kartı Paylaş</button>
-      <button class="btn-secondary" id="retryBtn">Tekrar Oyna</button>
+      <button class="btn-secondary" id="retryBtn" style="margin-bottom:8px;">Tekrar Oyna</button>
+      <button class="btn-secondary" id="endHomeBtn" onclick="showHome()">🏠 Ana Ekrana Dön</button>
     </div>
   </div>
 
@@ -560,11 +580,12 @@
         <h2>🏆 <span data-i18n="worldTitle">Dünya Sıralaması</span></h2>
         <button class="close-x" onclick="closeModals()">✕</button>
       </div>
+      <div class="rank-prize-banner" id="rankPrizeBanner">🎁 Haftalık İlk 3 Oyuncuya +250 Gold Hediye!</div>
       <div class="tab-row-2">
         <button class="tab-btn active" id="tabRankWeekly" onclick="loadLeaderboard('weekly')">🔥 Bu Hafta</button>
         <button class="tab-btn" id="tabRankAll" onclick="loadLeaderboard('all')">🌍 Tüm Zamanlar</button>
       </div>
-      <div id="rankList" style="max-height:50dvh; overflow-y:auto;"></div>
+      <div id="rankList" style="max-height:46dvh; overflow-y:auto;"></div>
       <div class="my-rank-footer">
         <span id="myRankBar">Sen: #--</span>
         <button class="icon-btn" id="rankEditNameBtn" style="padding:4px 8px;">✏️ İsim</button>
@@ -572,26 +593,55 @@
     </div>
   </div>
 
-  <!-- 1v1 ARKADAŞ ODASI MODALI -->
+  <!-- 1v1 DÜELLO MODALI (ŞİFRESİZ AÇIK ODALAR + ARKADAŞ ODASI) -->
   <div class="modal" id="pvpModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>⚔️ 1v1 Arkadaş Odası</h2>
+        <h2>⚔️ 1v1 Düello Odaları</h2>
         <button class="close-x" onclick="closePvpModal()">✕</button>
       </div>
-      <div class="tab-row-2">
-        <button class="tab-btn active" id="tabPvpCreate" onclick="switchPvpTab('create')">Oda Kur</button>
-        <button class="tab-btn" id="tabPvpJoin" onclick="switchPvpTab('join')">Odaya Katıl</button>
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabPvpPublic" onclick="switchPvpTab('public')">⚡ Açık Odalar</button>
+        <button class="tab-btn" id="tabPvpCreate" onclick="switchPvpTab('create')">🔑 Şifreli Kur</button>
+        <button class="tab-btn" id="tabPvpJoin" onclick="switchPvpTab('join')">#️⃣ Kodla Gir</button>
       </div>
 
-      <div id="pvpCreatePane">
-        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Ödül havuzunu seç, oda kodunu arkadaşına gönder. 20 sayıyı ilk bitiren kazanır!</p>
+      <!-- ŞİFRESİZ HERKESE AÇIK ODALAR -->
+      <div id="pvpPublicPane">
+        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Şifresiz açık odalara tek dokunuşla katıl veya kendi açık odanı kur:</p>
+        <div class="bet-row" id="pvpPublicBetRow">
+          <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
+          <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
+          <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
+        </div>
+        <button class="btn-primary" id="pvpCreatePublicBtn" onclick="createPvpRoom(true)">⚡ Şifresiz Açık Oda Kur</button>
+
+        <div id="pvpPublicWaitBox" style="display:none; margin:8px 0;">
+          <div style="background:rgba(56,189,248,0.14); border:1px solid var(--accent); border-radius:14px; padding:12px; margin-bottom:8px;">
+            <div style="font-size:14px; font-weight:900; color:var(--accent);">⏳ Rakip Bekleniyor...</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Odan herkese açık listede görünüyor, biri katıldığı an oyun başlar!</div>
+          </div>
+          <button class="btn-secondary" onclick="cancelPvpRoom()">Odayı Kapat</button>
+        </div>
+
+        <div id="pvpOpenRoomsWrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 6px;">
+            <span style="font-size:11px; font-weight:800; color:var(--muted);">KATILABİLECEĞİN AÇIK ODALAR</span>
+            <button class="icon-btn" style="padding:3px 8px; font-size:11px;" onclick="loadPublicRooms()">🔄 Yenile</button>
+          </div>
+          <div id="openRoomsList" style="max-height:30dvh; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- ARKADAŞ İÇİN ŞİFRELİ ODA KUR -->
+      <div id="pvpCreatePane" style="display:none;">
+        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Ödül havuzunu seç, 5 haneli özel kodu arkadaşına gönder:</p>
         <div class="bet-row" id="pvpBetRow">
           <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
           <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
           <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
         </div>
-        <button class="btn-primary" id="pvpCreateBtn" onclick="createPvpRoom()">Oda Kodu Oluştur ⚔️</button>
+        <button class="btn-primary" id="pvpCreateBtn" onclick="createPvpRoom(false)">Özel Oda Kodu Oluştur 🔑</button>
 
         <div id="pvpRoomBox" style="display:none;">
           <div class="room-code-box" id="pvpCodeDisplay">-----</div>
@@ -601,6 +651,7 @@
         </div>
       </div>
 
+      <!-- KODLA KATIL -->
       <div id="pvpJoinPane" style="display:none;">
         <p style="color:var(--muted); font-size:12px; margin:0 0 10px;">Arkadaşının paylaştığı 5 haneli oda kodunu gir:</p>
         <input class="code-input" id="pvpJoinInput" maxlength="5" placeholder="KODU GİR" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" />
@@ -640,7 +691,11 @@
   <!-- ZİHİN TESTİ MODALI -->
   <div class="modal" id="diagModal">
     <div class="modal-card">
-      <h2 id="diagTitle">🩺 15 Saniyelik Zihin Testi</h2>
+      <div class="modal-header" style="margin-bottom:4px;">
+        <span style="font-size:12px; color:var(--muted); font-weight:700;">ZİHİN TESTİ</span>
+        <button class="close-x" onclick="closeModals()">✕</button>
+      </div>
+      <h2 id="diagTitle" style="margin-top:0;">🩺 15 Saniyelik Zihin Testi</h2>
       <p id="diagDesc" style="color:var(--muted); font-size:13px; line-height:1.5; margin:10px 0 16px;"></p>
       <div id="diagStats" style="display:none;"></div>
       <button class="btn-primary" id="diagActionBtn">Testi Başlat ⚡</button>
@@ -688,7 +743,7 @@
         <h2 data-i18n="shopTitle">Mağaza & Altın Paketleri</h2>
         <button class="close-x" onclick="closeModals()">✕</button>
       </div>
-      <button class="btn-reward" id="freeCoinAdBtn" style="margin-bottom:10px;">🎬 Reklam İzle (+5 Altın Kazan)</button>
+      <button class="btn-reward" id="freeCoinAdBtn" style="margin-bottom:10px;">🎬 Reklam İzle (+25 Altın Kazan)</button>
       <div id="shopContent"></div>
     </div>
   </div>
@@ -713,8 +768,7 @@
       </div>
       <button class="btn-secondary" id="soundToggleBtn" style="margin-bottom:8px;">🔊 Ses: Açık</button>
       <button class="btn-secondary" id="langToggleBtn" style="margin-bottom:8px;">🌐 Dil: Türkçe</button>
-      <button class="btn-secondary" id="retestDiagBtn" style="margin-bottom:8px;">🩺 Zihin Testini Tekrarla</button>
-      <button class="btn-secondary" id="unlockTestBtn">🔓 Test Kilidi Aç (500 Seviye)</button>
+      <button class="btn-secondary" id="retestDiagBtn">🩺 Zihin Testini Tekrarla</button>
     </div>
   </div>
 
@@ -770,7 +824,7 @@
         campaignMode: "SEFER", diagMode: "ZİHİN TESTİ", pvpMode: "1v1 DÜELLO",
         congrats: "Tebrikler!", timeUp: "Süre Bitti",
         nextLevel: "Sonraki Seviye", playAgain: "Tekrar Oyna", shareStory: "📸 F1 Kıyaslamalı Story Paylaş",
-        rewardAddTime: "🎬 Reklam İzle (+15 Sn Devam Et)", freeCoinsAd: "🎬 Reklam İzle (+5 Altın Kazan)",
+        rewardAddTime: "🎬 Reklam İzle (+15 Sn Devam Et)", freeCoinsAd: "🎬 Reklam İzle (+25 Altın Kazan)",
         notEnoughCoins: "Yetersiz altın! Mağazadan altın paketi alabilirsin.",
         storySaved: "📸 Story kartı indirildi! Instagram/TikTok'ta paylaşabilirsin.",
         frozenMsg: "❄️ Zaman ve çark 5 saniye donduruldu!", slowMsg: "🐢 Çark 8 saniye yavaşlatıldı!",
@@ -788,7 +842,7 @@
         campaignMode: "CAMPAIGN", diagMode: "BRAIN TEST", pvpMode: "1v1 DUEL",
         congrats: "Awesome!", timeUp: "Time's Up",
         nextLevel: "Next Level", playAgain: "Play Again", shareStory: "📸 Share F1 Status Story",
-        rewardAddTime: "🎬 Watch Ad (+15s Continue)", freeCoinsAd: "🎬 Watch Ad (+5 Free Coins)",
+        rewardAddTime: "🎬 Watch Ad (+15s Continue)", freeCoinsAd: "🎬 Watch Ad (+25 Free Coins)",
         notEnoughCoins: "Not enough coins! Get a Gold Pack in the Shop.",
         storySaved: "📸 Story card downloaded! Ready for Instagram/TikTok.",
         frozenMsg: "❄️ Time & wheel frozen for 5s!", slowMsg: "🐢 Wheel slowed for 8s!",
@@ -829,7 +883,7 @@
       { id: "first_win", tr: "İlk Zafer", en: "First Victory", descTr: "1. seviyeyi tamamla", descEn: "Complete level 1", reward: 15, check: s => s.maxLevel > 1 },
       { id: "combo_10", tr: "Ateş Ustası", en: "Fever Master", descTr: "x10 kombo ile Ateş Modu aç", descEn: "Trigger Fever Mode (x10)", reward: 25, check: s => s.bestCombo >= 10 },
       { id: "flawless_5", tr: "Keskin Göz", en: "Sharp Eye", descTr: "5 bölümü hatasız bitir", descEn: "5 flawless levels", reward: 35, check: s => s.flawlessWins >= 5 },
-      { id: "pvp_1", tr: "Düello Şampiyonu", en: "Duel Champ", descTr: "1v1 arkadaş odasında maç kazan", descEn: "Win a 1v1 friend match", reward: 40, check: s => (s.pvpWins || 0) >= 1 },
+      { id: "pvp_1", tr: "Düello Şampiyonu", en: "Duel Champ", descTr: "1v1 odasında maç kazan", descEn: "Win a 1v1 duel match", reward: 40, check: s => (s.pvpWins || 0) >= 1 },
       { id: "lvl_25", tr: "Çark Ustası", en: "Wheel Master", descTr: "25. seviyeye ulaş", descEn: "Reach level 25", reward: 50, check: s => s.maxLevel >= 25 },
       { id: "lvl_100", tr: "Zihin Efsanesi", en: "Mind Legend", descTr: "100. seviyeye ulaş", descEn: "Reach level 100", reward: 100, check: s => s.maxLevel >= 100 },
       { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 40, check: s => s.endlessBest >= 30 },
@@ -837,14 +891,14 @@
     ];
 
     const WHEEL_PRIZES = [
-      { label: "+5 🪙", coins: 5, color: "#1e3a8a" },
-      { label: "+15 🪙", coins: 15, color: "#9333ea" },
-      { label: "+5 🪙", coins: 5, color: "#0f766e" },
-      { label: "+25 🪙", coins: 25, color: "#d97706" },
-      { label: "+10 🪙", coins: 10, color: "#1d4ed8" },
-      { label: "+15 🪙", coins: 15, color: "#be185d" },
-      { label: "+5 🪙", coins: 5, color: "#047857" },
-      { label: "+20 🪙", coins: 20, color: "#b91c1c" }
+      { label: "+10 🪙", coins: 10, color: "#1e3a8a" },
+      { label: "+25 🪙", coins: 25, color: "#9333ea" },
+      { label: "+10 🪙", coins: 10, color: "#0f766e" },
+      { label: "+50 🪙", coins: 50, color: "#d97706" },
+      { label: "+15 🪙", coins: 15, color: "#1d4ed8" },
+      { label: "+25 🪙", coins: 25, color: "#be185d" },
+      { label: "+10 🪙", coins: 10, color: "#047857" },
+      { label: "+35 🪙", coins: 35, color: "#b91c1c" }
     ];
 
     function getWeekKey() {
@@ -867,6 +921,8 @@
       pvpWins: 0,
       weeklyKey: getWeekKey(),
       weeklyPoints: 0,
+      pendingRewardWeek: "",
+      claimedWeeks: [],
       level: 1,
       maxLevel: 1,
       coins: 100,
@@ -880,7 +936,6 @@
       ownedTiles: ["organic"],
       lang: (navigator.language || "tr").startsWith("en") ? "en" : "tr",
       soundOn: true,
-      testUnlocked: false,
       diagDone: false,
       endlessBest: 0,
       dailyLastDate: "",
@@ -905,8 +960,8 @@
       let parsed = {};
       try { parsed = JSON.parse(localStorage.getItem("zh_save_v2") || "{}") || {}; } catch (e) {}
       const s = Object.assign({}, defaultSave, parsed);
-      s.level = Math.max(1, Math.min(MAX_LEVEL, parseInt(s.level, 10) || 1));
-      s.maxLevel = Math.max(s.level, Math.min(MAX_LEVEL, parseInt(s.maxLevel, 10) || 1));
+      s.maxLevel = Math.max(1, Math.min(MAX_LEVEL, parseInt(s.maxLevel, 10) || 1));
+      s.level = Math.max(1, Math.min(s.maxLevel, parseInt(s.level, 10) || 1));
       s.coins = Number.isFinite(s.coins) ? s.coins : 100;
       s.hearts = Number.isFinite(s.hearts) ? Math.max(0, Math.min(MAX_HEARTS, s.hearts)) : MAX_HEARTS;
       if (!s.stars || typeof s.stars !== "object") s.stars = {};
@@ -914,8 +969,15 @@
       if (!Array.isArray(s.ownedTiles)) s.ownedTiles = ["organic"];
       if (!Array.isArray(s.ownedFrames)) s.ownedFrames = ["none"];
       if (!Array.isArray(s.claimedAch)) s.claimedAch = [];
+      if (!Array.isArray(s.claimedWeeks)) s.claimedWeeks = [];
       const curWk = getWeekKey();
-      if (s.weeklyKey !== curWk) { s.weeklyKey = curWk; s.weeklyPoints = 0; }
+      if (s.weeklyKey && s.weeklyKey !== curWk) {
+        if ((s.weeklyPoints || 0) > 0 && !s.claimedWeeks.includes(s.weeklyKey)) {
+          s.pendingRewardWeek = s.weeklyKey;
+        }
+        s.weeklyKey = curWk;
+        s.weeklyPoints = 0;
+      }
       return s;
     }
 
@@ -1022,7 +1084,7 @@
       }
     };
 
-    /* ADMOB (6 OYUNDA BİR GEÇİŞ + DÜŞÜK ÖDÜLLÜ REKLAM) */
+    /* ADMOB (6 OYUNDA BİR GEÇİŞ + +25 GOLD ÖDÜLLÜ REKLAM) */
     let admobInitialized = false;
     function getAdMobPlugin() {
       return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob
@@ -1090,26 +1152,75 @@
     let pvpOppName = "Rakip";
     let pvpStartTime = 0;
     let pvpPollTimer = null;
+    let publicListTimer = null;
 
     function clearPvpTimers() {
       if (pvpPollTimer) { clearInterval(pvpPollTimer); pvpPollTimer = null; }
+      if (publicListTimer) { clearInterval(publicListTimer); publicListTimer = null; }
     }
 
     window.selectPvpBet = (b) => {
       pvpSelectedBet = b;
-      document.querySelectorAll("#pvpBetRow .bet-btn").forEach(btn => {
+      document.querySelectorAll("#pvpBetRow .bet-btn, #pvpPublicBetRow .bet-btn").forEach(btn => {
         btn.classList.toggle("active", parseInt(btn.dataset.bet, 10) === b);
       });
     };
 
     window.switchPvpTab = (tab) => {
+      document.getElementById("tabPvpPublic").classList.toggle("active", tab === "public");
       document.getElementById("tabPvpCreate").classList.toggle("active", tab === "create");
       document.getElementById("tabPvpJoin").classList.toggle("active", tab === "join");
+      document.getElementById("pvpPublicPane").style.display = tab === "public" ? "block" : "none";
       document.getElementById("pvpCreatePane").style.display = tab === "create" ? "block" : "none";
       document.getElementById("pvpJoinPane").style.display = tab === "join" ? "block" : "none";
+      if (publicListTimer) { clearInterval(publicListTimer); publicListTimer = null; }
+      if (tab === "public") {
+        loadPublicRooms();
+        publicListTimer = setInterval(() => {
+          if (!pvpRoomCode && document.getElementById("pvpModal").classList.contains("open")) {
+            loadPublicRooms();
+          }
+        }, 3000);
+      }
     };
 
-    window.createPvpRoom = async () => {
+    window.loadPublicRooms = async () => {
+      const listEl = document.getElementById("openRoomsList");
+      if (!listEl) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/rooms.json`);
+        const raw = await res.json();
+        const now = Date.now();
+        const rooms = raw
+          ? Object.values(raw).filter(r =>
+              r && r.isPublic === true && r.status === "waiting" &&
+              r.host && r.host.id !== save.playerId &&
+              (now - (r.createdAt || 0)) < 10 * 60 * 1000
+            )
+          : [];
+        rooms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (rooms.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--muted); font-size:12px; padding:12px 0;">${save.lang === "tr" ? "Şu an açık oda yok. Yukarıdan hemen şifresiz bir oda kur!" : "No open rooms right now. Create one above!"}</p>`;
+          return;
+        }
+
+        listEl.innerHTML = rooms.map(r => {
+          const betTxt = (r.bet || 0) > 0 ? `🪙 ${r.bet} (${save.lang === "tr" ? "Ödül" : "Win"} ${r.bet * 2})` : (save.lang === "tr" ? "Ücretsiz (+15 🪙)" : "Free (+15 🪙)");
+          return `<div class="open-room-card">
+            <div>
+              <div style="font-size:13px; font-weight:800;">${(r.host && r.host.name) || "Oyuncu"}</div>
+              <div style="font-size:11px; color:var(--gold); font-weight:700;">${betTxt}</div>
+            </div>
+            <button class="shop-btn" onclick="joinPvpRoom('${r.code}')">${save.lang === "tr" ? "Katıl ⚔️" : "Join ⚔️"}</button>
+          </div>`;
+        }).join("");
+      } catch (e) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:12px;">${save.lang === "tr" ? "Odalar yüklenemedi." : "Failed to load rooms."}</p>`;
+      }
+    };
+
+    window.createPvpRoom = async (isPublic = false) => {
       if (pvpSelectedBet > 0 && save.coins < pvpSelectedBet) {
         showToast(t("notEnoughCoins"));
         return;
@@ -1121,6 +1232,7 @@
       const roomObj = {
         code,
         seed,
+        isPublic: !!isPublic,
         bet: pvpSelectedBet,
         status: "waiting",
         createdAt: Date.now(),
@@ -1133,7 +1245,8 @@
         guest: null
       };
 
-      document.getElementById("pvpCreateBtn").disabled = true;
+      const btnEl = document.getElementById(isPublic ? "pvpCreatePublicBtn" : "pvpCreateBtn");
+      if (btnEl) btnEl.disabled = true;
       try {
         await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`, {
           method: "PUT",
@@ -1144,10 +1257,18 @@
         pvpRole = "host";
         pvpSeed = seed;
         pvpBet = pvpSelectedBet;
-        document.getElementById("pvpCodeDisplay").textContent = code;
-        document.getElementById("pvpRoomBox").style.display = "block";
-        document.getElementById("pvpCreateBtn").style.display = "none";
-        document.getElementById("pvpBetRow").style.display = "none";
+
+        if (isPublic) {
+          document.getElementById("pvpCreatePublicBtn").style.display = "none";
+          document.getElementById("pvpPublicBetRow").style.display = "none";
+          document.getElementById("pvpOpenRoomsWrap").style.display = "none";
+          document.getElementById("pvpPublicWaitBox").style.display = "block";
+        } else {
+          document.getElementById("pvpCodeDisplay").textContent = code;
+          document.getElementById("pvpRoomBox").style.display = "block";
+          document.getElementById("pvpCreateBtn").style.display = "none";
+          document.getElementById("pvpBetRow").style.display = "none";
+        }
 
         clearPvpTimers();
         pvpPollTimer = setInterval(async () => {
@@ -1167,7 +1288,7 @@
       } catch (e) {
         showToast(save.lang === "tr" ? "Bağlantı hatası! İnternetini kontrol et." : "Connection error!");
       }
-      document.getElementById("pvpCreateBtn").disabled = false;
+      if (btnEl) btnEl.disabled = false;
     };
 
     window.sharePvpCode = async () => {
@@ -1188,6 +1309,10 @@
       document.getElementById("pvpRoomBox").style.display = "none";
       document.getElementById("pvpCreateBtn").style.display = "block";
       document.getElementById("pvpBetRow").style.display = "grid";
+      document.getElementById("pvpPublicWaitBox").style.display = "none";
+      document.getElementById("pvpCreatePublicBtn").style.display = "block";
+      document.getElementById("pvpPublicBetRow").style.display = "grid";
+      document.getElementById("pvpOpenRoomsWrap").style.display = "block";
     }
 
     window.cancelPvpRoom = async () => {
@@ -1197,6 +1322,7 @@
         pvpRoomCode = "";
       }
       resetPvpModalUI();
+      if (document.getElementById("pvpPublicPane").style.display !== "none") loadPublicRooms();
     };
 
     window.closePvpModal = () => {
@@ -1204,8 +1330,8 @@
       closeModals();
     };
 
-    window.joinPvpRoom = async () => {
-      const code = (document.getElementById("pvpJoinInput").value || "").trim().toUpperCase();
+    window.joinPvpRoom = async (directCode) => {
+      const code = (directCode || document.getElementById("pvpJoinInput").value || "").trim().toUpperCase();
       if (code.length < 4) {
         showToast(save.lang === "tr" ? "5 haneli oda kodunu gir!" : "Enter the 5-char room code!");
         return;
@@ -1215,8 +1341,9 @@
         const res = await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`);
         const room = await res.json();
         if (!room || room.status !== "waiting") {
-          showToast(save.lang === "tr" ? "Oda bulunamadı veya oyun başlamış!" : "Room not found or already started!");
+          showToast(save.lang === "tr" ? "Oda dolmuş veya kapanmış!" : "Room full or closed!");
           document.getElementById("pvpJoinBtn").disabled = false;
+          loadPublicRooms();
           return;
         }
         if (room.host && room.host.id === save.playerId) {
@@ -1300,11 +1427,47 @@
       }, 1000);
     }
 
-    /* DÜNYA SIRALAMASI (FIREBASE) */
+    /* DÜNYA SIRALAMASI & HAFTALIK İLK 3'E +250 GOLD HEDİYE */
+    async function checkWeeklyTop3Reward(rawLeaderboard) {
+      const targetWk = save.pendingRewardWeek;
+      if (!targetWk || save.claimedWeeks.includes(targetWk)) return;
+      try {
+        let raw = rawLeaderboard;
+        if (!raw) {
+          const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
+          raw = await res.json();
+        }
+        if (!raw) return;
+        const wkArr = Object.values(raw).filter(x => x && x.weeklyKey === targetWk && (x.weeklyScore || 0) > 0);
+        wkArr.sort((a, b) => (b.weeklyScore || 0) - (a.weeklyScore || 0));
+        const rankIdx = wkArr.findIndex(x => x.id === save.playerId);
+
+        save.claimedWeeks.push(targetWk);
+        save.pendingRewardWeek = "";
+
+        if (rankIdx >= 0 && rankIdx < 3) {
+          save.coins += 250;
+          persist();
+          showToast(save.lang === "tr"
+            ? `🏆 Haftalık #${rankIdx + 1} Oldun! +250 Gold 🪙 Hediye Eklendi!`
+            : `🏆 Weekly #${rankIdx + 1}! +250 Gold 🪙 Reward Added!`);
+        } else {
+          persist();
+        }
+      } catch (e) {}
+    }
+
     async function syncScoreToWorld() {
       const m = calcCognitiveMetrics();
       const curWk = getWeekKey();
-      if (save.weeklyKey !== curWk) { save.weeklyKey = curWk; save.weeklyPoints = 0; }
+      if (save.weeklyKey !== curWk) {
+        if ((save.weeklyPoints || 0) > 0 && !save.claimedWeeks.includes(save.weeklyKey)) {
+          save.pendingRewardWeek = save.weeklyKey;
+        }
+        save.weeklyKey = curWk;
+        save.weeklyPoints = 0;
+        persist();
+      }
       save.weeklyPoints = Math.max(save.weeklyPoints || 0, Math.round(save.totalCorrect * 10 + (save.pvpWins || 0) * 50));
 
       const payload = {
@@ -1344,6 +1507,8 @@
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
         const raw = await res.json();
+        await checkWeeklyTop3Reward(raw);
+
         const curWk = getWeekKey();
         let arr = raw ? Object.values(raw).filter(Boolean) : [];
         if (tab === "weekly") {
@@ -1367,13 +1532,14 @@
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
           const isMe = p.id === save.playerId;
           const sc = tab === "weekly" ? (p.weeklyScore || 0) : (p.mindScore || 0);
+          const giftHtml = (tab === "weekly" && idx < 3) ? `<div class="rank-gift-tag">+250 🪙</div>` : "";
           html += `<div class="rank-row ${isMe ? "me" : ""}">
             <div class="rank-pos">${medal}</div>
             <div class="rank-info">
               <div class="rank-name">${p.flag || "🌍"} ${getFrameIcon(p.frame)} ${p.name || "Oyuncu"}</div>
               <div class="rank-sub">Sv.${p.maxLevel || 1} • ${p.avgMs || 600} ms • ⚔️ ${p.pvpWins || 0}</div>
             </div>
-            <div class="rank-score">${sc} P</div>
+            <div class="rank-score"><div>${sc} P</div>${giftHtml}</div>
           </div>`;
         });
         listEl.innerHTML = html;
@@ -1607,10 +1773,13 @@
         ? `▶ OYNA (Seviye ${save.level})`
         : `▶ PLAY (Level ${save.level})`;
       document.getElementById("homePvpBtn").textContent = save.lang === "tr"
-        ? "⚔️ 1v1 Arkadaş Odası (Hızlı Olan Kazanır)"
-        : "⚔️ 1v1 Friend Room (Fastest Wins)";
+        ? "⚔️ 1v1 Düello (Şifresiz & Arkadaş Odası)"
+        : "⚔️ 1v1 Duel (Public & Friend Rooms)";
       document.getElementById("homeShopLbl").textContent = save.lang === "tr" ? "Mağaza" : "Shop";
       document.getElementById("homeProfLbl").textContent = save.lang === "tr" ? "Profil" : "Profile";
+      document.getElementById("rankPrizeBanner").textContent = save.lang === "tr"
+        ? "🎁 Haftalık İlk 3 Oyuncuya +250 Gold Hediye!"
+        : "🎁 Weekly Top 3 Players Win +250 Gold!";
     }
 
     function showHome() {
@@ -1637,11 +1806,11 @@
       document.getElementById("soundToggleBtn").textContent = (save.soundOn ? "🔊 " : "🔇 ") + (save.lang === "tr" ? `Ses: ${save.soundOn ? "Açık" : "Kapalı"}` : `Sound: ${save.soundOn ? "On" : "Off"}`);
       document.getElementById("langToggleBtn").textContent = `🌐 ${save.lang === "tr" ? "Dil: Türkçe" : "Language: English"}`;
       document.getElementById("retestDiagBtn").textContent = save.lang === "tr" ? "🩺 Zihin Testini Tekrarla" : "🩺 Retake Brain Test";
-      document.getElementById("unlockTestBtn").textContent = save.lang === "tr" ? `🔓 Test Kilidi: ${save.testUnlocked ? "Açık" : "Kapalı"}` : `🔓 Test Unlock: ${save.testUnlocked ? "On" : "Off"}`;
       document.getElementById("freeCoinAdBtn").textContent = t("freeCoinsAd");
       document.getElementById("rewardBtn").textContent = t("rewardAddTime");
       document.getElementById("modalStoryBtn").textContent = t("shareStory");
       document.getElementById("retryBtn").textContent = t("playAgain");
+      document.getElementById("endHomeBtn").textContent = save.lang === "tr" ? "🏠 Ana Ekrana Dön" : "🏠 Back to Home";
       feverBadge.textContent = save.lang === "tr" ? "🔥 ATEŞ MODU x2" : "🔥 FEVER x2";
       document.getElementById("coinText").textContent = save.coins;
       updateHomeUI();
@@ -1652,7 +1821,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     let audioCtx = null;
@@ -1953,6 +2122,7 @@
         timeLeft = maxTime = 25;
         rotSpeed = 0.26;
       } else if (mode === "campaign") {
+        lvl = Math.max(1, Math.min(save.maxLevel, parseInt(lvl, 10) || 1));
         save.level = lvl; persist();
         currentCfg = getLevelConfig(lvl);
         modeLabel.textContent = t("campaignMode");
@@ -2122,8 +2292,8 @@
         rewardBtn.style.display = "none";
         coinContinueBtn.style.display = "none";
         nextBtn.style.display = "block";
-        nextBtn.textContent = save.lang === "tr" ? "Yeni 1v1 Oda Kur" : "New 1v1 Room";
-        nextBtn.onclick = () => { closeModals(); switchPvpTab("create"); document.getElementById("pvpModal").classList.add("open"); };
+        nextBtn.textContent = save.lang === "tr" ? "Yeni 1v1 Oda" : "New 1v1 Room";
+        nextBtn.onclick = () => { closeModals(); switchPvpTab("public"); document.getElementById("pvpModal").classList.add("open"); };
         document.getElementById("endModal").classList.add("open");
         syncScoreToWorld();
         return;
@@ -2175,7 +2345,7 @@
           ? `Skor: ${score} • Kalan Süre: ${Math.ceil(timeLeft)} sn • +${earnedCoins} Altın 🪙`
           : `Score: ${score} • Time Left: ${Math.ceil(timeLeft)}s • +${earnedCoins} Coins 🪙`;
         doubleCoinBtn.style.display = "block";
-        doubleCoinBtn.textContent = save.lang === "tr" ? "🎬 Reklam İzle (+5 Altın Bonus)" : "🎬 Watch Ad (+5 Bonus Coins)";
+        doubleCoinBtn.textContent = save.lang === "tr" ? "🎬 Reklam İzle (+25 Altın Bonus)" : "🎬 Watch Ad (+25 Bonus Coins)";
         rewardBtn.style.display = "none";
         coinContinueBtn.style.display = "none";
       } else {
@@ -2464,7 +2634,10 @@
       showToast(t("autoClearMsg"));
     });
 
-    function closeModals() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")); }
+    function closeModals() {
+      if (publicListTimer) { clearInterval(publicListTimer); publicListTimer = null; }
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+    }
 
     function switchModeTab(tab) {
       ["campaign", "endless", "daily"].forEach(k => document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab));
@@ -2472,7 +2645,7 @@
       if (tab === "campaign") {
         let html = "";
         CHAPTERS.forEach(ch => {
-          const unlockedMax = save.testUnlocked ? MAX_LEVEL : save.maxLevel;
+          const unlockedMax = save.maxLevel;
           let chStars = 0;
           for (let l = ch.start; l <= ch.end; l++) chStars += (save.stars[l] || 0);
           html += `<div class="chapter-card">
@@ -2676,8 +2849,29 @@
       showToast(`+${reward} 🪙`);
     };
 
+    /* EVENT BAĞLANTILARI & ANDROID GERİ TUŞU */
+    function handleHardwareBack() {
+      const pvpOpen = document.getElementById("pvpModal").classList.contains("open");
+      if (pvpOpen) { closePvpModal(); return; }
+      const anyModal = document.querySelector(".modal.open");
+      if (anyModal) {
+        if (anyModal.id === "endModal") showHome();
+        else closeModals();
+        return;
+      }
+      if (homeScreen.classList.contains("hidden")) {
+        showHome();
+      }
+    }
+
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+      try {
+        window.Capacitor.Plugins.App.addListener("backButton", handleHardwareBack);
+      } catch (e) {}
+    }
+
     document.getElementById("homePlayBtn").addEventListener("click", () => startGame("campaign", save.level));
-    document.getElementById("homePvpBtn").addEventListener("click", () => { switchPvpTab("create"); document.getElementById("pvpModal").classList.add("open"); });
+    document.getElementById("homePvpBtn").addEventListener("click", () => { switchPvpTab("public"); document.getElementById("pvpModal").classList.add("open"); });
     document.getElementById("homePlayerBadge").addEventListener("click", openNameModal);
     document.getElementById("rankEditNameBtn").addEventListener("click", openNameModal);
     document.getElementById("homeEndlessBtn").addEventListener("click", () => startGame("endless"));
@@ -2727,15 +2921,14 @@
       save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs();
       if (homeScreen.classList.contains("hidden")) startGame(gameMode, save.level);
     });
-    document.getElementById("unlockTestBtn").addEventListener("click", () => { save.testUnlocked = !save.testUnlocked; persist(); applyVisualPrefs(); });
-    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 5; persist(); showToast("+5 🪙"); }); });
+    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 25; persist(); showToast("+25 🪙"); }); });
 
     document.getElementById("doubleCoinBtn").addEventListener("click", () => {
       showRewardedAd(() => {
-        save.coins += 5;
+        save.coins += 25;
         persist();
         document.getElementById("doubleCoinBtn").style.display = "none";
-        showToast("+5 🪙 Bonus!");
+        showToast("+25 🪙 Bonus!");
       });
     });
     document.getElementById("coinContinueBtn").addEventListener("click", () => {
@@ -2759,7 +2952,12 @@
     checkStreakHealth();
     applyVisualPrefs();
     showHome();
-    setTimeout(() => { initAdMob(); initBilling(); syncScoreToWorld(); }, 3500);
+    setTimeout(async () => {
+      initAdMob();
+      initBilling();
+      await syncScoreToWorld();
+      await checkWeeklyTop3Reward(null);
+    }, 3000);
   </script>
 </body>
 </html>
