@@ -82,14 +82,13 @@
       display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
     .home-logo-ring {
-      width: 82px; height: 82px; border-radius: 50%;
+      width: 78px; height: 78px; border-radius: 50%;
       background: var(--arena-bg); border: 3px solid var(--accent);
       display: flex; align-items: center; justify-content: center;
-      font-size: 36px; margin-bottom: 2px;
+      font-size: 34px; margin-bottom: 2px;
     }
     .home-title {
-      margin: 0; font-size: 28px; font-weight: 900; letter-spacing: 0.5px;
-      color: var(--accent);
+      margin: 0; font-size: 27px; font-weight: 900; letter-spacing: 0.5px; color: var(--accent);
     }
     .home-sub {
       margin: 0; font-size: 12px; color: var(--muted); max-width: 310px; line-height: 1.35;
@@ -120,12 +119,12 @@
       font-size: 13px; font-weight: 900; cursor: pointer;
     }
     .home-mode-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     }
     .btn-home-mode {
       background: var(--card); border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text); border-radius: 14px; padding: 11px 8px;
-      font-size: 13px; font-weight: 800; cursor: pointer;
+      color: var(--text); border-radius: 14px; padding: 10px 4px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .home-bottom-nav {
       width: 100%; max-width: 400px;
@@ -142,11 +141,11 @@
     /* OYUN EKRANI */
     .header-row {
       width: 100%; max-width: 440px;
-      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      display: flex; justify-content: space-between; align-items: center; gap: 3px;
     }
     .icon-btn {
       background: var(--card); border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text); border-radius: 12px; padding: 6px 8px;
+      color: var(--text); border-radius: 12px; padding: 6px 7px;
       font-size: 12px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
     }
@@ -156,7 +155,7 @@
     }
     .coin-pill {
       background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
-      color: var(--gold); border-radius: 999px; padding: 6px 10px;
+      color: var(--gold); border-radius: 999px; padding: 6px 9px;
       font-size: 12px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
     }
@@ -174,24 +173,37 @@
     .hud-sub { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
     .hud-val { font-size: 14px; font-weight: 800; color: var(--accent); }
     .timer-display {
-      font-size: 23px; font-weight: 900; font-variant-numeric: tabular-nums;
+      font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums;
       color: #fb7185; letter-spacing: 1px; text-align: center;
     }
     .timer-display.frozen { color: #38bdf8; }
     .timer-display.fever { color: #f97316; }
 
-    /* 1v1 CANLI YARIŞ BARI */
+    /* 1v1 CANLI YARIŞ & SOHBET BARI */
     .pvp-bar {
       display: none; width: 100%; max-width: 440px;
       background: var(--card); border: 1px solid rgba(244,63,94,0.45);
-      border-radius: 12px; padding: 6px 10px; gap: 8px; align-items: center;
+      border-radius: 12px; padding: 6px 10px; gap: 6px; flex-direction: column;
     }
-    .pvp-bar.show { display: grid; grid-template-columns: 1fr 1fr; }
+    .pvp-bar.show { display: flex; }
+    .pvp-bar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
     .pvp-side { display: flex; flex-direction: column; gap: 3px; }
     .pvp-name { font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; }
     .pvp-track { width: 100%; height: 7px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
     .pvp-fill-me { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
     .pvp-fill-opp { height: 100%; width: 0%; background: #f43f5e; transition: width 0.25s; }
+    .pvp-ingame-chat {
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 5px;
+    }
+    .pvp-live-msg {
+      font-size: 11px; color: #fde68a; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
+    }
+    .emote-mini {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px; padding: 3px 6px; font-size: 13px; cursor: pointer;
+    }
 
     .target-strip {
       display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -203,17 +215,15 @@
       padding: 4px 14px; border-radius: 999px;
     }
     .target-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .target-num { font-size: 22px; font-weight: 900; color: var(--accent); line-height: 1; }
+    .target-num { font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1; }
     .combo-badge {
       font-size: 12px; font-weight: 900; padding: 4px 9px; border-radius: 999px;
-      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
-      opacity: 0;
+      background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; opacity: 0;
     }
     .combo-badge.show { opacity: 1; }
     .fever-badge {
       font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
-      background: linear-gradient(135deg, #f97316, #ef4444); color: #fff;
-      display: none;
+      background: linear-gradient(135deg, #f97316, #ef4444); color: #fff; display: none;
     }
     .fever-badge.show { display: inline-block; }
     .mode-tag {
@@ -223,8 +233,8 @@
 
     .arena-wrap {
       position: relative;
-      width: min(74vw, 300px);
-      height: min(74vw, 300px);
+      width: min(72vw, 290px);
+      height: min(72vw, 290px);
       border-radius: 50%;
       background: var(--arena-bg);
       border: 3px solid var(--arena-border);
@@ -250,7 +260,7 @@
     .bottom-controls {
       width: 100%; max-width: 440px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .btn-mini {
       background: var(--card); color: var(--text);
@@ -262,6 +272,19 @@
       background: rgba(245,158,11,0.22);
       border-color: rgba(245,158,11,0.5); color: #fde68a;
     }
+
+    /* GERİ SAYIM OVERLAY */
+    .countdown-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(5, 8, 16, 0.92);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .countdown-overlay.open { display: flex; }
+    .countdown-num {
+      font-size: 88px; font-weight: 900; color: var(--gold);
+      text-shadow: 0 0 28px rgba(251, 191, 36, 0.5);
+    }
+    .countdown-sub { font-size: 15px; font-weight: 800; color: var(--accent); }
 
     .modal {
       position: fixed; inset: 0; background: rgba(5, 8, 16, 0.95);
@@ -282,11 +305,13 @@
       width: 32px; height: 32px; border-radius: 10px; font-size: 16px; cursor: pointer;
     }
     .stars-row { font-size: 32px; letter-spacing: 6px; margin: 6px 0 10px; }
-    .btn-primary, .btn-reward, .btn-secondary, .btn-share, .btn-story, .btn-vip {
+    .btn-primary, .btn-reward, .btn-secondary, .btn-share, .btn-story, .btn-vip, .btn-ready {
       width: 100%; padding: 13px; border-radius: 14px; border: none;
       font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 8px;
     }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090d16; }
+    .btn-ready { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-ready.is-ready { background: rgba(244,63,94,0.22); border: 1px solid #fb7185; color: #fecdd3; }
     .btn-reward { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
     .btn-vip { background: linear-gradient(135deg, #fbbf24, #d97706); color: #090d16; }
     .btn-share { background: linear-gradient(135deg, #10b981, #06b6d4); color: #061417; }
@@ -294,10 +319,11 @@
     .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); margin-bottom: 0; }
 
     .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
     .tab-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
     .tab-btn {
       background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
-      color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      color: var(--muted); padding: 8px 3px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--accent); color: #090d16; border-color: transparent; }
 
@@ -316,9 +342,17 @@
     .lvl-btn.locked { opacity: 0.35; cursor: not-allowed; }
     .lvl-btn.current { border-color: var(--accent); background: rgba(56,189,248,0.2); }
 
-    .gold-pack-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    /* RENK SEÇİM KARTLARI (MODLAR → RENK) */
+    .color-theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+    .color-swatch-btn {
+      border-radius: 12px; padding: 10px 4px; border: 2px solid rgba(255,255,255,0.15);
+      color: #fff; font-size: 10px; font-weight: 800; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
+    .color-swatch-btn.active { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.4); }
+    .swatch-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); }
+
+    .gold-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .gold-pack-card {
       background: linear-gradient(180deg, rgba(251,191,36,0.14), rgba(251,191,36,0.04));
       border: 1px solid rgba(251,191,36,0.4); border-radius: 14px; padding: 10px 8px; text-align: center;
@@ -363,11 +397,11 @@
       display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800;
     }
 
-    /* 1v1 ODA KUTULARI */
+    /* 1v1 ODA & HAZIR LOBİSİ + SOHBET */
     .room-code-box {
-      font-size: 28px; font-weight: 900; letter-spacing: 5px; color: var(--gold);
+      font-size: 26px; font-weight: 900; letter-spacing: 5px; color: var(--gold);
       background: rgba(251,191,36,0.12); border: 2px dashed rgba(251,191,36,0.5);
-      border-radius: 14px; padding: 12px; margin: 10px 0;
+      border-radius: 14px; padding: 10px; margin: 8px 0;
     }
     .code-input {
       width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
@@ -384,6 +418,36 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 12px; padding: 9px 10px; margin-bottom: 6px; text-align: left;
+    }
+    .lobby-players { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .lobby-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 10px 6px; text-align: center;
+    }
+    .lobby-card.ready { border-color: var(--success); background: rgba(16,185,129,0.14); }
+    .lobby-p-name { font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lobby-p-st { font-size: 11px; font-weight: 800; margin-top: 4px; color: var(--muted); }
+    .lobby-card.ready .lobby-p-st { color: #6ee7b7; }
+    .chat-box {
+      background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 8px; height: 110px; overflow-y: auto;
+      text-align: left; margin-bottom: 8px; font-size: 12px;
+    }
+    .chat-line { margin-bottom: 5px; line-height: 1.3; word-break: break-word; }
+    .chat-sender { font-weight: 800; color: var(--accent); margin-right: 4px; }
+    .chat-quick-row { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-bottom: 8px; }
+    .quick-pill {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: var(--text); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .chat-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .chat-input {
+      flex: 1; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07); color: #fff; font-size: 13px; outline: none; user-select: text; -webkit-user-select: text;
+    }
+    .chat-send-btn {
+      padding: 0 14px; border-radius: 10px; border: none; background: var(--accent);
+      color: #090d16; font-weight: 900; font-size: 13px; cursor: pointer;
     }
 
     .flag-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 14px; }
@@ -436,14 +500,21 @@
 </head>
 <body>
 
+  <!-- 3-2-1 GERİ SAYIM EKRANI -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-sub" id="countdownSub">⚔️ DÜELLO BAŞLIYOR!</div>
+    <div class="countdown-num" id="countdownNum">3</div>
+  </div>
+
   <!-- ANA EKRAN -->
   <div class="home-screen" id="homeScreen">
     <div class="home-top">
-      <div style="display:flex; gap:6px; align-items:center;">
+      <div style="display:flex; gap:5px; align-items:center;">
         <button class="coin-pill" id="homeShopPill">🪙 <span id="homeCoinText">100</span></button>
         <button class="hearts-pill" id="homeHeartsPill">❤️❤️❤️</button>
       </div>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:5px;">
+        <button class="icon-btn" id="homeMusicBtn">🎵</button>
         <button class="icon-btn" id="homeLangBtn">🌐 TR</button>
         <button class="icon-btn" id="homeSettingsBtn">⚙️</button>
       </div>
@@ -473,10 +544,11 @@
 
     <div class="home-actions">
       <button class="btn-play-main" id="homePlayBtn">▶ OYNA (Seviye 1)</button>
-      <button class="btn-home-pvp" id="homePvpBtn">⚔️ 1v1 Düello (Şifresiz & Arkadaş Odası)</button>
+      <button class="btn-home-pvp" id="homePvpBtn">⚔️ 1v1 Düello (Hazır Lobisi & Sohbet)</button>
       <div class="home-mode-grid">
         <button class="btn-home-mode" id="homeEndlessBtn">♾️ <span data-i18n="endless">Sonsuz</span></button>
-        <button class="btn-home-mode" id="homeDailyBtn">📋 <span data-i18n="daily">3 Dk Reçete</span></button>
+        <button class="btn-home-mode" id="homeColorBtn">🎨 <span data-i18n="colorMode">Renk</span></button>
+        <button class="btn-home-mode" id="homeDailyBtn">📋 <span data-i18n="daily">Reçete</span></button>
       </div>
     </div>
 
@@ -491,10 +563,11 @@
 
   <!-- OYUN EKRANI -->
   <div class="header-row">
-    <div style="display:flex; gap:4px;">
+    <div style="display:flex; gap:3px;">
       <button class="icon-btn" id="homeBackBtn">🏠</button>
       <button class="icon-btn" id="modesBtn">☰</button>
     </div>
+    <button class="icon-btn" id="gameMusicBtn">🎵</button>
     <button class="icon-btn wheel-btn" id="wheelBtn">🎰</button>
     <button class="icon-btn" id="rankBtn">🏆</button>
     <button class="hearts-pill" id="gameHeartsPill">❤️❤️❤️</button>
@@ -514,21 +587,32 @@
     </div>
   </div>
 
-  <!-- 1v1 CANLI İLERLEME ÇUBUĞU -->
+  <!-- 1v1 CANLI İLERLEME & OYUN İÇİ SOHBET ÇUBUĞU -->
   <div class="pvp-bar" id="pvpBar">
-    <div class="pvp-side">
-      <div class="pvp-name"><span id="pvpMeLbl">Sen</span><span id="pvpMeCount">0/20</span></div>
-      <div class="pvp-track"><div class="pvp-fill-me" id="pvpMeFill"></div></div>
+    <div class="pvp-bar-grid">
+      <div class="pvp-side">
+        <div class="pvp-name"><span id="pvpMeLbl">Sen</span><span id="pvpMeCount">0/20</span></div>
+        <div class="pvp-track"><div class="pvp-fill-me" id="pvpMeFill"></div></div>
+      </div>
+      <div class="pvp-side">
+        <div class="pvp-name"><span id="pvpOppLbl">Rakip</span><span id="pvpOppCount">0/20</span></div>
+        <div class="pvp-track"><div class="pvp-fill-opp" id="pvpOppFill"></div></div>
+      </div>
     </div>
-    <div class="pvp-side">
-      <div class="pvp-name"><span id="pvpOppLbl">Rakip</span><span id="pvpOppCount">0/20</span></div>
-      <div class="pvp-track"><div class="pvp-fill-opp" id="pvpOppFill"></div></div>
+    <div class="pvp-ingame-chat">
+      <span class="pvp-live-msg" id="pvpLiveMsg">💬 Canlı tepki gönder...</span>
+      <div style="display:flex; gap:3px;">
+        <button class="emote-mini" onclick="sendPvpChat('🔥')">🔥</button>
+        <button class="emote-mini" onclick="sendPvpChat('⚡')">⚡</button>
+        <button class="emote-mini" onclick="sendPvpChat('😎')">😎</button>
+        <button class="emote-mini" onclick="sendPvpChat('👏')">👏</button>
+      </div>
     </div>
   </div>
 
   <div class="target-strip">
     <div class="target-pill">
-      <span class="target-label" data-i18n="nextNum">Sıradaki</span>
+      <span class="target-label" id="targetLabel" data-i18n="nextNum">Sıradaki</span>
       <span class="target-num" id="targetText">1</span>
     </div>
     <span class="combo-badge" id="comboBadge">x2</span>
@@ -553,7 +637,7 @@
     <button class="btn-mini" id="shareBtn">📸 <span data-i18n="story">Story Kartı</span></button>
   </div>
 
-  <!-- BİTİŞ MODALI (✕ VE ANA EKRAN BUTONLU) -->
+  <!-- BİTİŞ MODALI -->
   <div class="modal" id="endModal">
     <div class="modal-card">
       <div class="modal-header" style="margin-bottom:4px;">
@@ -593,69 +677,102 @@
     </div>
   </div>
 
-  <!-- 1v1 DÜELLO MODALI (ŞİFRESİZ AÇIK ODALAR + ARKADAŞ ODASI) -->
+  <!-- 1v1 DÜELLO MODALI (AÇIK ODALAR + ŞİFRELİ + HAZIR LOBİSİ & SOHBET) -->
   <div class="modal" id="pvpModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>⚔️ 1v1 Düello Odaları</h2>
+        <h2 id="pvpModalTitle">⚔️ 1v1 Düello Odaları</h2>
         <button class="close-x" onclick="closePvpModal()">✕</button>
       </div>
-      <div class="tab-row">
-        <button class="tab-btn active" id="tabPvpPublic" onclick="switchPvpTab('public')">⚡ Açık Odalar</button>
-        <button class="tab-btn" id="tabPvpCreate" onclick="switchPvpTab('create')">🔑 Şifreli Kur</button>
-        <button class="tab-btn" id="tabPvpJoin" onclick="switchPvpTab('join')">#️⃣ Kodla Gir</button>
-      </div>
 
-      <!-- ŞİFRESİZ HERKESE AÇIK ODALAR -->
-      <div id="pvpPublicPane">
-        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Şifresiz açık odalara tek dokunuşla katıl veya kendi açık odanı kur:</p>
-        <div class="bet-row" id="pvpPublicBetRow">
-          <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
-          <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
-          <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
+      <div id="pvpTabsWrap">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabPvpPublic" onclick="switchPvpTab('public')">⚡ Açık Odalar</button>
+          <button class="tab-btn" id="tabPvpCreate" onclick="switchPvpTab('create')">🔑 Şifreli Kur</button>
+          <button class="tab-btn" id="tabPvpJoin" onclick="switchPvpTab('join')">#️⃣ Kodla Gir</button>
         </div>
-        <button class="btn-primary" id="pvpCreatePublicBtn" onclick="createPvpRoom(true)">⚡ Şifresiz Açık Oda Kur</button>
 
-        <div id="pvpPublicWaitBox" style="display:none; margin:8px 0;">
-          <div style="background:rgba(56,189,248,0.14); border:1px solid var(--accent); border-radius:14px; padding:12px; margin-bottom:8px;">
-            <div style="font-size:14px; font-weight:900; color:var(--accent);">⏳ Rakip Bekleniyor...</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Odan herkese açık listede görünüyor, biri katıldığı an oyun başlar!</div>
+        <div id="pvpPublicPane">
+          <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Şifresiz açık odalara katıl veya yeni oda kur; iki oyuncu da <strong>Hazır</strong> deyince geri sayım başlar:</p>
+          <div class="bet-row" id="pvpPublicBetRow">
+            <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
+            <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
+            <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
           </div>
-          <button class="btn-secondary" onclick="cancelPvpRoom()">Odayı Kapat</button>
-        </div>
+          <button class="btn-primary" id="pvpCreatePublicBtn" onclick="createPvpRoom(true)">⚡ Şifresiz Açık Oda Kur</button>
 
-        <div id="pvpOpenRoomsWrap">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 6px;">
-            <span style="font-size:11px; font-weight:800; color:var(--muted);">KATILABİLECEĞİN AÇIK ODALAR</span>
-            <button class="icon-btn" style="padding:3px 8px; font-size:11px;" onclick="loadPublicRooms()">🔄 Yenile</button>
+          <div id="pvpPublicWaitBox" style="display:none; margin:8px 0;">
+            <div style="background:rgba(56,189,248,0.14); border:1px solid var(--accent); border-radius:14px; padding:12px; margin-bottom:8px;">
+              <div style="font-size:14px; font-weight:900; color:var(--accent);">⏳ Rakip Bekleniyor...</div>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">Biri katıldığında Hazır Lobisi açılacak!</div>
+            </div>
+            <button class="btn-secondary" onclick="cancelPvpRoom()">Odayı Kapat</button>
           </div>
-          <div id="openRoomsList" style="max-height:30dvh; overflow-y:auto;"></div>
+
+          <div id="pvpOpenRoomsWrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0 6px;">
+              <span style="font-size:11px; font-weight:800; color:var(--muted);">KATILABİLECEĞİN AÇIK ODALAR</span>
+              <button class="icon-btn" style="padding:3px 8px; font-size:11px;" onclick="loadPublicRooms()">🔄 Yenile</button>
+            </div>
+            <div id="openRoomsList" style="max-height:28dvh; overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div id="pvpCreatePane" style="display:none;">
+          <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Ödül havuzunu seç, 5 haneli özel kodu arkadaşına gönder:</p>
+          <div class="bet-row" id="pvpBetRow">
+            <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
+            <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
+            <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
+          </div>
+          <button class="btn-primary" id="pvpCreateBtn" onclick="createPvpRoom(false)">Özel Oda Kodu Oluştur 🔑</button>
+
+          <div id="pvpRoomBox" style="display:none;">
+            <div class="room-code-box" id="pvpCodeDisplay">-----</div>
+            <button class="btn-share" id="pvpShareCodeBtn" onclick="sharePvpCode()">📲 Kodu Arkadaşına Gönder</button>
+            <p id="pvpWaitStatus" style="color:var(--accent); font-size:13px; font-weight:800; margin:8px 0;">⏳ Arkadaşının katılması bekleniyor...</p>
+            <button class="btn-secondary" id="pvpCancelBtn" onclick="cancelPvpRoom()">Odayı İptal Et</button>
+          </div>
+        </div>
+
+        <div id="pvpJoinPane" style="display:none;">
+          <p style="color:var(--muted); font-size:12px; margin:0 0 10px;">Arkadaşının paylaştığı 5 haneli oda kodunu gir:</p>
+          <input class="code-input" id="pvpJoinInput" maxlength="5" placeholder="KODU GİR" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" />
+          <button class="btn-primary" id="pvpJoinBtn" onclick="joinPvpRoom()">Odaya Katıl ⚡</button>
         </div>
       </div>
 
-      <!-- ARKADAŞ İÇİN ŞİFRELİ ODA KUR -->
-      <div id="pvpCreatePane" style="display:none;">
-        <p style="color:var(--muted); font-size:12px; margin:0 0 6px;">Ödül havuzunu seç, 5 haneli özel kodu arkadaşına gönder:</p>
-        <div class="bet-row" id="pvpBetRow">
-          <button class="bet-btn active" data-bet="0" onclick="selectPvpBet(0)">Ücretsiz<br><small>(+15 🪙)</small></button>
-          <button class="bet-btn" data-bet="50" onclick="selectPvpBet(50)">50 🪙<br><small>(Kazanan 100)</small></button>
-          <button class="bet-btn" data-bet="100" onclick="selectPvpBet(100)">100 🪙<br><small>(Kazanan 200)</small></button>
+      <!-- HAZIR LOBİSİ & CANLI SOHBET -->
+      <div id="pvpLobbyPane" style="display:none;">
+        <div id="lobbyBetBadge" style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:8px;">⚔️ Oda #-----</div>
+        <div class="lobby-players">
+          <div class="lobby-card" id="lobbyHostCard">
+            <div class="lobby-p-name" id="lobbyHostName">Kurucu</div>
+            <div class="lobby-p-st" id="lobbyHostStatus">⏳ Hazır Değil</div>
+          </div>
+          <div class="lobby-card" id="lobbyGuestCard">
+            <div class="lobby-p-name" id="lobbyGuestName">Rakip</div>
+            <div class="lobby-p-st" id="lobbyGuestStatus">⏳ Hazır Değil</div>
+          </div>
         </div>
-        <button class="btn-primary" id="pvpCreateBtn" onclick="createPvpRoom(false)">Özel Oda Kodu Oluştur 🔑</button>
 
-        <div id="pvpRoomBox" style="display:none;">
-          <div class="room-code-box" id="pvpCodeDisplay">-----</div>
-          <button class="btn-share" id="pvpShareCodeBtn" onclick="sharePvpCode()">📲 Kodu Arkadaşına Gönder</button>
-          <p id="pvpWaitStatus" style="color:var(--accent); font-size:13px; font-weight:800; margin:8px 0;">⏳ Arkadaşının katılması bekleniyor...</p>
-          <button class="btn-secondary" id="pvpCancelBtn" onclick="cancelPvpRoom()">Odayı İptal Et</button>
+        <div class="chat-box" id="pvpChatLog">
+          <div style="color:var(--muted); font-size:11px;">💬 İki oyuncu da HAZIR deyince 3 saniyelik geri sayım başlar!</div>
         </div>
-      </div>
+        <div class="chat-quick-row">
+          <button class="quick-pill" onclick="sendPvpChat('Hazırım! ⚡')">Hazırım! ⚡</button>
+          <button class="quick-pill" onclick="sendPvpChat('Hadi başla! 🚀')">Hadi başla! 🚀</button>
+          <button class="quick-pill" onclick="sendPvpChat('Bol şans! 🍀')">Bol şans! 🍀</button>
+          <button class="quick-pill" onclick="sendPvpChat('🔥')">🔥</button>
+          <button class="quick-pill" onclick="sendPvpChat('😎')">😎</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="pvpChatInput" maxlength="60" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter') sendPvpChatFromInput()" />
+          <button class="chat-send-btn" onclick="sendPvpChatFromInput()">Gönder</button>
+        </div>
 
-      <!-- KODLA KATIL -->
-      <div id="pvpJoinPane" style="display:none;">
-        <p style="color:var(--muted); font-size:12px; margin:0 0 10px;">Arkadaşının paylaştığı 5 haneli oda kodunu gir:</p>
-        <input class="code-input" id="pvpJoinInput" maxlength="5" placeholder="KODU GİR" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" />
-        <button class="btn-primary" id="pvpJoinBtn" onclick="joinPvpRoom()">Odaya Katıl & Başla ⚡</button>
+        <button class="btn-ready" id="pvpReadyBtn" onclick="togglePvpReady()">✅ HAZIRIM</button>
+        <button class="btn-secondary" onclick="cancelPvpRoom()">Odadan Ayrıl</button>
       </div>
     </div>
   </div>
@@ -720,17 +837,18 @@
     </div>
   </div>
 
-  <!-- MODLAR MODALI -->
+  <!-- MODLAR MODALI (SEFER, SONSUZ, REÇETE, RENK) -->
   <div class="modal" id="modesModal">
     <div class="modal-card">
       <div class="modal-header">
         <h2 data-i18n="modesTitle">Modlar & Bölümler</h2>
         <button class="close-x" onclick="closeModals()">✕</button>
       </div>
-      <div class="tab-row">
-        <button class="tab-btn active" id="tabCampaign" onclick="switchModeTab('campaign')" data-i18n="campaign">Sefer (500)</button>
+      <div class="tab-row-4">
+        <button class="tab-btn active" id="tabCampaign" onclick="switchModeTab('campaign')" data-i18n="campaign">Sefer</button>
         <button class="tab-btn" id="tabEndless" onclick="switchModeTab('endless')" data-i18n="endless">Sonsuz</button>
-        <button class="tab-btn" id="tabDaily" onclick="switchModeTab('daily')" data-i18n="daily">3 Dk Reçete</button>
+        <button class="tab-btn" id="tabColor" onclick="switchModeTab('color')" data-i18n="colorMode">🎨 Renk</button>
+        <button class="tab-btn" id="tabDaily" onclick="switchModeTab('daily')" data-i18n="daily">Reçete</button>
       </div>
       <div id="modesContent"></div>
     </div>
@@ -766,7 +884,8 @@
         <h2 data-i18n="settingsTitle">Ayarlar</h2>
         <button class="close-x" onclick="closeModals()">✕</button>
       </div>
-      <button class="btn-secondary" id="soundToggleBtn" style="margin-bottom:8px;">🔊 Ses: Açık</button>
+      <button class="btn-secondary" id="musicToggleBtn" style="margin-bottom:8px;">🎵 Frekans Müzik: Açık</button>
+      <button class="btn-secondary" id="soundToggleBtn" style="margin-bottom:8px;">🔊 Ses Efektleri: Açık</button>
       <button class="btn-secondary" id="langToggleBtn" style="margin-bottom:8px;">🌐 Dil: Türkçe</button>
       <button class="btn-secondary" id="retestDiagBtn">🩺 Zihin Testini Tekrarla</button>
     </div>
@@ -786,6 +905,15 @@
       rewardedInterstitialId: "ca-app-pub-9534578573629234/2514848545",
       interstitialId: "ca-app-pub-9534578573629234/1348487987"
     };
+
+    const COLOR_PALETTE = [
+      { id: "red", tr: "KIRMIZI", en: "RED", hex: "#ef4444", emoji: "🔴" },
+      { id: "blue", tr: "MAVİ", en: "BLUE", hex: "#3b82f6", emoji: "🔵" },
+      { id: "green", tr: "YEŞİL", en: "GREEN", hex: "#10b981", emoji: "🟢" },
+      { id: "yellow", tr: "SARI", en: "YELLOW", hex: "#eab308", emoji: "🟡" },
+      { id: "purple", tr: "MOR", en: "PURPLE", hex: "#a855f7", emoji: "🟣" },
+      { id: "orange", tr: "TURUNCU", en: "ORANGE", hex: "#f97316", emoji: "🟠" }
+    ];
 
     const TL_GOLD_PACKS = [
       { sku: "zh_gold_250", coins: 250, defaultPrice: "29,99 TL", tagTr: "Başlangıç", tagEn: "Starter" },
@@ -816,12 +944,12 @@
       tr: {
         modes: "Modlar", world: "Dünya", wheel: "Çark", scoreErr: "SKOR / HATA", nextNum: "Sıradaki",
         pwHint: "İpucu", pwFreeze: "Dondur", pwSlow: "Yavaşlat", pwClear: "Çöz (2x)",
-        restart: "Yenile", story: "Story Kartı", modesTitle: "Modlar & Bölümler",
+        restart: "Yenile", story: "Story Kartı", modesTitle: "Modlar & Renkler",
         worldTitle: "Dünya Sıralaması", wheelTitle: "🎰 Günlük Şans Çarkı",
-        campaign: "Sefer (500)", endless: "Sonsuz", daily: "3 Dk Reçete",
+        campaign: "Sefer", endless: "Sonsuz", colorMode: "Renk", daily: "Reçete",
         shopTitle: "Mağaza & Altın Paketleri", profileTitle: "Bilişsel Telemetri",
-        settingsTitle: "Ayarlar", level: "Seviye", endlessMode: "SONSUZ MOD", dailyMode: "GÜNLÜK 3 DK REÇETE",
-        campaignMode: "SEFER", diagMode: "ZİHİN TESTİ", pvpMode: "1v1 DÜELLO",
+        settingsTitle: "Ayarlar", level: "Seviye", endlessMode: "SONSUZ MOD", colorModeTitle: "RENK HIZI MODU",
+        dailyMode: "GÜNLÜK 3 DK REÇETE", campaignMode: "SEFER", diagMode: "ZİHİN TESTİ", pvpMode: "1v1 DÜELLO",
         congrats: "Tebrikler!", timeUp: "Süre Bitti",
         nextLevel: "Sonraki Seviye", playAgain: "Tekrar Oyna", shareStory: "📸 F1 Kıyaslamalı Story Paylaş",
         rewardAddTime: "🎬 Reklam İzle (+15 Sn Devam Et)", freeCoinsAd: "🎬 Reklam İzle (+25 Altın Kazan)",
@@ -829,17 +957,17 @@
         storySaved: "📸 Story kartı indirildi! Instagram/TikTok'ta paylaşabilirsin.",
         frozenMsg: "❄️ Zaman ve çark 5 saniye donduruldu!", slowMsg: "🐢 Çark 8 saniye yavaşlatıldı!",
         feverMsg: "🔥 ATEŞ MODU! Zaman durdu & 2x Puan!",
-        autoClearMsg: "⚡ Sıradaki 2 sayı otomatik çözüldü!"
+        autoClearMsg: "⚡ Sıradaki 2 hedef otomatik çözüldü!"
       },
       en: {
         modes: "Modes", world: "World", wheel: "Wheel", scoreErr: "SCORE / ERR", nextNum: "Next",
         pwHint: "Hint", pwFreeze: "Freeze", pwSlow: "Slow-Mo", pwClear: "Solve (2x)",
-        restart: "Reset", story: "Story Card", modesTitle: "Modes & Chapters",
+        restart: "Reset", story: "Story Card", modesTitle: "Modes & Colors",
         worldTitle: "World Leaderboard", wheelTitle: "🎰 Daily Lucky Wheel",
-        campaign: "Campaign", endless: "Endless", daily: "3-Min Plan",
+        campaign: "Campaign", endless: "Endless", colorMode: "Color", daily: "Plan",
         shopTitle: "Shop & Gold Packs", profileTitle: "Cognitive Telemetry",
-        settingsTitle: "Settings", level: "Level", endlessMode: "ENDLESS MODE", dailyMode: "DAILY 3-MIN PLAN",
-        campaignMode: "CAMPAIGN", diagMode: "BRAIN TEST", pvpMode: "1v1 DUEL",
+        settingsTitle: "Settings", level: "Level", endlessMode: "ENDLESS MODE", colorModeTitle: "COLOR SPEED MODE",
+        dailyMode: "DAILY 3-MIN PLAN", campaignMode: "CAMPAIGN", diagMode: "BRAIN TEST", pvpMode: "1v1 DUEL",
         congrats: "Awesome!", timeUp: "Time's Up",
         nextLevel: "Next Level", playAgain: "Play Again", shareStory: "📸 Share F1 Status Story",
         rewardAddTime: "🎬 Watch Ad (+15s Continue)", freeCoinsAd: "🎬 Watch Ad (+25 Free Coins)",
@@ -847,7 +975,7 @@
         storySaved: "📸 Story card downloaded! Ready for Instagram/TikTok.",
         frozenMsg: "❄️ Time & wheel frozen for 5s!", slowMsg: "🐢 Wheel slowed for 8s!",
         feverMsg: "🔥 FEVER MODE! Freeze & 2x Points!",
-        autoClearMsg: "⚡ Next 2 numbers auto-solved!"
+        autoClearMsg: "⚡ Next 2 targets auto-solved!"
       }
     };
 
@@ -855,21 +983,21 @@
       { id: 1, start: 1, end: 10, tr: "Isınma Turu", en: "Warm-Up", descTr: "5 sayıdan 14 sayıya artan zihin hızı", descEn: "5 to 14 numbers ascending speed" },
       { id: 2, start: 11, end: 30, tr: "Görsel Tarama", en: "Visual Scan", descTr: "15'ten 34 sayıya genişleyen çark", descEn: "15 to 34 numbers expanding wheel" },
       { id: 3, start: 31, end: 60, tr: "Ters Rüzgar", en: "Reverse Wind", descTr: "35 sayı • Her 5 doğruda yön değişir", descEn: "35 numbers • Spin flips every 5 taps" },
-      { id: 4, start: 61, end: 100, tr: "Geri Sayım", en: "Countdown", descTr: "35 sayı • Büyükten küçüğe (35 → 1) sıralama", descEn: "35 numbers • Descending order (35 → 1)" },
-      { id: 5, start: 101, end: 150, tr: "Çift & Tek Dizisi", en: "Odd & Even", descTr: "35 sayı • İkişer atlamalı zihinsel takip", descEn: "35 numbers • Skip-by-2 cognitive sequence" },
-      { id: 6, start: 151, end: 210, tr: "Hafıza Odağı", en: "Memory Focus", descTr: "35 sayı • Soluklaşan taşlarla konum hafızası", descEn: "35 numbers • Fading tiles spatial memory" },
-      { id: 7, start: 211, end: 280, tr: "Hız Çarkı", en: "Speed Wheel", descTr: "35 sayı • Yüksek dönüş hızında odaklanma", descEn: "35 numbers • High-speed rotation focus" },
-      { id: 8, start: 281, end: 350, tr: "Çift Yönlü Geri Sayım", en: "Reverse Countdown", descTr: "35 sayı • Büyükten küçüğe + ters rüzgar", descEn: "35 numbers • Descending + reverse wind" },
-      { id: 9, start: 351, end: 425, tr: "Derin Hafıza & Rüzgar", en: "Deep Memory", descTr: "35 sayı • Hafıza taşları + ters rüzgar", descEn: "35 numbers • Memory tiles + reverse wind" },
-      { id: 10, start: 426, end: 500, tr: "Büyük Usta Ligi", en: "Grandmaster League", descTr: "35 sayı • Saf zihin hızı ve refleks zirvesi", descEn: "35 numbers • Peak cognitive speed & reflex" }
+      { id: 4, start: 61, end: 100, tr: "Geri Sayım", en: "Countdown", descTr: "35 sayı • Büyükten küçüğe (35 → 1)", descEn: "35 numbers • Descending order (35 → 1)" },
+      { id: 5, start: 101, end: 150, tr: "Çift & Tek Dizisi", en: "Odd & Even", descTr: "35 sayı • İkişer atlamalı zihinsel takip", descEn: "35 numbers • Skip-by-2 sequence" },
+      { id: 6, start: 151, end: 210, tr: "Hafıza Odağı", en: "Memory Focus", descTr: "35 sayı • Soluklaşan taşlarla konum hafızası", descEn: "35 numbers • Fading tiles memory" },
+      { id: 7, start: 211, end: 280, tr: "Hız Çarkı", en: "Speed Wheel", descTr: "35 sayı • Yüksek dönüş hızında odaklanma", descEn: "35 numbers • High-speed rotation" },
+      { id: 8, start: 281, end: 350, tr: "Çift Yönlü Geri Sayım", en: "Reverse Countdown", descTr: "35 sayı • Büyükten küçüğe + ters rüzgar", descEn: "35 numbers • Descending + reverse" },
+      { id: 9, start: 351, end: 425, tr: "Derin Hafıza & Rüzgar", en: "Deep Memory", descTr: "35 sayı • Hafıza taşları + ters rüzgar", descEn: "35 numbers • Memory + reverse wind" },
+      { id: 10, start: 426, end: 500, tr: "Büyük Usta Ligi", en: "Grandmaster League", descTr: "35 sayı • Saf zihin hızı ve refleks zirvesi", descEn: "35 numbers • Peak speed & reflex" }
     ];
 
     const THEMES = [
-      { id: "cyber", tr: "Siber Neon", en: "Cyber Neon", price: 0, accent: "#38bdf8" },
-      { id: "gold", tr: "Altın Mermer", en: "Golden Marble", price: 150, accent: "#fbbf24" },
-      { id: "cosmos", tr: "Kozmik Uzay", en: "Cosmic Space", price: 250, accent: "#c084fc" },
-      { id: "emerald", tr: "Zümrüt Matris", en: "Emerald Matrix", price: 350, accent: "#34d399" },
-      { id: "obsidian", tr: "Gece Siyahı", en: "Obsidian Dark", price: 500, accent: "#e2e8f0" }
+      { id: "cyber", tr: "Siber Neon", en: "Cyber Neon", price: 0, accent: "#38bdf8", bg: "#0c223f" },
+      { id: "gold", tr: "Altın Mermer", en: "Golden Marble", price: 150, accent: "#fbbf24", bg: "#332109" },
+      { id: "cosmos", tr: "Kozmik Uzay", en: "Cosmic Space", price: 250, accent: "#c084fc", bg: "#251146" },
+      { id: "emerald", tr: "Zümrüt Matris", en: "Emerald Matrix", price: 350, accent: "#34d399", bg: "#093024" },
+      { id: "obsidian", tr: "Gece Siyahı", en: "Obsidian Dark", price: 500, accent: "#e2e8f0", bg: "#141418" }
     ];
 
     const TILES = [
@@ -884,10 +1012,10 @@
       { id: "combo_10", tr: "Ateş Ustası", en: "Fever Master", descTr: "x10 kombo ile Ateş Modu aç", descEn: "Trigger Fever Mode (x10)", reward: 25, check: s => s.bestCombo >= 10 },
       { id: "flawless_5", tr: "Keskin Göz", en: "Sharp Eye", descTr: "5 bölümü hatasız bitir", descEn: "5 flawless levels", reward: 35, check: s => s.flawlessWins >= 5 },
       { id: "pvp_1", tr: "Düello Şampiyonu", en: "Duel Champ", descTr: "1v1 odasında maç kazan", descEn: "Win a 1v1 duel match", reward: 40, check: s => (s.pvpWins || 0) >= 1 },
+      { id: "color_20", tr: "Renk Avcısı", en: "Color Hunter", descTr: "Renk Modu'nda 20 renk yakala", descEn: "Hit 20 colors in Color Mode", reward: 35, check: s => (s.colorBest || 0) >= 20 },
       { id: "lvl_25", tr: "Çark Ustası", en: "Wheel Master", descTr: "25. seviyeye ulaş", descEn: "Reach level 25", reward: 50, check: s => s.maxLevel >= 25 },
       { id: "lvl_100", tr: "Zihin Efsanesi", en: "Mind Legend", descTr: "100. seviyeye ulaş", descEn: "Reach level 100", reward: 100, check: s => s.maxLevel >= 100 },
-      { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 40, check: s => s.endlessBest >= 30 },
-      { id: "fast_react", tr: "Şimşek Tepki", en: "Lightning Reflex", descTr: "100 doğru dokunuşa ulaş", descEn: "Reach 100 correct taps", reward: 30, check: s => s.totalCorrect >= 100 }
+      { id: "endless_30", tr: "Hayatta Kalan", en: "Survivor", descTr: "Sonsuz Mod'da 30 sayı bul", descEn: "Find 30 in Endless Mode", reward: 40, check: s => s.endlessBest >= 30 }
     ];
 
     const WHEEL_PRIZES = [
@@ -919,6 +1047,7 @@
       upgFever: 0,
       upgGold: 0,
       pvpWins: 0,
+      colorBest: 0,
       weeklyKey: getWeekKey(),
       weeklyPoints: 0,
       pendingRewardWeek: "",
@@ -936,6 +1065,7 @@
       ownedTiles: ["organic"],
       lang: (navigator.language || "tr").startsWith("en") ? "en" : "tr",
       soundOn: true,
+      musicOn: true,
       diagDone: false,
       endlessBest: 0,
       dailyLastDate: "",
@@ -964,6 +1094,7 @@
       s.level = Math.max(1, Math.min(s.maxLevel, parseInt(s.level, 10) || 1));
       s.coins = Number.isFinite(s.coins) ? s.coins : 100;
       s.hearts = Number.isFinite(s.hearts) ? Math.max(0, Math.min(MAX_HEARTS, s.hearts)) : MAX_HEARTS;
+      if (typeof s.musicOn !== "boolean") s.musicOn = true;
       if (!s.stars || typeof s.stars !== "object") s.stars = {};
       if (!Array.isArray(s.ownedThemes)) s.ownedThemes = ["cyber"];
       if (!Array.isArray(s.ownedTiles)) s.ownedTiles = ["organic"];
@@ -972,11 +1103,8 @@
       if (!Array.isArray(s.claimedWeeks)) s.claimedWeeks = [];
       const curWk = getWeekKey();
       if (s.weeklyKey && s.weeklyKey !== curWk) {
-        if ((s.weeklyPoints || 0) > 0 && !s.claimedWeeks.includes(s.weeklyKey)) {
-          s.pendingRewardWeek = s.weeklyKey;
-        }
-        s.weeklyKey = curWk;
-        s.weeklyPoints = 0;
+        if ((s.weeklyPoints || 0) > 0 && !s.claimedWeeks.includes(s.weeklyKey)) s.pendingRewardWeek = s.weeklyKey;
+        s.weeklyKey = curWk; s.weeklyPoints = 0;
       }
       return s;
     }
@@ -1020,7 +1148,108 @@
       document.getElementById("gameHeartsPill").textContent = hTxt;
     }
 
-    document.addEventListener("visibilitychange", () => { if (document.hidden && saveDirty) persist(); });
+    /* RAHATLATICI 432 Hz FREKANS MÜZİK MOTORU (WEB AUDIO API) */
+    let audioCtx = null;
+    let musicNodes = null;
+    let musicRunning = false;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function startAmbientMusic() {
+      if (!save.musicOn || musicRunning || document.hidden) return;
+      try {
+        const ctx = ensureAudioCtx();
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.linearRampToValueAtTime(0.038, ctx.currentTime + 1.4);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 680;
+        filter.connect(master);
+        master.connect(ctx.destination);
+
+        // 216 Hz kök + 432 Hz doğal frekans + 436 Hz yumuşak 4 Hz teta dalgası
+        const freqs = [
+          { f: 216, g: 0.45 },
+          { f: 432, g: 0.35 },
+          { f: 436, g: 0.25 },
+          { f: 648, g: 0.12 }
+        ];
+        const oscs = freqs.map(item => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.value = item.f;
+          g.gain.value = item.g;
+          o.connect(g);
+          g.connect(filter);
+          o.start();
+          return { o, g };
+        });
+
+        // Nefes gibi yavaş dalgalanan LFO
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = "sine";
+        lfo.frequency.value = 0.11;
+        lfoGain.gain.value = 0.012;
+        lfo.connect(lfoGain);
+        lfoGain.connect(master.gain);
+        lfo.start();
+
+        musicNodes = { master, filter, oscs, lfo, lfoGain };
+        musicRunning = true;
+      } catch (e) {}
+    }
+
+    function stopAmbientMusic() {
+      if (!musicRunning || !musicNodes) return;
+      try {
+        const ctx = audioCtx;
+        const { master, oscs, lfo } = musicNodes;
+        if (ctx) {
+          master.gain.cancelScheduledValues(ctx.currentTime);
+          master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+        }
+        setTimeout(() => {
+          try {
+            oscs.forEach(x => { x.o.stop(); x.o.disconnect(); x.g.disconnect(); });
+            lfo.stop(); lfo.disconnect(); master.disconnect();
+          } catch (e) {}
+        }, 350);
+      } catch (e) {}
+      musicNodes = null;
+      musicRunning = false;
+    }
+
+    function toggleAmbientMusic() {
+      save.musicOn = !save.musicOn;
+      persist();
+      if (save.musicOn) startAmbientMusic();
+      else stopAmbientMusic();
+      applyVisualPrefs();
+      showToast(save.musicOn
+        ? (save.lang === "tr" ? "🎵 432 Hz Frekans Müzik Açıldı" : "🎵 432 Hz Ambient Music On")
+        : (save.lang === "tr" ? "🔇 Frekans Müzik Kapatıldı" : "🔇 Ambient Music Off"));
+    }
+
+    document.addEventListener("pointerdown", () => {
+      if (save.musicOn && !musicRunning) startAmbientMusic();
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (saveDirty) persist();
+        stopAmbientMusic();
+      } else if (save.musicOn) {
+        startAmbientMusic();
+      }
+    });
 
     function getTodayStr(offsetDays = 0) {
       const d = new Date();
@@ -1034,69 +1263,49 @@
       if (save.rxDate !== today) { save.rxDate = today; save.rxStageDone = 0; }
       if (save.dailyLastDate && save.dailyLastDate !== today && save.dailyLastDate !== yesterday && save.dailyStreak > 0) {
         if (save.streakFreezes > 0) {
-          save.streakFreezes--;
-          save.dailyLastDate = yesterday;
+          save.streakFreezes--; save.dailyLastDate = yesterday;
           setTimeout(() => showToast(save.lang === "tr" ? "🛡️ Seri Kalkanı serini kurtardı!" : "🛡️ Streak Shield saved your streak!"), 900);
-        } else {
-          save.dailyStreak = 0;
-        }
+        } else { save.dailyStreak = 0; }
         persist();
       }
     }
 
-    /* GOOGLE PLAY BILLING 8.0.0 (TL GOLD PAKETLERİ & VIP) */
+    /* GOOGLE PLAY BILLING 8.0.0 */
     let storePrices = {};
-
     function grantPurchasedProduct(productId) {
       if (productId === VIP_SKU) {
-        save.isVip = true;
-        save.hearts = MAX_HEARTS;
-        persist();
-        renderShop();
+        save.isVip = true; save.hearts = MAX_HEARTS; persist(); renderShop();
         showToast(save.lang === "tr" ? "👑 VIP Üyelik aktif edildi!" : "👑 VIP Pass activated!");
         return;
       }
       const pack = TL_GOLD_PACKS.find(p => p.sku === productId);
       if (pack) {
-        save.coins += pack.coins;
-        persist();
-        renderShop();
+        save.coins += pack.coins; persist(); renderShop();
         showToast(`🎉 +${pack.coins} 🪙 hesabına eklendi!`);
       }
     }
-
-    window.onPlayBillingSuccess = (sku) => {
-      grantPurchasedProduct(sku);
-    };
-
-    function initBilling() {}
-
+    window.onPlayBillingSuccess = (sku) => grantPurchasedProduct(sku);
     window.purchaseTlProduct = async (sku) => {
       const billing = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PlayBilling;
       if (!billing) {
         showToast(save.lang === "tr" ? "💳 Google Play mağazasına bağlanılamadı." : "💳 Google Play store unavailable.");
         return;
       }
-      try {
-        await billing.purchase({ sku });
-      } catch (e) {
-        showToast(save.lang === "tr" ? "⏳ Paket Play Store'da onay aşamasında." : "⏳ Pack pending Play Store approval.");
-      }
+      try { await billing.purchase({ sku }); }
+      catch (e) { showToast(save.lang === "tr" ? "⏳ Paket Play Store'da onay aşamasında." : "⏳ Pack pending Play Store approval."); }
     };
 
-    /* ADMOB (6 OYUNDA BİR GEÇİŞ + +25 GOLD ÖDÜLLÜ REKLAM) */
+    /* ADMOB (6 OYUNDA BİR GEÇİŞ + +25 GOLD ÖDÜL) */
     let admobInitialized = false;
     function getAdMobPlugin() {
       return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob
         ? window.Capacitor.Plugins.AdMob : null;
     }
-
     async function initAdMob() {
       const AdMob = getAdMobPlugin();
       if (!AdMob || admobInitialized) return;
       try { await AdMob.initialize({ initializeForTesting: false }); admobInitialized = true; } catch (e) {}
     }
-
     async function showRewardedAd(onReward) {
       const AdMob = getAdMobPlugin();
       if (!AdMob) { onReward(); return; }
@@ -1111,12 +1320,9 @@
           await AdMob.prepareRewardVideoAd({ adId: ADMOB_CONFIG.rewardedInterstitialId });
           await AdMob.showRewardVideoAd();
           onReward();
-        } catch (err2) {
-          onReward();
-        }
+        } catch (err2) { onReward(); }
       }
     }
-
     async function maybeShowInterstitial() {
       if (save.isVip) return;
       roundsPlayed++;
@@ -1130,7 +1336,7 @@
       } catch (e) {}
     }
 
-    /* OYUN & FİREBASE DURUM DEĞİŞKENLERİ */
+    /* OYUN DEĞİŞKENLERİ */
     let gameMode = "campaign";
     let rxCurrentStage = 1;
     let ddaFailStreak = 0, ddaSpeedMult = 1;
@@ -1138,21 +1344,26 @@
     let angle = 0, spinDir = 1, rotSpeed = 0.25;
     let freezeUntil = 0, slowUntil = 0, feverUntil = 0;
     let errors = 0, score = 0, combo = 0, sequence = [], seqIndex = 0, isGameOver = true;
-    let endlessCount = 0, roundsPlayed = 0, lastTapTs = 0, currentCfg = null;
+    let endlessCount = 0, colorCount = 0, targetColorObj = COLOR_PALETTE[0];
+    let roundsPlayed = 0, lastTapTs = 0, currentCfg = null;
     let diagTapSum = 0, diagTapCount = 0;
     let wheelAngle = 0, isSpinning = false;
     let lastTimerStr = "", lastFeverState = false, lastFrozenState = false;
 
-    /* 1v1 ODA DEĞİŞKENLERİ */
+    /* 1v1 HAZIR LOBİSİ & CANLI SOHBET DEĞİŞKENLERİ */
     let pvpSelectedBet = 0;
     let pvpRoomCode = "";
     let pvpRole = "";
     let pvpSeed = "";
     let pvpBet = 0;
+    let pvpMyReady = false;
+    let pvpCountdownStarted = false;
     let pvpOppName = "Rakip";
     let pvpStartTime = 0;
     let pvpPollTimer = null;
     let publicListTimer = null;
+    let lastChatRenderedCount = 0;
+    let lastOppChatTs = 0;
 
     function clearPvpTimers() {
       if (pvpPollTimer) { clearInterval(pvpPollTimer); pvpPollTimer = null; }
@@ -1177,9 +1388,7 @@
       if (tab === "public") {
         loadPublicRooms();
         publicListTimer = setInterval(() => {
-          if (!pvpRoomCode && document.getElementById("pvpModal").classList.contains("open")) {
-            loadPublicRooms();
-          }
+          if (!pvpRoomCode && document.getElementById("pvpModal").classList.contains("open")) loadPublicRooms();
         }, 3000);
       }
     };
@@ -1199,12 +1408,10 @@
             )
           : [];
         rooms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
         if (rooms.length === 0) {
           listEl.innerHTML = `<p style="color:var(--muted); font-size:12px; padding:12px 0;">${save.lang === "tr" ? "Şu an açık oda yok. Yukarıdan hemen şifresiz bir oda kur!" : "No open rooms right now. Create one above!"}</p>`;
           return;
         }
-
         listEl.innerHTML = rooms.map(r => {
           const betTxt = (r.bet || 0) > 0 ? `🪙 ${r.bet} (${save.lang === "tr" ? "Ödül" : "Win"} ${r.bet * 2})` : (save.lang === "tr" ? "Ücretsiz (+15 🪙)" : "Free (+15 🪙)");
           return `<div class="open-room-card">
@@ -1220,6 +1427,167 @@
       }
     };
 
+    function openPvpLobbyUI(roomData) {
+      document.getElementById("pvpTabsWrap").style.display = "none";
+      document.getElementById("pvpLobbyPane").style.display = "block";
+      document.getElementById("pvpModalTitle").textContent = save.lang === "tr" ? "⚔️ Hazır Lobisi & Sohbet" : "⚔️ Ready Lobby & Chat";
+      const betLabel = pvpBet > 0 ? ` • Ödül: ${pvpBet * 2} 🪙` : " • Ücretsiz (+15 🪙)";
+      document.getElementById("lobbyBetBadge").textContent = `Oda #${pvpRoomCode}${betLabel}`;
+      pvpMyReady = false;
+      pvpCountdownStarted = false;
+      lastChatRenderedCount = 0;
+      updateReadyButtonUI();
+      if (roomData) renderLobbyState(roomData);
+      startLobbyPoll();
+    }
+
+    function updateReadyButtonUI() {
+      const btn = document.getElementById("pvpReadyBtn");
+      btn.classList.toggle("is-ready", pvpMyReady);
+      btn.textContent = pvpMyReady
+        ? (save.lang === "tr" ? "⏳ Hazır İptal Et" : "⏳ Cancel Ready")
+        : (save.lang === "tr" ? "✅ HAZIRIM" : "✅ I'M READY");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderLobbyState(data) {
+      const h = data.host || {};
+      const g = data.guest || {};
+      document.getElementById("lobbyHostName").textContent = h.name || "Kurucu";
+      document.getElementById("lobbyGuestName").textContent = g.name || "Rakip";
+      document.getElementById("lobbyHostCard").classList.toggle("ready", !!h.ready);
+      document.getElementById("lobbyGuestCard").classList.toggle("ready", !!g.ready);
+      document.getElementById("lobbyHostStatus").textContent = h.ready ? "✅ HAZIR" : "⏳ Hazır Değil";
+      document.getElementById("lobbyGuestStatus").textContent = g.ready ? "✅ HAZIR" : "⏳ Hazır Değil";
+      pvpOppName = pvpRole === "host" ? (g.name || "Rakip") : (h.name || "Rakip");
+
+      if (data.chat) {
+        const msgs = Object.values(data.chat).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        if (msgs.length !== lastChatRenderedCount) {
+          lastChatRenderedCount = msgs.length;
+          const box = document.getElementById("pvpChatLog");
+          box.innerHTML = msgs.slice(-25).map(m =>
+            `<div class="chat-line"><span class="chat-sender">${escapeHtml(m.sender)}:</span>${escapeHtml(m.text)}</div>`
+          ).join("");
+          box.scrollTop = box.scrollHeight;
+        }
+      }
+    }
+
+    function triggerPvpCountdown() {
+      if (pvpCountdownStarted) return;
+      pvpCountdownStarted = true;
+      clearPvpTimers();
+      if (pvpBet > 0) {
+        save.coins = Math.max(0, save.coins - pvpBet);
+        persist();
+      }
+      resetPvpModalUI();
+      closeModals();
+
+      const overlay = document.getElementById("countdownOverlay");
+      const numEl = document.getElementById("countdownNum");
+      const subEl = document.getElementById("countdownSub");
+      subEl.textContent = `⚔️ ${save.nickname} vs ${pvpOppName}`;
+      overlay.classList.add("open");
+
+      let step = 3;
+      numEl.textContent = "3";
+      playTone(520, 0.12, "sine");
+
+      const cdTimer = setInterval(() => {
+        step--;
+        if (step > 0) {
+          numEl.textContent = String(step);
+          playTone(520 + (3 - step) * 110, 0.12, "sine");
+        } else if (step === 0) {
+          numEl.textContent = save.lang === "tr" ? "BAŞLA!" : "GO!";
+          playTone(880, 0.22, "triangle");
+        } else {
+          clearInterval(cdTimer);
+          overlay.classList.remove("open");
+          startGame("pvp");
+        }
+      }, 900);
+    }
+
+    function startLobbyPoll() {
+      clearPvpTimers();
+      pvpPollTimer = setInterval(async () => {
+        if (!pvpRoomCode || pvpCountdownStarted) return;
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`);
+          const data = await res.json();
+          if (!data || !data.host || !data.guest) {
+            clearPvpTimers();
+            pvpRoomCode = "";
+            resetPvpModalUI();
+            showToast(save.lang === "tr" ? "Rakip odadan ayrıldı." : "Opponent left the room.");
+            return;
+          }
+          renderLobbyState(data);
+
+          if (data.status === "countdown" || data.status === "playing") {
+            triggerPvpCountdown();
+            return;
+          }
+          if (pvpRole === "host" && data.host.ready && data.guest.ready && data.status === "lobby") {
+            await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: "countdown", countdownAt: Date.now() })
+            });
+            triggerPvpCountdown();
+          }
+        } catch (e) {}
+      }, 1000);
+    }
+
+    window.togglePvpReady = async () => {
+      if (!pvpRoomCode || pvpCountdownStarted) return;
+      if (!pvpMyReady && pvpBet > 0 && save.coins < pvpBet) {
+        showToast(t("notEnoughCoins"));
+        return;
+      }
+      pvpMyReady = !pvpMyReady;
+      updateReadyButtonUI();
+      playTone(pvpMyReady ? 660 : 320, 0.08, "sine");
+      try {
+        await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${pvpRole}/ready.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pvpMyReady)
+        });
+      } catch (e) {}
+    };
+
+    window.sendPvpChat = async (text) => {
+      const clean = String(text || "").trim().slice(0, 60);
+      if (!clean || !pvpRoomCode) return;
+      const msgObj = { id: save.playerId, sender: save.nickname, text: clean, ts: Date.now() };
+      if (gameMode === "pvp" && !isGameOver) {
+        document.getElementById("pvpLiveMsg").textContent = `💬 ${save.nickname}: ${clean}`;
+      }
+      try {
+        await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/chat.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(msgObj)
+        });
+      } catch (e) {}
+    };
+
+    window.sendPvpChatFromInput = () => {
+      const inp = document.getElementById("pvpChatInput");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      inp.value = "";
+      sendPvpChat(val);
+    };
+
     window.createPvpRoom = async (isPublic = false) => {
       if (pvpSelectedBet > 0 && save.coins < pvpSelectedBet) {
         showToast(t("notEnoughCoins"));
@@ -1230,18 +1598,9 @@
       for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
       const seed = "PVP_" + code + "_" + Date.now();
       const roomObj = {
-        code,
-        seed,
-        isPublic: !!isPublic,
-        bet: pvpSelectedBet,
-        status: "waiting",
-        createdAt: Date.now(),
-        host: {
-          id: save.playerId,
-          name: `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname}`.trim(),
-          progress: 0,
-          finishMs: 0
-        },
+        code, seed, isPublic: !!isPublic, bet: pvpSelectedBet,
+        status: "waiting", createdAt: Date.now(),
+        host: { id: save.playerId, name: `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname}`.trim(), ready: false, progress: 0, finishMs: 0 },
         guest: null
       };
 
@@ -1253,10 +1612,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(roomObj)
         });
-        pvpRoomCode = code;
-        pvpRole = "host";
-        pvpSeed = seed;
-        pvpBet = pvpSelectedBet;
+        pvpRoomCode = code; pvpRole = "host"; pvpSeed = seed; pvpBet = pvpSelectedBet;
 
         if (isPublic) {
           document.getElementById("pvpCreatePublicBtn").style.display = "none";
@@ -1276,12 +1632,9 @@
           try {
             const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`);
             const data = await res.json();
-            if (data && data.guest && data.status === "playing") {
+            if (data && data.guest && (data.status === "lobby" || data.status === "countdown")) {
               clearPvpTimers();
-              if (pvpBet > 0) { save.coins = Math.max(0, save.coins - pvpBet); persist(); }
-              pvpOppName = data.guest.name || "Rakip";
-              resetPvpModalUI();
-              startGame("pvp");
+              openPvpLobbyUI(data);
             }
           } catch (e) {}
         }, 1200);
@@ -1296,16 +1649,15 @@
       const msg = save.lang === "tr"
         ? `⚔️ Zihin Hızı 1v1 Düello! Oda Kodum: ${pvpRoomCode} — Gel kapışalım!`
         : `⚔️ Brain Speed 1v1 Duel! Room Code: ${pvpRoomCode} — Join now!`;
-      if (navigator.share) {
-        try { await navigator.share({ title: "Zihin Hızı 1v1", text: msg }); return; } catch (e) {}
-      }
-      if (navigator.clipboard) {
-        try { await navigator.clipboard.writeText(pvpRoomCode); } catch (e) {}
-      }
+      if (navigator.share) { try { await navigator.share({ title: "Zihin Hızı 1v1", text: msg }); return; } catch (e) {} }
+      if (navigator.clipboard) { try { await navigator.clipboard.writeText(pvpRoomCode); } catch (e) {} }
       showToast(save.lang === "tr" ? `📋 Oda kodu kopyalandı: ${pvpRoomCode}` : `📋 Code copied: ${pvpRoomCode}`);
     };
 
     function resetPvpModalUI() {
+      document.getElementById("pvpTabsWrap").style.display = "block";
+      document.getElementById("pvpLobbyPane").style.display = "none";
+      document.getElementById("pvpModalTitle").textContent = "⚔️ 1v1 Düello Odaları";
       document.getElementById("pvpRoomBox").style.display = "none";
       document.getElementById("pvpCreateBtn").style.display = "block";
       document.getElementById("pvpBetRow").style.display = "grid";
@@ -1321,14 +1673,12 @@
         fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`, { method: "DELETE" }).catch(() => {});
         pvpRoomCode = "";
       }
+      pvpMyReady = false; pvpCountdownStarted = false;
       resetPvpModalUI();
       if (document.getElementById("pvpPublicPane").style.display !== "none") loadPublicRooms();
     };
 
-    window.closePvpModal = () => {
-      cancelPvpRoom();
-      closeModals();
-    };
+    window.closePvpModal = () => { cancelPvpRoom(); closeModals(); };
 
     window.joinPvpRoom = async (directCode) => {
       const code = (directCode || document.getElementById("pvpJoinInput").value || "").trim().toUpperCase();
@@ -1357,27 +1707,23 @@
           document.getElementById("pvpJoinBtn").disabled = false;
           return;
         }
-        if (bet > 0) { save.coins -= bet; persist(); }
 
         const guestObj = {
           id: save.playerId,
           name: `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname}`.trim(),
-          progress: 0,
-          finishMs: 0
+          ready: false, progress: 0, finishMs: 0
         };
         await fetch(`${FIREBASE_DB_URL}/rooms/${code}.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: "playing", guest: guestObj })
+          body: JSON.stringify({ status: "lobby", guest: guestObj })
         });
 
-        pvpRoomCode = code;
-        pvpRole = "guest";
-        pvpSeed = room.seed;
-        pvpBet = bet;
+        pvpRoomCode = code; pvpRole = "guest"; pvpSeed = room.seed; pvpBet = bet;
         pvpOppName = (room.host && room.host.name) || "Rakip";
         document.getElementById("pvpJoinInput").value = "";
-        startGame("pvp");
+        room.guest = guestObj; room.status = "lobby";
+        openPvpLobbyUI(room);
       } catch (e) {
         showToast(save.lang === "tr" ? "Odaya bağlanılamadı!" : "Failed to join room!");
       }
@@ -1392,6 +1738,7 @@
 
     function startPvpSyncLoop() {
       clearPvpTimers();
+      lastOppChatTs = Date.now();
       const total = sequence.length || 20;
       document.getElementById("pvpBar").classList.add("show");
       document.getElementById("pvpMeLbl").textContent = `${save.flag} ${save.nickname}`;
@@ -1400,60 +1747,60 @@
       document.getElementById("pvpOppCount").textContent = `0/${total}`;
       document.getElementById("pvpMeFill").style.width = "0%";
       document.getElementById("pvpOppFill").style.width = "0%";
+      document.getElementById("pvpLiveMsg").textContent = save.lang === "tr" ? "💬 Canlı tepki gönder..." : "💬 Send reaction...";
 
       const oppRole = pvpRole === "host" ? "guest" : "host";
       pvpPollTimer = setInterval(async () => {
         if (isGameOver || gameMode !== "pvp" || !pvpRoomCode) return;
         try {
           fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${pvpRole}/progress.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(seqIndex)
+            method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(seqIndex)
           }).catch(() => {});
 
-          const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${oppRole}.json`);
-          const opp = await res.json();
-          if (opp) {
-            const oProg = opp.progress || 0;
-            document.getElementById("pvpOppCount").textContent = `${oProg}/${total}`;
-            document.getElementById("pvpOppFill").style.width = `${Math.min(100, Math.round((oProg / total) * 100))}%`;
-            if (opp.finishMs && opp.finishMs > 0 && !isGameOver) {
-              endGame(false, save.lang === "tr"
-                ? `${pvpOppName} 20 sayıyı ${(opp.finishMs / 1000).toFixed(2)} sn sürede bitirdi!`
-                : `${pvpOppName} finished first in ${(opp.finishMs / 1000).toFixed(2)}s!`);
+          const res = await fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}.json`);
+          const data = await res.json();
+          if (data) {
+            const opp = data[oppRole];
+            if (opp) {
+              const oProg = opp.progress || 0;
+              document.getElementById("pvpOppCount").textContent = `${oProg}/${total}`;
+              document.getElementById("pvpOppFill").style.width = `${Math.min(100, Math.round((oProg / total) * 100))}%`;
+              if (opp.finishMs && opp.finishMs > 0 && !isGameOver) {
+                endGame(false, save.lang === "tr"
+                  ? `${pvpOppName} 20 sayıyı ${(opp.finishMs / 1000).toFixed(2)} sn sürede bitirdi!`
+                  : `${pvpOppName} finished first in ${(opp.finishMs / 1000).toFixed(2)}s!`);
+                return;
+              }
+            }
+            if (data.chat) {
+              const msgs = Object.values(data.chat).filter(m => m && (m.ts || 0) > lastOppChatTs);
+              if (msgs.length > 0) {
+                const newest = msgs[msgs.length - 1];
+                lastOppChatTs = newest.ts;
+                document.getElementById("pvpLiveMsg").textContent = `💬 ${newest.sender}: ${newest.text}`;
+              }
             }
           }
         } catch (e) {}
       }, 1000);
     }
 
-    /* DÜNYA SIRALAMASI & HAFTALIK İLK 3'E +250 GOLD HEDİYE */
+    /* DÜNYA SIRALAMASI & HAFTALIK İLK 3'E +250 GOLD */
     async function checkWeeklyTop3Reward(rawLeaderboard) {
       const targetWk = save.pendingRewardWeek;
       if (!targetWk || save.claimedWeeks.includes(targetWk)) return;
       try {
         let raw = rawLeaderboard;
-        if (!raw) {
-          const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
-          raw = await res.json();
-        }
+        if (!raw) { const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`); raw = await res.json(); }
         if (!raw) return;
         const wkArr = Object.values(raw).filter(x => x && x.weeklyKey === targetWk && (x.weeklyScore || 0) > 0);
         wkArr.sort((a, b) => (b.weeklyScore || 0) - (a.weeklyScore || 0));
         const rankIdx = wkArr.findIndex(x => x.id === save.playerId);
-
-        save.claimedWeeks.push(targetWk);
-        save.pendingRewardWeek = "";
-
+        save.claimedWeeks.push(targetWk); save.pendingRewardWeek = "";
         if (rankIdx >= 0 && rankIdx < 3) {
-          save.coins += 250;
-          persist();
-          showToast(save.lang === "tr"
-            ? `🏆 Haftalık #${rankIdx + 1} Oldun! +250 Gold 🪙 Hediye Eklendi!`
-            : `🏆 Weekly #${rankIdx + 1}! +250 Gold 🪙 Reward Added!`);
-        } else {
-          persist();
-        }
+          save.coins += 250; persist();
+          showToast(save.lang === "tr" ? `🏆 Haftalık #${rankIdx + 1} Oldun! +250 Gold 🪙 Hediye!` : `🏆 Weekly #${rankIdx + 1}! +250 Gold 🪙!`);
+        } else { persist(); }
       } catch (e) {}
     }
 
@@ -1461,54 +1808,34 @@
       const m = calcCognitiveMetrics();
       const curWk = getWeekKey();
       if (save.weeklyKey !== curWk) {
-        if ((save.weeklyPoints || 0) > 0 && !save.claimedWeeks.includes(save.weeklyKey)) {
-          save.pendingRewardWeek = save.weeklyKey;
-        }
-        save.weeklyKey = curWk;
-        save.weeklyPoints = 0;
-        persist();
+        if ((save.weeklyPoints || 0) > 0 && !save.claimedWeeks.includes(save.weeklyKey)) save.pendingRewardWeek = save.weeklyKey;
+        save.weeklyKey = curWk; save.weeklyPoints = 0; persist();
       }
       save.weeklyPoints = Math.max(save.weeklyPoints || 0, Math.round(save.totalCorrect * 10 + (save.pvpWins || 0) * 50));
-
       const payload = {
-        id: save.playerId,
-        name: save.nickname,
-        flag: save.flag,
-        frame: save.frame,
-        mindScore: m.mindScore,
-        weeklyScore: save.weeklyPoints,
-        weeklyKey: curWk,
-        avgMs: m.avgMs,
-        maxLevel: save.maxLevel,
-        pvpWins: save.pvpWins || 0,
-        updatedAt: Date.now()
+        id: save.playerId, name: save.nickname, flag: save.flag, frame: save.frame,
+        mindScore: m.mindScore, weeklyScore: save.weeklyPoints, weeklyKey: curWk,
+        avgMs: m.avgMs, maxLevel: save.maxLevel, pvpWins: save.pvpWins || 0, updatedAt: Date.now()
       };
       try {
         await fetch(`${FIREBASE_DB_URL}/leaderboard/${save.playerId}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
         });
       } catch (e) {}
     }
 
-    window.openRankModal = () => {
-      document.getElementById("rankModal").classList.add("open");
-      loadLeaderboard("weekly");
-    };
+    window.openRankModal = () => { document.getElementById("rankModal").classList.add("open"); loadLeaderboard("weekly"); };
 
     window.loadLeaderboard = async (tab) => {
       document.getElementById("tabRankWeekly").classList.toggle("active", tab === "weekly");
       document.getElementById("tabRankAll").classList.toggle("active", tab === "all");
       const listEl = document.getElementById("rankList");
-      listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">⏳ ${save.lang === "tr" ? "Sıralama yükleniyor..." : "Loading leaderboard..."}</p>`;
-
+      listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">⏳ ${save.lang === "tr" ? "Sıralama yükleniyor..." : "Loading..."}</p>`;
       await syncScoreToWorld();
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`);
         const raw = await res.json();
         await checkWeeklyTop3Reward(raw);
-
         const curWk = getWeekKey();
         let arr = raw ? Object.values(raw).filter(Boolean) : [];
         if (tab === "weekly") {
@@ -1517,38 +1844,32 @@
         } else {
           arr.sort((a, b) => (b.mindScore || 0) - (a.mindScore || 0));
         }
-
         const myIdx = arr.findIndex(x => x.id === save.playerId);
         const myScoreVal = tab === "weekly" ? (save.weeklyPoints || 0) : calcCognitiveMetrics().mindScore;
         document.getElementById("myRankBar").textContent = `${save.flag} ${save.nickname}: ${myIdx >= 0 ? `#${myIdx + 1}` : "#--"} (${myScoreVal} P)`;
-
         if (arr.length === 0) {
-          listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Henüz bu listede skor yok. İlk sırayı sen kap!" : "No scores yet. Claim #1!"}</p>`;
+          listEl.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Henüz bu listede skor yok. İlk sırayı sen kap!" : "No scores yet!"}</p>`;
           return;
         }
-
-        let html = "";
-        arr.slice(0, 50).forEach((p, idx) => {
+        listEl.innerHTML = arr.slice(0, 50).map((p, idx) => {
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
-          const isMe = p.id === save.playerId;
           const sc = tab === "weekly" ? (p.weeklyScore || 0) : (p.mindScore || 0);
           const giftHtml = (tab === "weekly" && idx < 3) ? `<div class="rank-gift-tag">+250 🪙</div>` : "";
-          html += `<div class="rank-row ${isMe ? "me" : ""}">
+          return `<div class="rank-row ${p.id === save.playerId ? "me" : ""}">
             <div class="rank-pos">${medal}</div>
             <div class="rank-info">
-              <div class="rank-name">${p.flag || "🌍"} ${getFrameIcon(p.frame)} ${p.name || "Oyuncu"}</div>
+              <div class="rank-name">${p.flag || "🌍"} ${getFrameIcon(p.frame)} ${escapeHtml(p.name || "Oyuncu")}</div>
               <div class="rank-sub">Sv.${p.maxLevel || 1} • ${p.avgMs || 600} ms • ⚔️ ${p.pvpWins || 0}</div>
             </div>
             <div class="rank-score"><div>${sc} P</div>${giftHtml}</div>
           </div>`;
-        });
-        listEl.innerHTML = html;
+        }).join("");
       } catch (e) {
-        listEl.innerHTML = `<p style="color:#fb7185; font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Bağlantı hatası! Tekrar dene." : "Connection error!"}</p>`;
+        listEl.innerHTML = `<p style="color:#fb7185; font-size:13px; padding:20px 0;">${save.lang === "tr" ? "Bağlantı hatası!" : "Connection error!"}</p>`;
       }
     };
 
-    /* OYUNCU ADI VE BAYRAK SEÇİMİ */
+    /* OYUNCU ADI VE BAYRAK */
     let selectedFlagTemp = save.flag;
     window.openNameModal = () => {
       selectedFlagTemp = save.flag;
@@ -1556,23 +1877,17 @@
       renderFlagGrid();
       document.getElementById("nameModal").classList.add("open");
     };
-
     function renderFlagGrid() {
       document.getElementById("flagGrid").innerHTML = FLAGS.map(fl =>
         `<button class="flag-btn ${fl === selectedFlagTemp ? "active" : ""}" onclick="pickFlag('${fl}')">${fl}</button>`
       ).join("");
     }
-
     window.pickFlag = (fl) => { selectedFlagTemp = fl; renderFlagGrid(); };
-
     window.savePlayerIdentity = () => {
       const val = (document.getElementById("nickInput").value || "").trim();
       if (val.length >= 2) save.nickname = val;
       save.flag = selectedFlagTemp;
-      persist();
-      updateHomeUI();
-      closeModals();
-      syncScoreToWorld();
+      persist(); updateHomeUI(); closeModals(); syncScoreToWorld();
       showToast(`${save.flag} ${save.nickname} ✓`);
     };
 
@@ -1587,27 +1902,21 @@
     const scoreText = document.getElementById("scoreText");
     const errText = document.getElementById("errText");
     const targetText = document.getElementById("targetText");
+    const targetLabel = document.getElementById("targetLabel");
     const modeTag = document.getElementById("modeTag");
     const comboBadge = document.getElementById("comboBadge");
     const feverBadge = document.getElementById("feverBadge");
 
-    let canvasSize = 294;
-    let canvasDpr = 1;
-    let boardNodes = [];
-    let spriteCache = {};
-    let particles = [];
-    let wrongFlashNode = null;
-    let wrongFlashUntil = 0;
+    let canvasSize = 284, canvasDpr = 1, boardNodes = [], spriteCache = {}, particles = [];
+    let wrongFlashNode = null, wrongFlashUntil = 0;
 
     function syncCanvasResolution() {
       const rect = arenaWrap.getBoundingClientRect();
       const s = Math.max(210, Math.round(rect.width - 6));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       if (gameCanvas.width !== s * dpr || gameCanvas.height !== s * dpr) {
-        canvasSize = s;
-        canvasDpr = dpr;
-        gameCanvas.width = s * dpr;
-        gameCanvas.height = s * dpr;
+        canvasSize = s; canvasDpr = dpr;
+        gameCanvas.width = s * dpr; gameCanvas.height = s * dpr;
         gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
     }
@@ -1628,12 +1937,10 @@
       return found ? found.accent : "#38bdf8";
     }
 
-    function createTileSprite(val, size, state) {
-      const pad = 4;
-      const full = size + pad * 2;
+    function createTileSprite(val, size, state, colorHex = null) {
+      const pad = 4, full = size + pad * 2;
       const off = document.createElement("canvas");
-      off.width = Math.ceil(full * canvasDpr);
-      off.height = Math.ceil(full * canvasDpr);
+      off.width = Math.ceil(full * canvasDpr); off.height = Math.ceil(full * canvasDpr);
       const c = off.getContext("2d");
       c.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
 
@@ -1641,84 +1948,68 @@
       const isSquare = save.tile === "square";
       const isNeon = save.tile === "neon";
 
-      let bg = isNeon ? "#0f172a" : "#f8fafc";
-      let fg = isNeon ? accent : "#0f172a";
-      let stroke = isNeon ? accent : "rgba(15, 23, 42, 0.25)";
+      let bg = colorHex ? colorHex : (isNeon ? "#0f172a" : "#f8fafc");
+      let fg = colorHex ? "#ffffff" : (isNeon ? accent : "#0f172a");
+      let stroke = colorHex ? "rgba(255,255,255,0.65)" : (isNeon ? accent : "rgba(15, 23, 42, 0.25)");
 
       if (state === "done") {
-        bg = "rgba(16, 185, 129, 0.16)";
-        fg = "rgba(255, 255, 255, 0.22)";
-        stroke = "rgba(16, 185, 129, 0.25)";
+        bg = "rgba(16, 185, 129, 0.14)"; fg = "rgba(255,255,255,0.2)"; stroke = "rgba(16, 185, 129, 0.25)";
       } else if (state === "hint") {
-        bg = "#fbbf24";
-        fg = "#090d16";
-        stroke = "#ffffff";
+        bg = colorHex || "#fbbf24"; fg = "#090d16"; stroke = "#ffffff";
       } else if (state === "wrong") {
-        bg = "#f43f5e";
-        fg = "#ffffff";
-        stroke = "#ffffff";
+        bg = "#f43f5e"; fg = "#ffffff"; stroke = "#ffffff";
       }
 
-      if (isSquare) {
-        drawRoundRectPath(c, pad, pad, size, size, 10);
-      } else {
+      if (isSquare && !colorHex) drawRoundRectPath(c, pad, pad, size, size, 10);
+      else { c.beginPath(); c.arc(full / 2, full / 2, size / 2, 0, Math.PI * 2); c.closePath(); }
+      c.fillStyle = bg; c.fill();
+      c.lineWidth = state === "hint" ? 4 : (isNeon || colorHex ? 2.5 : 1.5);
+      c.strokeStyle = stroke; c.stroke();
+
+      if (colorHex && state !== "done") {
         c.beginPath();
-        c.arc(full / 2, full / 2, size / 2, 0, Math.PI * 2);
-        c.closePath();
+        c.arc(full / 2 - size * 0.14, full / 2 - size * 0.14, size * 0.13, 0, Math.PI * 2);
+        c.fillStyle = "rgba(255,255,255,0.45)";
+        c.fill();
+      } else if (!colorHex) {
+        c.fillStyle = fg;
+        c.font = `900 ${Math.floor(size * 0.45)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(String(val), full / 2, full / 2 + 1);
       }
-      c.fillStyle = bg;
-      c.fill();
-      c.lineWidth = state === "hint" || isNeon ? 2.5 : 1.5;
-      c.strokeStyle = stroke;
-      c.stroke();
-
-      c.fillStyle = fg;
-      c.font = `900 ${Math.floor(size * 0.45)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.fillText(String(val), full / 2, full / 2 + 1);
-
       return off;
     }
 
-    function getTileSprite(val, size, state) {
-      const key = `${save.theme}_${save.tile}_${size}_${state}_${val}`;
-      if (!spriteCache[key]) spriteCache[key] = createTileSprite(val, size, state);
+    function getTileSprite(val, size, state, colorHex = null) {
+      const key = `${save.theme}_${save.tile}_${size}_${state}_${val}_${colorHex || "n"}`;
+      if (!spriteCache[key]) spriteCache[key] = createTileSprite(val, size, state, colorHex);
       return spriteCache[key];
     }
 
     function renderCanvasFrame(now) {
-      const w = canvasSize;
-      const cx = w / 2;
-      const cy = w / 2;
+      const w = canvasSize, cx = w / 2, cy = w / 2;
       gCtx.clearRect(0, 0, w, w);
 
       const ratio = Math.max(0, Math.min(1, timeLeft / maxTime));
       const ringCol = now < feverUntil ? "#f97316" : ratio < 0.25 ? "#f43f5e" : ratio < 0.5 ? "#fbbf24" : getThemeAccent();
       gCtx.beginPath();
       gCtx.arc(cx, cy, cx - 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
-      gCtx.strokeStyle = ringCol;
-      gCtx.lineWidth = 4;
-      gCtx.lineCap = "round";
-      gCtx.stroke();
+      gCtx.strokeStyle = ringCol; gCtx.lineWidth = 4; gCtx.lineCap = "round"; gCtx.stroke();
 
       const angleRad = (angle * Math.PI) / 180;
-      const cosA = Math.cos(angleRad);
-      const sinA = Math.sin(angleRad);
+      const cosA = Math.cos(angleRad), sinA = Math.sin(angleRad);
 
       for (let i = 0; i < boardNodes.length; i++) {
         const n = boardNodes[i];
-        const rx = n.ox * cosA - n.oy * sinA;
-        const ry = n.ox * sinA + n.oy * cosA;
-        n.sx = cx + rx;
-        n.sy = cy + ry;
+        n.sx = cx + (n.ox * cosA - n.oy * sinA);
+        n.sy = cy + (n.ox * sinA + n.oy * cosA);
 
         let state = "normal";
         if (n.done) state = "done";
         else if (n === wrongFlashNode && now < wrongFlashUntil) state = "wrong";
         else if (now < n.hintUntil) state = "hint";
 
-        const sprite = getTileSprite(n.val, n.size, state);
+        const sprite = getTileSprite(n.val, n.size, state, n.colorObj ? n.colorObj.hex : null);
         const drawW = n.size + 8;
         const needAlpha = n.ghost && !n.done && state === "normal";
         if (needAlpha) gCtx.globalAlpha = 0.28;
@@ -1730,13 +2021,9 @@
         const p = particles[i];
         p.life -= 0.06;
         if (p.life <= 0) { particles.splice(i, 1); continue; }
-        p.x += p.vx;
-        p.y += p.vy;
-        gCtx.globalAlpha = p.life;
-        gCtx.fillStyle = p.color;
-        gCtx.beginPath();
-        gCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-        gCtx.fill();
+        p.x += p.vx; p.y += p.vy;
+        gCtx.globalAlpha = p.life; gCtx.fillStyle = p.color;
+        gCtx.beginPath(); gCtx.arc(p.x, p.y, 3, 0, Math.PI * 2); gCtx.fill();
         gCtx.globalAlpha = 1;
       }
     }
@@ -1744,8 +2031,7 @@
     function spawnCanvasParticles(x, y, color) {
       if (particles.length > 24) return;
       for (let i = 0; i < 6; i++) {
-        const a = (Math.PI * 2 * i) / 6;
-        const spd = 1.6 + Math.random() * 1.4;
+        const a = (Math.PI * 2 * i) / 6, spd = 1.6 + Math.random() * 1.4;
         particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, color });
       }
     }
@@ -1760,40 +2046,33 @@
         ? "Dönen çarkta görsel hızını, odaklanmanı ve reflekslerini test et."
         : "Test your visual speed, focus and reflexes on the spinning wheel.";
       document.getElementById("homeLangBtn").textContent = save.lang === "tr" ? "🌐 TR" : "🌐 EN";
+      document.getElementById("homeMusicBtn").textContent = save.musicOn ? "🎵" : "🔇";
+      document.getElementById("gameMusicBtn").textContent = save.musicOn ? "🎵" : "🔇";
       document.getElementById("homeCoinText").textContent = save.coins;
       document.getElementById("homeHeartsPill").textContent = formatHeartsText();
-      const fIco = getFrameIcon(save.frame);
-      document.getElementById("homePlayerBadge").textContent = `${save.flag} ${fIco} ${save.nickname} ✏️`;
+      document.getElementById("homePlayerBadge").textContent = `${save.flag} ${getFrameIcon(save.frame)} ${save.nickname} ✏️`;
       document.getElementById("homeLvlStat").textContent = `${t("level")} ${save.level}`;
       document.getElementById("homeAgeStat").textContent = save.totalCorrect > 0 ? m.brainAge : "--";
       document.getElementById("homeAgeLbl").textContent = save.lang === "tr" ? "Zihin Yaşı" : "Brain Age";
       document.getElementById("homeStreakStat").textContent = `${save.dailyStreak} 🔥`;
       document.getElementById("homeStreakLbl").textContent = save.lang === "tr" ? "Seri" : "Streak";
-      document.getElementById("homePlayBtn").textContent = save.lang === "tr"
-        ? `▶ OYNA (Seviye ${save.level})`
-        : `▶ PLAY (Level ${save.level})`;
-      document.getElementById("homePvpBtn").textContent = save.lang === "tr"
-        ? "⚔️ 1v1 Düello (Şifresiz & Arkadaş Odası)"
-        : "⚔️ 1v1 Duel (Public & Friend Rooms)";
+      document.getElementById("homePlayBtn").textContent = save.lang === "tr" ? `▶ OYNA (Seviye ${save.level})` : `▶ PLAY (Level ${save.level})`;
+      document.getElementById("homePvpBtn").textContent = save.lang === "tr" ? "⚔️ 1v1 Düello (Hazır Lobisi & Sohbet)" : "⚔️ 1v1 Duel (Lobby & Chat)";
       document.getElementById("homeShopLbl").textContent = save.lang === "tr" ? "Mağaza" : "Shop";
       document.getElementById("homeProfLbl").textContent = save.lang === "tr" ? "Profil" : "Profile";
-      document.getElementById("rankPrizeBanner").textContent = save.lang === "tr"
-        ? "🎁 Haftalık İlk 3 Oyuncuya +250 Gold Hediye!"
-        : "🎁 Weekly Top 3 Players Win +250 Gold!";
+      document.getElementById("rankPrizeBanner").textContent = save.lang === "tr" ? "🎁 Haftalık İlk 3 Oyuncuya +250 Gold Hediye!" : "🎁 Weekly Top 3 Players Win +250 Gold!";
     }
 
     function showHome() {
       isGameOver = true;
-      clearInterval(timerInterval);
-      clearPvpTimers();
+      clearInterval(timerInterval); clearPvpTimers();
       document.getElementById("pvpBar").classList.remove("show");
+      document.getElementById("countdownOverlay").classList.remove("open");
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       if (saveDirty) persist();
-      boardNodes = [];
-      particles = [];
+      boardNodes = []; particles = [];
       gCtx.clearRect(0, 0, canvasSize, canvasSize);
-      closeModals();
-      updateHomeUI();
+      closeModals(); updateHomeUI();
       homeScreen.classList.remove("hidden");
     }
 
@@ -1803,7 +2082,8 @@
       document.body.className = `theme-${save.theme}`;
       spriteCache = {};
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-      document.getElementById("soundToggleBtn").textContent = (save.soundOn ? "🔊 " : "🔇 ") + (save.lang === "tr" ? `Ses: ${save.soundOn ? "Açık" : "Kapalı"}` : `Sound: ${save.soundOn ? "On" : "Off"}`);
+      document.getElementById("musicToggleBtn").textContent = (save.musicOn ? "🎵 " : "🔇 ") + (save.lang === "tr" ? `Frekans Müzik: ${save.musicOn ? "Açık" : "Kapalı"}` : `Ambient Music: ${save.musicOn ? "On" : "Off"}`);
+      document.getElementById("soundToggleBtn").textContent = (save.soundOn ? "🔊 " : "🔇 ") + (save.lang === "tr" ? `Ses Efektleri: ${save.soundOn ? "Açık" : "Kapalı"}` : `SFX: ${save.soundOn ? "On" : "Off"}`);
       document.getElementById("langToggleBtn").textContent = `🌐 ${save.lang === "tr" ? "Dil: Türkçe" : "Language: English"}`;
       document.getElementById("retestDiagBtn").textContent = save.lang === "tr" ? "🩺 Zihin Testini Tekrarla" : "🩺 Retake Brain Test";
       document.getElementById("freeCoinAdBtn").textContent = t("freeCoinsAd");
@@ -1824,7 +2104,6 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    let audioCtx = null;
     let lastToneTs = 0;
     function playTone(freq, duration = 0.07, type = "sine") {
       if (!save.soundOn) return;
@@ -1832,15 +2111,14 @@
       if (now - lastToneTs < 35) return;
       lastToneTs = now;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        const ctx = ensureAudioCtx();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = type; osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain); gain.connect(audioCtx.destination);
+        gain.gain.setValueAtTime(0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
         osc.onended = () => { try { osc.disconnect(); gain.disconnect(); } catch (e) {} };
-        osc.start(); osc.stop(audioCtx.currentTime + duration);
+        osc.start(); osc.stop(ctx.currentTime + duration);
       } catch (e) {}
     }
 
@@ -1863,13 +2141,9 @@
       const step2 = ch.id === 5;
       const ghost = ch.id === 6 || ch.id === 9 || ch.id === 10;
       const speed = Math.min(1.05, (0.20 + lvl * 0.0018) * ddaSpeedMult);
-      const bonusStartSec = save.upgTime || 0;
-      const baseTime = Math.max(24, Math.round(count * 1.45 - Math.floor(lvl / 25))) + bonusStartSec;
+      const baseTime = Math.max(24, Math.round(count * 1.45 - Math.floor(lvl / 25))) + (save.upgTime || 0);
       const chName = save.lang === "tr" ? ch.tr : ch.en;
-      return {
-        ch, count, reverseWind, reverseSeq, step2, ghost, speed, baseTime,
-        tag: `${save.lang === "tr" ? "Bölüm" : "Ch."} ${ch.id} • ${chName}`
-      };
+      return { ch, count, reverseWind, reverseSeq, step2, ghost, speed, baseTime, tag: `${save.lang === "tr" ? "Bölüm" : "Ch."} ${ch.id} • ${chName}` };
     }
 
     function generatePositions(total, rng = Math.random) {
@@ -1886,9 +2160,7 @@
         minDist -= 1.0;
       }
       while (pts.length < total) {
-        const i = pts.length;
-        const r = Math.sqrt((i + 0.5) / total) * radiusLimit;
-        const theta = i * 2.399963229728653;
+        const i = pts.length, r = Math.sqrt((i + 0.5) / total) * radiusLimit, theta = i * 2.399963229728653;
         pts.push({ x: r * Math.cos(theta), y: r * Math.sin(theta), r });
       }
       return pts;
@@ -1902,10 +2174,7 @@
         if (isGameOver) { rafId = null; return; }
         const dt = Math.min(40, now - last) / 16.67;
         last = now;
-        const isFever = now < feverUntil;
-        const isFrozen = !isFever && (now < freezeUntil);
-        const isSlow = now < slowUntil;
-
+        const isFever = now < feverUntil, isFrozen = !isFever && (now < freezeUntil), isSlow = now < slowUntil;
         if (isFever !== lastFeverState) {
           lastFeverState = isFever;
           arenaWrap.classList.toggle("fever", isFever);
@@ -1917,7 +2186,6 @@
           arenaWrap.classList.toggle("frozen", isFrozen);
           timerText.classList.toggle("frozen", isFrozen);
         }
-
         if (!isFrozen) {
           const mult = isSlow ? 0.3 : isFever ? 0.75 : 1;
           angle = (angle + rotSpeed * spinDir * mult * dt + 360) % 360;
@@ -1928,12 +2196,43 @@
       rafId = requestAnimationFrame(frame);
     }
 
-    function buildBoard(cfg, rng = Math.random) {
+    function pickNextColorTarget() {
+      const rem = boardNodes.filter(n => !n.done && n.colorObj);
+      if (rem.length === 0) return false;
+      const pick = rem[Math.floor(Math.random() * rem.length)];
+      targetColorObj = pick.colorObj;
+      updateTargetUI();
+      return true;
+    }
+
+    function buildColorBoard() {
       syncCanvasResolution();
-      boardNodes = [];
-      particles = [];
-      wrongFlashNode = null;
-      sequence = [];
+      boardNodes = []; particles = []; wrongFlashNode = null;
+      const items = [];
+      for (let r = 0; r < 3; r++) COLOR_PALETTE.forEach(c => items.push(c));
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      const coords = generatePositions(items.length, Math.random);
+      const cellSize = 37, scale = canvasSize / 100;
+      for (let idx = 0; idx < items.length; idx++) {
+        const cObj = items[idx];
+        getTileSprite(cObj.id, cellSize, "normal", cObj.hex);
+        boardNodes.push({
+          val: cObj.id, colorObj: cObj,
+          ox: coords[idx].x * scale, oy: coords[idx].y * scale,
+          sx: 0, sy: 0, size: cellSize, done: false, ghost: false, outer: coords[idx].r > 26, hintUntil: 0
+        });
+      }
+      pickNextColorTarget();
+      renderCanvasFrame(performance.now());
+    }
+
+    function buildBoard(cfg, rng = Math.random) {
+      if (gameMode === "color") { buildColorBoard(); return; }
+      syncCanvasResolution();
+      boardNodes = []; particles = []; wrongFlashNode = null; sequence = [];
       if (cfg.step2) {
         const startOdd = (save.level % 2 === 1) ? 1 : 2;
         for (let i = 0; i < cfg.count; i++) sequence.push(startOdd + i * 2);
@@ -1957,16 +2256,9 @@
         const val = allItems[idx];
         getTileSprite(val, cellSize, "normal");
         boardNodes.push({
-          val,
-          ox: coords[idx].x * scale,
-          oy: coords[idx].y * scale,
-          sx: 0,
-          sy: 0,
-          size: cellSize,
-          done: false,
-          ghost: cfg.ghost && rng() > 0.45,
-          outer: coords[idx].r > 26,
-          hintUntil: 0
+          val, colorObj: null, ox: coords[idx].x * scale, oy: coords[idx].y * scale,
+          sx: 0, sy: 0, size: cellSize, done: false,
+          ghost: cfg.ghost && rng() > 0.45, outer: coords[idx].r > 26, hintUntil: 0
         });
       }
       updateTargetUI();
@@ -1976,7 +2268,11 @@
     function handleNodeTap(node) {
       if (isGameOver || !node || node.done) return;
       const now = performance.now();
-      if (node.val === sequence[seqIndex]) {
+      const isCorrect = gameMode === "color"
+        ? (node.colorObj && node.colorObj.id === targetColorObj.id)
+        : (node.val === sequence[seqIndex]);
+
+      if (isCorrect) {
         const react = Math.min(3500, Math.max(120, now - lastTapTs));
         lastTapTs = now;
         save.totalCorrect++; save.totalReactionMs += react; saveDirty = true;
@@ -1984,29 +2280,39 @@
         if (node.outer) { save.outerCorrect++; save.outerReactionMs += react; }
         if (gameMode === "diagnostic") { diagTapSum += react; diagTapCount++; }
 
-        node.done = true;
-        node.hintUntil = 0;
+        node.done = true; node.hintUntil = 0;
         const isFever = now < feverUntil;
-        spawnCanvasParticles(node.sx, node.sy, isFever ? "#f97316" : "#38bdf8");
+        spawnCanvasParticles(node.sx, node.sy, node.colorObj ? node.colorObj.hex : (isFever ? "#f97316" : "#38bdf8"));
         combo++;
         if (combo > save.bestCombo) save.bestCombo = combo;
-
         if (combo > 0 && combo % 10 === 0 && gameMode !== "diagnostic") {
-          const feverDur = 5000 + (save.upgFever || 0) * 1000;
-          feverUntil = now + feverDur;
-          playTone(880, 0.14, "sine");
-          showToast(t("feverMsg"));
+          feverUntil = now + 5000 + (save.upgFever || 0) * 1000;
+          playTone(880, 0.14, "sine"); showToast(t("feverMsg"));
         }
 
         const mult = combo >= 10 ? 5 : combo >= 6 ? 3 : combo >= 3 ? 2 : 1;
-        const feverMult = now < feverUntil ? 2 : 1;
-        score += 10 * mult * feverMult;
+        score += 10 * mult * (now < feverUntil ? 2 : 1);
         scoreText.textContent = score;
         if (mult > 1) { comboBadge.textContent = `x${mult}`; comboBadge.classList.add("show"); }
-        playTone(480 + Math.min(seqIndex, 25) * 18, 0.06, "triangle");
+        playTone(480 + Math.min(combo, 20) * 20, 0.06, "triangle");
+
+        if (gameMode === "color") {
+          colorCount++;
+          timeLeft = Math.min(maxTime, +(timeLeft + 1.0).toFixed(1));
+          if (colorCount > (save.colorBest || 0)) save.colorBest = colorCount;
+          lvlText.textContent = `${save.lang === "tr" ? "Renk" : "Hits"}: ${colorCount}`;
+          updateTimerUI();
+          if (colorCount % 5 === 0) spinDir *= -1;
+          if (!pickNextColorTarget()) {
+            rotSpeed = Math.min(1.25, rotSpeed + 0.08);
+            buildColorBoard();
+            showToast(save.lang === "tr" ? "🎨 Yeni renk dalgası! Hız arttı!" : "🎨 Next color wave! Speed up!");
+          }
+          return;
+        }
+
         if (currentCfg.reverseWind && (seqIndex + 1) % 5 === 0) spinDir *= -1;
         seqIndex++;
-
         if (gameMode === "pvp") updatePvpHud();
 
         if (gameMode === "endless") {
@@ -2023,11 +2329,8 @@
           }
         }
 
-        if (seqIndex >= sequence.length) {
-          endGame(true);
-        } else {
-          updateTargetUI();
-        }
+        if (seqIndex >= sequence.length) endGame(true);
+        else updateTargetUI();
       } else {
         errors++; save.totalWrong++; combo = 0; feverUntil = 0; saveDirty = true;
         if (timeLeft <= 10) save.clutchWrong++;
@@ -2035,8 +2338,7 @@
         errText.textContent = errors;
         timeLeft = Math.max(0, +(timeLeft - 2).toFixed(1));
         updateTimerUI();
-        wrongFlashNode = node;
-        wrongFlashUntil = now + 220;
+        wrongFlashNode = node; wrongFlashUntil = now + 220;
         playTone(150, 0.14, "sawtooth");
         if (timeLeft <= 0) endGame(false, save.lang === "tr" ? "Hata cezasıyla süre bitti!" : "Time ran out from mistake penalty!");
       }
@@ -2049,25 +2351,17 @@
       const tx = ((e.clientX - rect.left) / rect.width) * canvasSize;
       const ty = ((e.clientY - rect.top) / rect.height) * canvasSize;
 
-      const targetVal = sequence[seqIndex];
-      let targetNode = null;
-      let targetDist = Infinity;
-      let nearestNode = null;
-      let nearestDist = Infinity;
-
+      let targetNode = null, targetDist = Infinity, nearestNode = null, nearestDist = Infinity;
       for (let i = 0; i < boardNodes.length; i++) {
         const n = boardNodes[i];
         if (n.done) continue;
         const d = Math.hypot(n.sx - tx, n.sy - ty);
-        if (n.val === targetVal) { targetNode = n; targetDist = d; }
+        const match = gameMode === "color" ? (n.colorObj && n.colorObj.id === targetColorObj.id) : (n.val === sequence[seqIndex]);
+        if (match && d < targetDist) { targetNode = n; targetDist = d; }
         if (d < nearestDist) { nearestDist = d; nearestNode = n; }
       }
-
-      if (targetNode && targetDist <= targetNode.size * 0.78) {
-        handleNodeTap(targetNode);
-      } else if (nearestNode && nearestDist <= nearestNode.size * 0.62) {
-        handleNodeTap(nearestNode);
-      }
+      if (targetNode && targetDist <= targetNode.size * 0.78) handleNodeTap(targetNode);
+      else if (nearestNode && nearestDist <= nearestNode.size * 0.62) handleNodeTap(nearestNode);
     });
 
     function openHeartsModal() {
@@ -2082,24 +2376,14 @@
 
     function startGame(mode = gameMode, lvl = save.level) {
       regenHearts();
-      if (mode === "campaign" && !save.isVip && save.hearts <= 0) {
-        openHeartsModal();
-        return;
-      }
+      if (mode === "campaign" && !save.isVip && save.hearts <= 0) { openHeartsModal(); return; }
 
-      hideHome();
-      closeModals();
-      clearInterval(timerInterval);
+      hideHome(); closeModals(); clearInterval(timerInterval);
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      if (mode !== "pvp") {
-        clearPvpTimers();
-        document.getElementById("pvpBar").classList.remove("show");
-      }
+      if (mode !== "pvp") { clearPvpTimers(); document.getElementById("pvpBar").classList.remove("show"); }
 
-      gameMode = mode;
-      isGameOver = false; errors = 0; score = 0; combo = 0; angle = 0; spinDir = 1;
-      freezeUntil = 0; slowUntil = 0; feverUntil = 0; lastTapTs = performance.now();
-      lastTimerStr = "";
+      gameMode = mode; isGameOver = false; errors = 0; score = 0; combo = 0; angle = 0; spinDir = 1;
+      freezeUntil = 0; slowUntil = 0; feverUntil = 0; lastTapTs = performance.now(); lastTimerStr = "";
       scoreText.textContent = "0"; errText.textContent = "0";
       comboBadge.classList.remove("show"); feverBadge.classList.remove("show");
 
@@ -2108,37 +2392,36 @@
         pvpStartTime = performance.now();
         rng = seededRandom(pvpSeed || ("PVP_" + Date.now()));
         currentCfg = { count: 20, reverseWind: true, reverseSeq: false, step2: false, ghost: false, speed: 0.42 };
-        modeLabel.textContent = t("pvpMode");
-        lvlText.textContent = `Oda #${pvpRoomCode}`;
+        modeLabel.textContent = t("pvpMode"); lvlText.textContent = `Oda #${pvpRoomCode}`;
         modeTag.textContent = save.lang === "tr" ? "⚔️ 20 Sayıyı İlk Bitiren Kazanır!" : "⚔️ First to 20 Wins!";
-        timeLeft = maxTime = 45;
-        rotSpeed = 0.42;
+        timeLeft = maxTime = 45; rotSpeed = 0.42;
+      } else if (mode === "color") {
+        colorCount = 0;
+        currentCfg = { count: 18, reverseWind: true, reverseSeq: false, step2: false, ghost: false, speed: 0.36 };
+        modeLabel.textContent = t("colorModeTitle");
+        lvlText.textContent = `${save.lang === "tr" ? "Rekor" : "Best"}: ${save.colorBest || 0}`;
+        modeTag.textContent = save.lang === "tr" ? "🎨 İstenen renge dokun! Her doğru +1 Sn" : "🎨 Tap the target color! +1s per hit";
+        timeLeft = maxTime = 22 + (save.upgTime || 0); rotSpeed = 0.36;
       } else if (mode === "diagnostic") {
         diagTapSum = 0; diagTapCount = 0;
         currentCfg = { count: 10, reverseWind: false, reverseSeq: false, step2: false, ghost: false, speed: 0.26 };
-        modeLabel.textContent = t("diagMode");
-        lvlText.textContent = save.lang === "tr" ? "Ölçüm (10 Sayı)" : "Baseline (10)";
+        modeLabel.textContent = t("diagMode"); lvlText.textContent = save.lang === "tr" ? "Ölçüm (10 Sayı)" : "Baseline (10)";
         modeTag.textContent = save.lang === "tr" ? "🩺 En hızlı şekilde 1'den 10'a dokun" : "🩺 Tap 1 to 10 as fast as you can";
-        timeLeft = maxTime = 25;
-        rotSpeed = 0.26;
+        timeLeft = maxTime = 25; rotSpeed = 0.26;
       } else if (mode === "campaign") {
         lvl = Math.max(1, Math.min(save.maxLevel, parseInt(lvl, 10) || 1));
         save.level = lvl; persist();
         currentCfg = getLevelConfig(lvl);
-        modeLabel.textContent = t("campaignMode");
-        lvlText.textContent = `${t("level")} ${lvl}`;
+        modeLabel.textContent = t("campaignMode"); lvlText.textContent = `${t("level")} ${lvl}`;
         const dirHint = currentCfg.reverseSeq ? (save.lang === "tr" ? " • Büyükten Küçüğe" : " • Descending") : "";
         modeTag.textContent = `${currentCfg.tag} (${currentCfg.count} Sayı${dirHint})`;
-        timeLeft = maxTime = currentCfg.baseTime;
-        rotSpeed = currentCfg.speed;
+        timeLeft = maxTime = currentCfg.baseTime; rotSpeed = currentCfg.speed;
       } else if (mode === "endless") {
         endlessCount = 0;
         currentCfg = { count: 15, reverseWind: true, reverseSeq: false, step2: false, ghost: false, speed: 0.34 };
-        modeLabel.textContent = t("endlessMode");
-        lvlText.textContent = `${save.lang === "tr" ? "Rekor" : "Best"}: ${save.endlessBest}`;
+        modeLabel.textContent = t("endlessMode"); lvlText.textContent = `${save.lang === "tr" ? "Rekor" : "Best"}: ${save.endlessBest}`;
         modeTag.textContent = save.lang === "tr" ? "Her doğru +1.2 Sn • Hayatta Kal" : "+1.2s per tap • Survive";
-        timeLeft = maxTime = 20 + (save.upgTime || 0);
-        rotSpeed = 0.34;
+        timeLeft = maxTime = 20 + (save.upgTime || 0); rotSpeed = 0.34;
       } else if (mode === "rx") {
         const today = getTodayStr();
         rxCurrentStage = Math.min(3, (save.rxStageDone || 0) + 1);
@@ -2157,8 +2440,7 @@
           modeTag.textContent = save.lang === "tr" ? "Aşama 3/3 • Baskı Testi" : "Stage 3/3 • Pressure Test";
           timeLeft = maxTime = 38 + extraT;
         }
-        modeLabel.textContent = t("dailyMode");
-        lvlText.textContent = `${save.lang === "tr" ? "Aşama" : "Stage"} ${rxCurrentStage}`;
+        modeLabel.textContent = t("dailyMode"); lvlText.textContent = `${save.lang === "tr" ? "Aşama" : "Stage"} ${rxCurrentStage}`;
         rotSpeed = currentCfg.speed;
       }
 
@@ -2182,7 +2464,17 @@
       if (str !== lastTimerStr) { lastTimerStr = str; timerText.textContent = str; }
     }
 
-    function updateTargetUI() { targetText.textContent = sequence[seqIndex]; }
+    function updateTargetUI() {
+      if (gameMode === "color" && targetColorObj) {
+        targetLabel.textContent = save.lang === "tr" ? "HEDEF RENK" : "COLOR";
+        targetText.textContent = `${targetColorObj.emoji} ${save.lang === "tr" ? targetColorObj.tr : targetColorObj.en}`;
+        targetText.style.color = targetColorObj.hex;
+      } else {
+        targetLabel.textContent = t("nextNum");
+        targetText.textContent = sequence[seqIndex];
+        targetText.style.color = "";
+      }
+    }
 
     function calcCognitiveMetrics() {
       const avgMs = save.totalCorrect > 0 ? Math.round(save.totalReactionMs / save.totalCorrect) : 620;
@@ -2191,14 +2483,12 @@
       const brainAge = Math.max(18, Math.min(60, Math.round(16 + (avgMs - 300) / 35)));
       const percentile = Math.max(1, Math.min(95, Math.round(((avgMs - 240) / 700) * 100)));
       const mindScore = Math.round(save.maxLevel * 12 + acc * 5 + Math.max(0, 1000 - avgMs));
-
       const speedScore = Math.max(20, Math.min(100, Math.round(115 - (avgMs / 10))));
       const outerAvg = save.outerCorrect > 0 ? (save.outerReactionMs / save.outerCorrect) : avgMs;
       const periphScore = Math.max(20, Math.min(100, Math.round(112 - (outerAvg / 10.5))));
       const clutchTotal = save.clutchCorrect + save.clutchWrong;
       const clutchScore = clutchTotal > 0 ? Math.max(25, Math.round((save.clutchCorrect / clutchTotal) * 100)) : Math.max(55, acc - 5);
       const resilScore = Math.max(20, Math.min(100, acc));
-
       return { avgMs, acc, brainAge, percentile, mindScore, speedScore, periphScore, clutchScore, resilScore };
     }
 
@@ -2223,7 +2513,6 @@
       const bAge = Math.max(18, Math.min(60, Math.round(16 + (baseMs - 300) / 35)));
       const targetAge = Math.max(18, bAge - 7);
       const pct = Math.max(1, Math.min(95, Math.round(((baseMs - 240) / 700) * 100)));
-
       document.getElementById("diagTitle").textContent = save.lang === "tr" ? "📊 Zihin Teşhisin Hazır!" : "📊 Your Brain Diagnosis!";
       document.getElementById("diagDesc").textContent = save.lang === "tr"
         ? `Günde 3 dakika çalışarak 14 günde Zihin Yaşını ${bAge}'den ${targetAge}'e düşürebilirsin.`
@@ -2233,10 +2522,7 @@
       statsEl.innerHTML = `<div class="stat-grid" style="margin-bottom:14px;">
         <div class="stat-card"><div class="stat-num">${bAge}</div><div class="stat-lbl">${save.lang === "tr" ? "Zihin Yaşın" : "Brain Age"}</div></div>
         <div class="stat-card"><div class="stat-num">${baseMs} ms</div><div class="stat-lbl">${save.lang === "tr" ? "Tepki Hızın" : "Reaction"}</div></div>
-      </div>
-      <div style="font-size:12px; color:var(--gold); font-weight:800; margin-bottom:14px;">
-        🏎️ ${save.lang === "tr" ? `İlk %${pct} dilimindesin! (F1 Pilotları: 250 ms)` : `You're in the Top ${pct}%! (F1 Drivers: 250 ms)`}
-      </div>`;
+      </div><div style="font-size:12px; color:var(--gold); font-weight:800; margin-bottom:14px;">🏎️ ${save.lang === "tr" ? `İlk %${pct} dilimindesin! (F1 Pilotları: 250 ms)` : `Top ${pct}%! (F1 Drivers: 250 ms)`}</div>`;
       const act = document.getElementById("diagActionBtn");
       act.textContent = save.lang === "tr" ? "Oyuna Başla 🚀" : "Start Playing 🚀";
       act.onclick = () => startGame("campaign", save.level);
@@ -2247,10 +2533,8 @@
     }
 
     function endGame(won, failMsg) {
-      isGameOver = true;
-      clearInterval(timerInterval);
+      isGameOver = true; clearInterval(timerInterval);
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-
       if (gameMode === "diagnostic") { showDiagnosticResult(); return; }
 
       const starsRow = document.getElementById("starsRow");
@@ -2262,21 +2546,18 @@
       const nextBtn = document.getElementById("nextBtn");
 
       if (gameMode === "pvp") {
-        clearPvpTimers();
-        document.getElementById("pvpBar").classList.remove("show");
+        clearPvpTimers(); document.getElementById("pvpBar").classList.remove("show");
         const finishMs = Math.round(performance.now() - pvpStartTime);
         if (pvpRoomCode) {
           fetch(`${FIREBASE_DB_URL}/rooms/${pvpRoomCode}/${pvpRole}.json`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
+            method: "PATCH", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ progress: seqIndex, finishMs })
           }).catch(() => {});
         }
         if (won) {
           save.pvpWins = (save.pvpWins || 0) + 1;
           const prize = pvpBet > 0 ? pvpBet * 2 : 15;
-          save.coins += prize;
-          persist();
+          save.coins += prize; persist();
           starsRow.textContent = "🏆⚔️🏆";
           endTitle.textContent = save.lang === "tr" ? "Düelloyu Kazandın!" : "You Won the Duel!";
           endDesc.textContent = save.lang === "tr"
@@ -2287,12 +2568,9 @@
           endTitle.textContent = save.lang === "tr" ? "Düello Bitti" : "Duel Over";
           endDesc.textContent = failMsg || (save.lang === "tr" ? "Rakibin daha hızlı davrandı!" : "Your opponent was faster!");
         }
-        pvpRoomCode = "";
-        doubleCoinBtn.style.display = "none";
-        rewardBtn.style.display = "none";
-        coinContinueBtn.style.display = "none";
-        nextBtn.style.display = "block";
-        nextBtn.textContent = save.lang === "tr" ? "Yeni 1v1 Oda" : "New 1v1 Room";
+        pvpRoomCode = ""; pvpCountdownStarted = false;
+        doubleCoinBtn.style.display = "none"; rewardBtn.style.display = "none"; coinContinueBtn.style.display = "none";
+        nextBtn.style.display = "block"; nextBtn.textContent = save.lang === "tr" ? "Yeni 1v1 Oda" : "New 1v1 Room";
         nextBtn.onclick = () => { closeModals(); switchPvpTab("public"); document.getElementById("pvpModal").classList.add("open"); };
         document.getElementById("endModal").classList.add("open");
         syncScoreToWorld();
@@ -2303,7 +2581,6 @@
         ddaFailStreak = 0;
         if (errors === 0 && timeLeft > maxTime * 0.4) ddaSpeedMult = Math.min(1.15, ddaSpeedMult * 1.06);
         else ddaSpeedMult = 1;
-
         playTone(660, 0.12, "sine"); setTimeout(() => playTone(880, 0.22, "sine"), 110);
         const stars = errors === 0 ? 3 : errors <= 2 ? 2 : 1;
         if (errors === 0) save.flawlessWins++;
@@ -2314,21 +2591,15 @@
 
         if (gameMode === "campaign") {
           save.stars[save.level] = Math.max(save.stars[save.level] || 0, stars);
-          if (save.level < MAX_LEVEL) {
-            save.level++;
-            if (save.level > save.maxLevel) save.maxLevel = save.level;
-          }
-          nextBtn.style.display = "block";
-          nextBtn.textContent = t("nextLevel");
+          if (save.level < MAX_LEVEL) { save.level++; if (save.level > save.maxLevel) save.maxLevel = save.level; }
+          nextBtn.style.display = "block"; nextBtn.textContent = t("nextLevel");
           nextBtn.onclick = () => startGame("campaign", save.level);
         } else if (gameMode === "rx") {
-          const today = getTodayStr();
-          save.rxDate = today;
+          const today = getTodayStr(); save.rxDate = today;
           if (rxCurrentStage > save.rxStageDone) save.rxStageDone = rxCurrentStage;
           if (save.rxStageDone >= 3) {
-            if (save.dailyLastDate !== today) {
-              save.dailyLastDate = today; save.dailyStreak++; baseCoins = 35;
-            } else { baseCoins = 10; }
+            if (save.dailyLastDate !== today) { save.dailyLastDate = today; save.dailyStreak++; baseCoins = 35; }
+            else { baseCoins = 10; }
             nextBtn.style.display = "none";
           } else {
             baseCoins = 8;
@@ -2338,33 +2609,44 @@
           }
         }
         const earnedCoins = Math.max(1, Math.round(baseCoins * goldMult));
-        save.coins += earnedCoins;
-        persist();
+        save.coins += earnedCoins; persist();
         endTitle.textContent = t("congrats");
         endDesc.textContent = save.lang === "tr"
           ? `Skor: ${score} • Kalan Süre: ${Math.ceil(timeLeft)} sn • +${earnedCoins} Altın 🪙`
           : `Score: ${score} • Time Left: ${Math.ceil(timeLeft)}s • +${earnedCoins} Coins 🪙`;
         doubleCoinBtn.style.display = "block";
         doubleCoinBtn.textContent = save.lang === "tr" ? "🎬 Reklam İzle (+25 Altın Bonus)" : "🎬 Watch Ad (+25 Bonus Coins)";
-        rewardBtn.style.display = "none";
-        coinContinueBtn.style.display = "none";
+        rewardBtn.style.display = "none"; coinContinueBtn.style.display = "none";
       } else {
         ddaFailStreak++;
         if (ddaFailStreak >= 2) ddaSpeedMult = Math.max(0.75, ddaSpeedMult * 0.88);
         if (gameMode === "campaign" && !save.isVip && save.hearts > 0) {
-          save.hearts--;
-          if (!save.lastHeartTs) save.lastHeartTs = Date.now();
+          save.hearts--; if (!save.lastHeartTs) save.lastHeartTs = Date.now();
+        }
+        let bonusColorGold = 0;
+        if (gameMode === "color" && colorCount >= 5) {
+          bonusColorGold = Math.min(25, Math.floor(colorCount / 2));
+          save.coins += bonusColorGold;
         }
         persist();
 
-        const progressInfo = save.lang === "tr"
-          ? `${sequence.length} sayının ${seqIndex} tanesini buldun! İlerlemeni kaybetme.`
-          : `You found ${seqIndex} of ${sequence.length} numbers! Don't lose your progress.`;
-        starsRow.textContent = gameMode === "endless" ? `🏆 ${endlessCount}` : "⏱️";
-        endTitle.textContent = gameMode === "endless" ? (save.lang === "tr" ? "Sonsuz Mod Bitti" : "Endless Run Over") : t("timeUp");
-        endDesc.textContent = gameMode === "endless"
-          ? (save.lang === "tr" ? `Toplam ${endlessCount} sayı buldun! Rekorun: ${save.endlessBest}` : `You found ${endlessCount} numbers! Best: ${save.endlessBest}`)
-          : progressInfo;
+        if (gameMode === "color") {
+          starsRow.textContent = `🎨 ${colorCount}`;
+          endTitle.textContent = save.lang === "tr" ? "Renk Modu Bitti!" : "Color Run Over!";
+          endDesc.textContent = save.lang === "tr"
+            ? `${colorCount} renk yakaladın! Rekor: ${save.colorBest || 0}${bonusColorGold > 0 ? ` • +${bonusColorGold} 🪙` : ""}`
+            : `Hit ${colorCount} colors! Best: ${save.colorBest || 0}${bonusColorGold > 0 ? ` • +${bonusColorGold} 🪙` : ""}`;
+        } else if (gameMode === "endless") {
+          starsRow.textContent = `🏆 ${endlessCount}`;
+          endTitle.textContent = save.lang === "tr" ? "Sonsuz Mod Bitti" : "Endless Run Over";
+          endDesc.textContent = save.lang === "tr" ? `Toplam ${endlessCount} sayı buldun! Rekorun: ${save.endlessBest}` : `Found ${endlessCount}! Best: ${save.endlessBest}`;
+        } else {
+          starsRow.textContent = "⏱️";
+          endTitle.textContent = t("timeUp");
+          endDesc.textContent = save.lang === "tr"
+            ? `${sequence.length} sayının ${seqIndex} tanesini buldun! İlerlemeni kaybetme.`
+            : `Found ${seqIndex} of ${sequence.length} numbers! Don't lose progress.`;
+        }
         doubleCoinBtn.style.display = "none";
         rewardBtn.style.display = "block";
         coinContinueBtn.style.display = "block";
@@ -2377,13 +2659,9 @@
     }
 
     function resumeWithExtraSeconds(sec = 15) {
-      closeModals();
-      isGameOver = false;
-      timeLeft += sec;
+      closeModals(); isGameOver = false; timeLeft += sec;
       if (timeLeft > maxTime) maxTime = timeLeft;
-      updateTimerUI();
-      startLoop();
-      clearInterval(timerInterval);
+      updateTimerUI(); startLoop(); clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         const now = performance.now();
         if (isGameOver || now < freezeUntil || now < feverUntil) return;
@@ -2397,10 +2675,8 @@
     function addExtraTime() { showRewardedAd(() => resumeWithExtraSeconds(15)); }
 
     function drawLuckyWheel() {
-      const canvas = document.getElementById("luckyCanvas");
-      const ctx = canvas.getContext("2d");
-      const cx = 120, cy = 120, r = 116;
-      const slice = (Math.PI * 2) / WHEEL_PRIZES.length;
+      const canvas = document.getElementById("luckyCanvas"), ctx = canvas.getContext("2d");
+      const cx = 120, cy = 120, r = 116, slice = (Math.PI * 2) / WHEEL_PRIZES.length;
       ctx.clearRect(0, 0, 240, 240);
       WHEEL_PRIZES.forEach((p, i) => {
         const start = i * slice - Math.PI / 2;
@@ -2412,142 +2688,78 @@
         ctx.fillText(p.label, r - 14, 5); ctx.restore();
       });
       ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-      ctx.fillStyle = "#0f172a"; ctx.fill();
-      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#0f172a"; ctx.fill(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3; ctx.stroke();
     }
 
     function openWheelModal() {
       drawLuckyWheel();
-      const today = getTodayStr();
-      const hasFree = save.lastWheelDate !== today;
-      const freeBtn = document.getElementById("spinFreeBtn");
-      const adBtn = document.getElementById("spinAdBtn");
-      const sub = document.getElementById("wheelSub");
-      freeBtn.style.display = hasFree ? "block" : "none";
-      freeBtn.textContent = save.lang === "tr" ? "🎰 Ücretsiz Çevir" : "🎰 Free Daily Spin";
-      adBtn.textContent = save.lang === "tr" ? "🎬 Reklam İzle & Tekrar Çevir" : "🎬 Watch Ad & Spin Again";
-      sub.textContent = hasFree
+      const today = getTodayStr(), hasFree = save.lastWheelDate !== today;
+      document.getElementById("spinFreeBtn").style.display = hasFree ? "block" : "none";
+      document.getElementById("spinFreeBtn").textContent = save.lang === "tr" ? "🎰 Ücretsiz Çevir" : "🎰 Free Daily Spin";
+      document.getElementById("spinAdBtn").textContent = save.lang === "tr" ? "🎬 Reklam İzle & Tekrar Çevir" : "🎬 Watch Ad & Spin Again";
+      document.getElementById("wheelSub").textContent = hasFree
         ? (save.lang === "tr" ? "Bugünkü ücretsiz çevirme hakkın hazır!" : "Your daily free spin is ready!")
-        : (save.lang === "tr" ? "Ücretsiz hakkını kullandın. Reklam ile tekrar çevirebilirsin!" : "Free spin used today. Watch an ad to spin again!");
+        : (save.lang === "tr" ? "Ücretsiz hakkını kullandın. Reklam ile tekrar çevirebilirsin!" : "Watch an ad to spin again!");
       document.getElementById("wheelModal").classList.add("open");
     }
 
     function spinWheel(isFree) {
       if (isSpinning) return;
       isSpinning = true;
-      if (isFree) {
-        save.lastWheelDate = getTodayStr(); persist();
-        document.getElementById("spinFreeBtn").style.display = "none";
-      }
+      if (isFree) { save.lastWheelDate = getTodayStr(); persist(); document.getElementById("spinFreeBtn").style.display = "none"; }
       const winIdx = Math.floor(Math.random() * WHEEL_PRIZES.length);
       const sliceDeg = 360 / WHEEL_PRIZES.length;
-      const targetCenter = winIdx * sliceDeg + sliceDeg / 2;
-      const delta = (360 - targetCenter - (wheelAngle % 360) + 360) % 360;
+      const delta = (360 - (winIdx * sliceDeg + sliceDeg / 2) - (wheelAngle % 360) + 360) % 360;
       wheelAngle += 1800 + delta;
       document.getElementById("luckyCanvas").style.transform = `rotate(${wheelAngle}deg)`;
       playTone(440, 0.12, "triangle");
       setTimeout(() => {
         const prize = WHEEL_PRIZES[winIdx];
-        save.coins += prize.coins; persist();
-        playTone(780, 0.25, "sine");
+        save.coins += prize.coins; persist(); playTone(780, 0.25, "sine");
         showToast(save.lang === "tr" ? `🎉 Tebrikler! ${prize.label} kazandın!` : `🎉 You won ${prize.label}!`);
         isSpinning = false;
       }, 3900);
     }
 
     function drawRadarChart(m) {
-      const canvas = document.getElementById("radarCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const cx = 130, cy = 100, r = 68;
+      const canvas = document.getElementById("radarCanvas"); if (!canvas) return;
+      const ctx = canvas.getContext("2d"), cx = 130, cy = 100, r = 68;
       ctx.clearRect(0, 0, 260, 200);
-
       const axes = [
         { lbl: save.lang === "tr" ? "Tepki" : "Speed", val: m.speedScore, ang: -Math.PI / 2 },
         { lbl: save.lang === "tr" ? "Çevre" : "Periph", val: m.periphScore, ang: 0 },
         { lbl: save.lang === "tr" ? "Stres" : "Clutch", val: m.clutchScore, ang: Math.PI / 2 },
         { lbl: save.lang === "tr" ? "Direnç" : "Resil.", val: m.resilScore, ang: Math.PI }
       ];
-
       [0.33, 0.66, 1].forEach(k => {
         ctx.beginPath();
-        axes.forEach((a, i) => {
-          const x = cx + Math.cos(a.ang) * r * k;
-          const y = cy + Math.sin(a.ang) * r * k;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.closePath();
-        ctx.strokeStyle = "rgba(255,255,255,0.12)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        axes.forEach((a, i) => { const x = cx + Math.cos(a.ang) * r * k, y = cy + Math.sin(a.ang) * r * k; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.closePath(); ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1; ctx.stroke();
       });
-
       ctx.beginPath();
-      axes.forEach((a, i) => {
-        const k = a.val / 100;
-        const x = cx + Math.cos(a.ang) * r * k;
-        const y = cy + Math.sin(a.ang) * r * k;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
-      ctx.fill();
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "bold 11px -apple-system, sans-serif";
-      ctx.textAlign = "center";
-      axes.forEach(a => {
-        const lx = cx + Math.cos(a.ang) * (r + 22);
-        const ly = cy + Math.sin(a.ang) * (r + 16) + 4;
-        ctx.fillText(`${a.lbl} ${a.val}`, lx, ly);
-      });
+      axes.forEach((a, i) => { const k = a.val / 100, x = cx + Math.cos(a.ang) * r * k, y = cy + Math.sin(a.ang) * r * k; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.closePath(); ctx.fillStyle = "rgba(56, 189, 248, 0.28)"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 11px -apple-system, sans-serif"; ctx.textAlign = "center";
+      axes.forEach(a => ctx.fillText(`${a.lbl} ${a.val}`, cx + Math.cos(a.ang) * (r + 22), cy + Math.sin(a.ang) * (r + 16) + 4));
     }
 
     async function generateAndShareStoryCard() {
       const m = calcCognitiveMetrics();
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080; canvas.height = 1920;
+      const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
       const ctx = canvas.getContext("2d");
-
       const bg = ctx.createRadialGradient(540, 400, 80, 540, 960, 1250);
       bg.addColorStop(0, "#1e293b"); bg.addColorStop(0.5, "#0b1120"); bg.addColorStop(1, "#05070e");
       ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1920);
-
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.22)"; ctx.lineWidth = 6;
-      ctx.beginPath(); ctx.arc(540, 680, 310, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "rgba(129, 140, 248, 0.35)"; ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.arc(540, 680, 265, 0, Math.PI * 2); ctx.stroke();
-
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.22)"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(540, 680, 310, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = "rgba(129, 140, 248, 0.35)"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(540, 680, 265, 0, Math.PI * 2); ctx.stroke();
       ctx.textAlign = "center";
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "900 74px -apple-system, sans-serif";
-      ctx.fillText(save.lang === "tr" ? "⚡ ZİHİN HIZI" : "⚡ BRAIN SPEED", 540, 200);
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "800 36px -apple-system, sans-serif";
-      ctx.fillText(`${save.flag} ${save.nickname} • ${save.lang === "tr" ? `İLK %${m.percentile}` : `TOP ${m.percentile}%`}`, 540, 275);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "700 34px -apple-system, sans-serif";
-      ctx.fillText(save.lang === "tr" ? "TAHMİNİ ZİHİN YAŞIM" : "ESTIMATED BRAIN AGE", 540, 600);
-
-      ctx.fillStyle = "#fbbf24";
-      ctx.font = "900 195px -apple-system, sans-serif";
-      ctx.fillText(String(m.brainAge), 540, 790);
-
-      ctx.fillStyle = "rgba(255,255,255,0.06)";
-      ctx.strokeStyle = "rgba(251,191,36,0.4)";
-      ctx.lineWidth = 3;
-      ctx.fillRect(90, 1060, 900, 250);
-      ctx.strokeRect(90, 1060, 900, 250);
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "800 32px -apple-system, sans-serif";
-      ctx.fillText(save.lang === "tr" ? "🏎️ REFLEKS KIYASLAMASI" : "🏎️ REFLEX BENCHMARK", 540, 1125);
-
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 74px -apple-system, sans-serif"; ctx.fillText(save.lang === "tr" ? "⚡ ZİHİN HIZI" : "⚡ BRAIN SPEED", 540, 200);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "800 36px -apple-system, sans-serif"; ctx.fillText(`${save.flag} ${save.nickname} • ${save.lang === "tr" ? `İLK %${m.percentile}` : `TOP ${m.percentile}%`}`, 540, 275);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 34px -apple-system, sans-serif"; ctx.fillText(save.lang === "tr" ? "TAHMİNİ ZİHİN YAŞIM" : "ESTIMATED BRAIN AGE", 540, 600);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "900 195px -apple-system, sans-serif"; ctx.fillText(String(m.brainAge), 540, 790);
+      ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.strokeStyle = "rgba(251,191,36,0.4)"; ctx.lineWidth = 3;
+      ctx.fillRect(90, 1060, 900, 250); ctx.strokeRect(90, 1060, 900, 250);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 32px -apple-system, sans-serif"; ctx.fillText(save.lang === "tr" ? "🏎️ REFLEKS KIYASLAMASI" : "🏎️ REFLEX BENCHMARK", 540, 1125);
       const bars = [
         { lbl: save.lang === "tr" ? "F1 Pilotları" : "F1 Drivers", ms: 250, col: "#f43f5e", y: 1185 },
         { lbl: save.lang === "tr" ? "SEN" : "YOU", ms: m.avgMs, col: "#38bdf8", y: 1235 },
@@ -2555,43 +2767,25 @@
       ];
       ctx.textAlign = "left";
       bars.forEach(b => {
-        ctx.fillStyle = b.col;
-        ctx.font = "800 28px -apple-system, sans-serif";
-        ctx.fillText(`${b.lbl}: ${b.ms} ms`, 140, b.y);
-        const w = Math.max(60, Math.min(440, Math.round((850 - b.ms) * 0.7)));
-        ctx.fillRect(500, b.y - 22, w, 24);
+        ctx.fillStyle = b.col; ctx.font = "800 28px -apple-system, sans-serif"; ctx.fillText(`${b.lbl}: ${b.ms} ms`, 140, b.y);
+        ctx.fillRect(500, b.y - 22, Math.max(60, Math.min(440, Math.round((850 - b.ms) * 0.7))), 24);
       });
-
       ctx.textAlign = "center";
-      const stats = [
-        { lbl: save.lang === "tr" ? "DOĞRULUK" : "ACCURACY", val: `%${m.acc}`, x: 290, y: 1470 },
-        { lbl: save.lang === "tr" ? "SEVİYE" : "LEVEL", val: `Seviye ${save.maxLevel}`, x: 790, y: 1470 }
-      ];
-      stats.forEach(st => {
-        ctx.fillStyle = "rgba(255,255,255,0.06)";
-        ctx.strokeStyle = "rgba(56,189,248,0.35)";
-        ctx.lineWidth = 3;
-        ctx.fillRect(st.x - 210, st.y - 80, 420, 160);
-        ctx.strokeRect(st.x - 210, st.y - 80, 420, 160);
+      [{ lbl: save.lang === "tr" ? "DOĞRULUK" : "ACCURACY", val: `%${m.acc}`, x: 290, y: 1470 },
+       { lbl: save.lang === "tr" ? "SEVİYE" : "LEVEL", val: `Seviye ${save.maxLevel}`, x: 790, y: 1470 }].forEach(st => {
+        ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.strokeStyle = "rgba(56,189,248,0.35)"; ctx.lineWidth = 3;
+        ctx.fillRect(st.x - 210, st.y - 80, 420, 160); ctx.strokeRect(st.x - 210, st.y - 80, 420, 160);
         ctx.fillStyle = "#94a3b8"; ctx.font = "700 26px -apple-system, sans-serif"; ctx.fillText(st.lbl, st.x, st.y - 20);
         ctx.fillStyle = "#f8fafc"; ctx.font = "900 54px -apple-system, sans-serif"; ctx.fillText(st.val, st.x, st.y + 42);
       });
-
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "800 40px -apple-system, sans-serif";
+      ctx.fillStyle = "#38bdf8"; ctx.font = "800 40px -apple-system, sans-serif";
       ctx.fillText(save.lang === "tr" ? "Sen benim hızımı geçebilir misin? 🔥" : "Can you beat my speed? 🔥", 540, 1740);
 
       canvas.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], "zihin-hizi-story.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({
-              files: [file], title: "Zihin Hızı",
-              text: save.lang === "tr" ? `⚡ Zihin Yaşım ${m.brainAge}, Tepkim ${m.avgMs} ms (İlk %${m.percentile})!` : `⚡ Brain Age ${m.brainAge}, Reflex ${m.avgMs} ms (Top ${m.percentile}%)!`
-            });
-            return;
-          } catch (e) {}
+          try { await navigator.share({ files: [file], title: "Zihin Hızı", text: `⚡ Zihin Yaşım ${m.brainAge}, Tepkim ${m.avgMs} ms!` }); return; } catch (e) {}
         }
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a"); a.href = url; a.download = "zihin-hizi-story.png"; a.click();
@@ -2602,18 +2796,16 @@
 
     function spendCoins(cost) {
       if (save.coins < cost) {
-        showToast(t("notEnoughCoins"));
-        renderShop();
-        document.getElementById("shopModal").classList.add("open");
-        return false;
+        showToast(t("notEnoughCoins")); renderShop(); document.getElementById("shopModal").classList.add("open"); return false;
       }
       save.coins -= cost; persist(); return true;
     }
 
     document.getElementById("pwHint").addEventListener("click", () => {
       if (isGameOver || !spendCoins(20)) return;
-      const targetVal = sequence[seqIndex];
-      const node = boardNodes.find(n => n.val === targetVal && !n.done);
+      const node = gameMode === "color"
+        ? boardNodes.find(n => !n.done && n.colorObj && n.colorObj.id === targetColorObj.id)
+        : boardNodes.find(n => n.val === sequence[seqIndex] && !n.done);
       if (node) { node.hintUntil = performance.now() + 2400; playTone(720, 0.12, "sine"); }
     });
     document.getElementById("pwFreeze").addEventListener("click", () => {
@@ -2626,9 +2818,11 @@
     });
     document.getElementById("pwClear").addEventListener("click", () => {
       if (isGameOver || !spendCoins(45)) return;
-      for (let k = 0; k < 2 && seqIndex < sequence.length; k++) {
-        const val = sequence[seqIndex];
-        const node = boardNodes.find(n => n.val === val && !n.done);
+      for (let k = 0; k < 2; k++) {
+        if (isGameOver) break;
+        const node = gameMode === "color"
+          ? boardNodes.find(n => !n.done && n.colorObj && n.colorObj.id === targetColorObj.id)
+          : boardNodes.find(n => n.val === sequence[seqIndex] && !n.done);
         if (node) handleNodeTap(node);
       }
       showToast(t("autoClearMsg"));
@@ -2640,12 +2834,13 @@
     }
 
     function switchModeTab(tab) {
-      ["campaign", "endless", "daily"].forEach(k => document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab));
+      ["campaign", "endless", "color", "daily"].forEach(k =>
+        document.getElementById("tab" + k[0].toUpperCase() + k.slice(1)).classList.toggle("active", k === tab)
+      );
       const box = document.getElementById("modesContent");
       if (tab === "campaign") {
         let html = "";
         CHAPTERS.forEach(ch => {
-          const unlockedMax = save.maxLevel;
           let chStars = 0;
           for (let l = ch.start; l <= ch.end; l++) chStars += (save.stars[l] || 0);
           html += `<div class="chapter-card">
@@ -2653,11 +2848,9 @@
               <div><div class="chapter-title">${save.lang === "tr" ? "Bölüm" : "Ch."} ${ch.id}: ${save.lang === "tr" ? ch.tr : ch.en}</div>
               <div class="chapter-meta">${save.lang === "tr" ? ch.descTr : ch.descEn}</div></div>
               <div style="color:var(--gold); font-size:12px; font-weight:800;">⭐ ${chStars}</div>
-            </div>
-            <div class="level-grid">`;
+            </div><div class="level-grid">`;
           for (let l = ch.start; l <= ch.end; l++) {
-            const locked = l > unlockedMax;
-            const cur = l === save.level;
+            const locked = l > save.maxLevel, cur = l === save.level;
             html += `<button class="lvl-btn ${locked ? "locked" : ""} ${cur ? "current" : ""}" ${locked ? "disabled" : `onclick="startGame('campaign', ${l})"`}>${l}</button>`;
           }
           html += `</div></div>`;
@@ -2670,14 +2863,30 @@
           <div style="font-size:20px; font-weight:900; color:var(--gold); margin:10px 0;">🏆 ${save.lang === "tr" ? "Rekorun" : "Best"}: ${save.endlessBest}</div>
           <button class="btn-primary" onclick="startGame('endless')">${save.lang === "tr" ? "Sonsuz Modu Başlat" : "Start Endless Mode"}</button>
         </div>`;
+      } else if (tab === "color") {
+        const swatches = THEMES.map(th => {
+          const owned = save.ownedThemes.includes(th.id), eq = save.theme === th.id;
+          return `<button class="color-swatch-btn ${eq ? "active" : ""}" style="background:${th.bg};" onclick="quickPickTheme('${th.id}', ${th.price})">
+            <span class="swatch-dot" style="background:${th.accent};"></span>
+            <span>${owned ? (eq ? "✓" : (save.lang === "tr" ? "Seç" : "Use")) : `${th.price}🪙`}</span>
+          </button>`;
+        }).join("");
+        box.innerHTML = `<div class="chapter-card" style="text-align:center;">
+          <h3>🎨 ${t("colorModeTitle")}</h3>
+          <p style="color:var(--muted); font-size:12px;">${save.lang === "tr" ? "Dönen çarkta istenen rengi en hızlı şekilde yakala! Her doğru renk +1 Sn kazandırır." : "Tap the target color on the spinning wheel! +1s per correct color."}</p>
+          <div style="font-size:20px; font-weight:900; color:var(--gold); margin:8px 0;">🏆 ${save.lang === "tr" ? "Renk Rekorun" : "Color Best"}: ${save.colorBest || 0}</div>
+          <button class="btn-primary" onclick="startGame('color')">${save.lang === "tr" ? "🎨 Renk Modunu Başlat" : "🎨 Start Color Mode"}</button>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-title" style="margin-bottom:4px;">🌈 ${save.lang === "tr" ? "Hızlı Arena Rengi Seç" : "Quick Arena Color"}</div>
+          <div class="color-theme-grid">${swatches}</div>
+        </div>`;
       } else {
         const done = save.rxStageDone || 0;
-        const s1 = done >= 1 ? "done" : "active";
-        const s2 = done >= 2 ? "done" : done === 1 ? "active" : "";
-        const s3 = done >= 3 ? "done" : done === 2 ? "active" : "";
+        const s1 = done >= 1 ? "done" : "active", s2 = done >= 2 ? "done" : done === 1 ? "active" : "", s3 = done >= 3 ? "done" : done === 2 ? "active" : "";
         box.innerHTML = `<div class="chapter-card" style="text-align:center;">
           <h3>📋 ${t("dailyMode")}</h3>
-          <p style="color:var(--muted); font-size:12px; margin:4px 0 8px;">${save.lang === "tr" ? "3 kısa aşamayı bitir, +35 Altın kazan ve günlük serini büyüt!" : "Clear 3 short stages for +35 Coins and grow your streak!"}</p>
+          <p style="color:var(--muted); font-size:12px; margin:4px 0 8px;">${save.lang === "tr" ? "3 kısa aşamayı bitir, +35 Altın kazan ve günlük serini büyüt!" : "Clear 3 short stages for +35 Coins!"}</p>
           <div style="font-size:14px; font-weight:800; color:var(--accent);">🔥 ${save.lang === "tr" ? "Seri" : "Streak"}: ${save.dailyStreak} &nbsp;•&nbsp; 🛡️ ${save.lang === "tr" ? "Kalkan" : "Shields"}: ${save.streakFreezes}</div>
           <div class="rx-steps">
             <div class="rx-step ${s1}">1. ${save.lang === "tr" ? "Isınma" : "Warm-Up"} ${done >= 1 ? "✅" : ""}</div>
@@ -2689,6 +2898,15 @@
       }
     }
 
+    window.quickPickTheme = (id, price) => {
+      if (!save.ownedThemes.includes(id)) {
+        if (!spendCoins(price)) return;
+        save.ownedThemes.push(id);
+      }
+      save.theme = id; persist(); applyVisualPrefs(); switchModeTab("color");
+      showToast(save.lang === "tr" ? "🌈 Arena rengi güncellendi!" : "🌈 Arena color updated!");
+    };
+
     function renderShop() {
       const box = document.getElementById("shopContent");
       const vipPrice = storePrices[VIP_SKU] || VIP_DEFAULT_PRICE;
@@ -2697,15 +2915,11 @@
       <div class="gold-pack-grid">`;
       TL_GOLD_PACKS.forEach(pk => {
         const pTxt = storePrices[pk.sku] || pk.defaultPrice;
-        html += `<div class="gold-pack-card">
-          <div class="gold-pack-tag">${save.lang === "tr" ? pk.tagTr : pk.tagEn}</div>
+        html += `<div class="gold-pack-card"><div class="gold-pack-tag">${save.lang === "tr" ? pk.tagTr : pk.tagEn}</div>
           <div class="gold-pack-amt">🪙 ${pk.coins}</div>
-          <button class="shop-btn tl-btn" style="width:100%;" onclick="purchaseTlProduct('${pk.sku}')">${pTxt}</button>
-        </div>`;
+          <button class="shop-btn tl-btn" style="width:100%;" onclick="purchaseTlProduct('${pk.sku}')">${pTxt}</button></div>`;
       });
-      html += `</div>`;
-
-      html += `<div class="shop-item" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08);">
+      html += `</div><div class="shop-item" style="border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.08);">
         <div><strong>👑 ${save.lang === "tr" ? "VIP Üyelik" : "VIP Pass"}</strong>
         <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "Reklamsız + Sınırsız Can + 2x Altın" : "No Ads + Unlimited Hearts + 2x Coins"}</div></div>
         <button class="shop-btn ${save.isVip ? "equipped" : "tl-btn"}" onclick="${save.isVip ? "" : `purchaseTlProduct('${VIP_SKU}')`}">${save.isVip ? "VIP ✓" : vipPrice}</button>
@@ -2714,43 +2928,30 @@
       html += `<div style="text-align:left; font-size:12px; color:var(--accent); font-weight:800; margin:12px 0 6px;">⚡ ${save.lang === "tr" ? "KALICI GÜÇ YÜKSELTMELERİ" : "PERMANENT UPGRADES"}</div>`;
       UPGRADES.forEach(u => {
         const curLvl = u.id === "time" ? (save.upgTime || 0) : u.id === "fever" ? (save.upgFever || 0) : (save.upgGold || 0);
-        const maxed = curLvl >= u.maxLvl;
-        const cost = maxed ? 0 : u.costs[curLvl];
-        html += `<div class="shop-item">
-          <div><strong>${save.lang === "tr" ? u.tr : u.en} (Sv.${curLvl}/${u.maxLvl})</strong>
+        const maxed = curLvl >= u.maxLvl, cost = maxed ? 0 : u.costs[curLvl];
+        html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? u.tr : u.en} (Sv.${curLvl}/${u.maxLvl})</strong>
           <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? u.descTr : u.descEn}</div></div>
-          <button class="shop-btn ${maxed ? "equipped" : ""}" onclick="buyUpgrade('${u.id}')">${maxed ? "MAX ✓" : `${cost} 🪙`}</button>
-        </div>`;
+          <button class="shop-btn ${maxed ? "equipped" : ""}" onclick="buyUpgrade('${u.id}')">${maxed ? "MAX ✓" : `${cost} 🪙`}</button></div>`;
       });
 
-      html += `<div style="text-align:left; font-size:12px; color:var(--gold); font-weight:800; margin:12px 0 6px;">👑 ${save.lang === "tr" ? "PROFİL ÇERÇEVELERİ (SIRALAMA & 1v1)" : "PROFILE FRAMES"}</div>`;
+      html += `<div style="text-align:left; font-size:12px; color:var(--gold); font-weight:800; margin:12px 0 6px;">👑 ${save.lang === "tr" ? "PROFİL ÇERÇEVELERİ" : "PROFILE FRAMES"}</div>`;
       FRAMES.forEach(fr => {
         const owned = save.ownedFrames.includes(fr.id), eq = save.frame === fr.id;
         html += `<div class="shop-item"><div><strong>${fr.ico} ${save.lang === "tr" ? fr.tr : fr.en}</strong></div>
           <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipFrame('${fr.id}', ${fr.price})">
-            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${fr.price} 🪙`}
-          </button></div>`;
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${fr.price} 🪙`}</button></div>`;
       });
 
       html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">❤️ ${save.lang === "tr" ? "CAN & KALKAN" : "HEARTS & SHIELD"}</div>
-        <div class="shop-item">
-          <div><strong>❤️ ${save.lang === "tr" ? "Canları Doldur" : "Refill Hearts"}</strong>
-          <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "Tüm canları anında yeniler" : "Instantly refills all hearts"}</div></div>
-          <button class="shop-btn" onclick="buyHeartsPack()">120 🪙</button>
-        </div>
-        <div class="shop-item">
-          <div><strong>🛡️ ${save.lang === "tr" ? "Seri Kalkanı" : "Streak Shield"} (${save.streakFreezes})</strong>
-          <div style="font-size:11px; color:var(--muted);">${save.lang === "tr" ? "1 gün kaçırsan da serini korur" : "Protects your streak if you miss a day"}</div></div>
-          <button class="shop-btn" onclick="buyShield()">100 🪙</button>
-        </div>`;
+        <div class="shop-item"><div><strong>❤️ ${save.lang === "tr" ? "Canları Doldur" : "Refill Hearts"}</strong></div><button class="shop-btn" onclick="buyHeartsPack()">120 🪙</button></div>
+        <div class="shop-item"><div><strong>🛡️ ${save.lang === "tr" ? "Seri Kalkanı" : "Streak Shield"} (${save.streakFreezes})</strong></div><button class="shop-btn" onclick="buyShield()">100 🪙</button></div>`;
 
       html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">🎨 ${save.lang === "tr" ? "ARENA TEMALARI" : "ARENA THEMES"}</div>`;
       THEMES.forEach(th => {
         const owned = save.ownedThemes.includes(th.id), eq = save.theme === th.id;
         html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? th.tr : th.en}</strong></div>
           <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipTheme('${th.id}', ${th.price})">
-            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${th.price} 🪙`}
-          </button></div>`;
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${th.price} 🪙`}</button></div>`;
       });
 
       html += `<div style="text-align:left; font-size:12px; color:var(--muted); font-weight:800; margin:12px 0 6px;">⚪ ${save.lang === "tr" ? "SAYI TAŞI STİLLERİ" : "NUMBER TILE STYLES"}</div>`;
@@ -2758,53 +2959,28 @@
         const owned = save.ownedTiles.includes(tl.id), eq = save.tile === tl.id;
         html += `<div class="shop-item"><div><strong>${save.lang === "tr" ? tl.tr : tl.en}</strong></div>
           <button class="shop-btn ${eq ? "equipped" : owned ? "owned" : ""}" onclick="buyOrEquipTile('${tl.id}', ${tl.price})">
-            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${tl.price} 🪙`}
-          </button></div>`;
+            ${eq ? (save.lang === "tr" ? "Aktif ✓" : "Active ✓") : owned ? (save.lang === "tr" ? "Seç" : "Use") : `${tl.price} 🪙`}</button></div>`;
       });
       box.innerHTML = html;
     }
 
     window.buyUpgrade = (id) => {
-      const u = UPGRADES.find(x => x.id === id);
-      if (!u) return;
+      const u = UPGRADES.find(x => x.id === id); if (!u) return;
       const curLvl = id === "time" ? (save.upgTime || 0) : id === "fever" ? (save.upgFever || 0) : (save.upgGold || 0);
-      if (curLvl >= u.maxLvl) return;
-      const cost = u.costs[curLvl];
-      if (!spendCoins(cost)) return;
-      if (id === "time") save.upgTime = curLvl + 1;
-      else if (id === "fever") save.upgFever = curLvl + 1;
-      else save.upgGold = curLvl + 1;
-      persist();
-      renderShop();
-      showToast(`⚡ ${save.lang === "tr" ? u.tr : u.en} Sv.${curLvl + 1}!`);
+      if (curLvl >= u.maxLvl || !spendCoins(u.costs[curLvl])) return;
+      if (id === "time") save.upgTime = curLvl + 1; else if (id === "fever") save.upgFever = curLvl + 1; else save.upgGold = curLvl + 1;
+      persist(); renderShop(); showToast(`⚡ ${save.lang === "tr" ? u.tr : u.en} Sv.${curLvl + 1}!`);
     };
-
     window.buyOrEquipFrame = (id, price) => {
-      if (!save.ownedFrames.includes(id)) {
-        if (!spendCoins(price)) return;
-        save.ownedFrames.push(id);
-      }
-      save.frame = id;
-      persist();
-      updateHomeUI();
-      renderShop();
-      syncScoreToWorld();
+      if (!save.ownedFrames.includes(id)) { if (!spendCoins(price)) return; save.ownedFrames.push(id); }
+      save.frame = id; persist(); updateHomeUI(); renderShop(); syncScoreToWorld();
     };
-
     window.buyHeartsPack = () => {
-      if (save.hearts >= MAX_HEARTS && !save.isVip) {
-        showToast(save.lang === "tr" ? "Canların zaten dolu!" : "Hearts already full!");
-        return;
-      }
+      if (save.hearts >= MAX_HEARTS && !save.isVip) { showToast(save.lang === "tr" ? "Canların zaten dolu!" : "Hearts full!"); return; }
       if (!spendCoins(120)) return;
-      save.hearts = MAX_HEARTS; save.lastHeartTs = 0; persist(); renderShop();
-      showToast(save.lang === "tr" ? "❤️❤️❤️ Canların dolduruldu!" : "❤️❤️❤️ Hearts refilled!");
+      save.hearts = MAX_HEARTS; save.lastHeartTs = 0; persist(); renderShop(); showToast("❤️❤️❤️");
     };
-    window.buyShield = () => {
-      if (!spendCoins(100)) return;
-      save.streakFreezes++; persist(); renderShop();
-      showToast(save.lang === "tr" ? "🛡️ +1 Seri Kalkanı eklendi!" : "🛡️ +1 Streak Shield added!");
-    };
+    window.buyShield = () => { if (!spendCoins(100)) return; save.streakFreezes++; persist(); renderShop(); showToast("🛡️ +1"); };
     window.buyOrEquipTheme = (id, price) => {
       if (!save.ownedThemes.includes(id)) { if (!spendCoins(price)) return; save.ownedThemes.push(id); }
       save.theme = id; persist(); applyVisualPrefs(); renderShop();
@@ -2817,7 +2993,7 @@
     function renderProfile() {
       const m = calcCognitiveMetrics();
       let html = `<div style="margin-bottom:10px;">
-        <button class="player-badge-btn" onclick="openNameModal()">${save.flag} ${getFrameIcon(save.frame)} ${save.nickname} ✏️</button>
+        <button class="player-badge-btn" onclick="openNameModal()">${save.flag} ${getFrameIcon(save.frame)} ${escapeHtml(save.nickname)} ✏️</button>
       </div>
       <div class="radar-wrap"><canvas id="radarCanvas" width="260" height="200"></canvas></div>
       <div class="stat-grid">
@@ -2845,36 +3021,26 @@
 
     window.claimAch = (id, reward) => {
       if (save.claimedAch.includes(id)) return;
-      save.claimedAch.push(id); save.coins += reward; persist(); renderProfile();
-      showToast(`+${reward} 🪙`);
+      save.claimedAch.push(id); save.coins += reward; persist(); renderProfile(); showToast(`+${reward} 🪙`);
     };
 
-    /* EVENT BAĞLANTILARI & ANDROID GERİ TUŞU */
+    /* EVENT BAĞLANTILARI & GERİ TUŞU */
     function handleHardwareBack() {
-      const pvpOpen = document.getElementById("pvpModal").classList.contains("open");
-      if (pvpOpen) { closePvpModal(); return; }
+      if (document.getElementById("pvpModal").classList.contains("open")) { closePvpModal(); return; }
       const anyModal = document.querySelector(".modal.open");
-      if (anyModal) {
-        if (anyModal.id === "endModal") showHome();
-        else closeModals();
-        return;
-      }
-      if (homeScreen.classList.contains("hidden")) {
-        showHome();
-      }
+      if (anyModal) { if (anyModal.id === "endModal") showHome(); else closeModals(); return; }
+      if (homeScreen.classList.contains("hidden")) showHome();
     }
-
     if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-      try {
-        window.Capacitor.Plugins.App.addListener("backButton", handleHardwareBack);
-      } catch (e) {}
+      try { window.Capacitor.Plugins.App.addListener("backButton", handleHardwareBack); } catch (e) {}
     }
 
     document.getElementById("homePlayBtn").addEventListener("click", () => startGame("campaign", save.level));
-    document.getElementById("homePvpBtn").addEventListener("click", () => { switchPvpTab("public"); document.getElementById("pvpModal").classList.add("open"); });
+    document.getElementById("homePvpBtn").addEventListener("click", () => { resetPvpModalUI(); switchPvpTab("public"); document.getElementById("pvpModal").classList.add("open"); });
     document.getElementById("homePlayerBadge").addEventListener("click", openNameModal);
     document.getElementById("rankEditNameBtn").addEventListener("click", openNameModal);
     document.getElementById("homeEndlessBtn").addEventListener("click", () => startGame("endless"));
+    document.getElementById("homeColorBtn").addEventListener("click", () => startGame("color"));
     document.getElementById("homeDailyBtn").addEventListener("click", () => { switchModeTab("daily"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("homeModesNav").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
     document.getElementById("homeRankNav").addEventListener("click", openRankModal);
@@ -2883,28 +3049,20 @@
     document.getElementById("homeShopPill").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
     document.getElementById("homeHeartsPill").addEventListener("click", openHeartsModal);
     document.getElementById("homeProfileNav").addEventListener("click", () => { renderProfile(); document.getElementById("profileModal").classList.add("open"); });
-    document.getElementById("homeSettingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
+    document.getElementById("homeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("open"));
     document.getElementById("homeLangBtn").addEventListener("click", () => { save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs(); });
+    document.getElementById("homeMusicBtn").addEventListener("click", toggleAmbientMusic);
+    document.getElementById("gameMusicBtn").addEventListener("click", toggleAmbientMusic);
+    document.getElementById("musicToggleBtn").addEventListener("click", toggleAmbientMusic);
 
     document.getElementById("adHeartBtn").addEventListener("click", () => {
-      showRewardedAd(() => {
-        save.hearts = Math.min(MAX_HEARTS, save.hearts + 1);
-        persist();
-        closeModals();
-        showToast(save.lang === "tr" ? "❤️ +1 Can eklendi!" : "❤️ +1 Heart added!");
-      });
+      showRewardedAd(() => { save.hearts = Math.min(MAX_HEARTS, save.hearts + 1); persist(); closeModals(); showToast("❤️ +1 Can!"); });
     });
     document.getElementById("buyHeartsCoinBtn").addEventListener("click", () => {
       if (!spendCoins(120)) return;
-      save.hearts = MAX_HEARTS; save.lastHeartTs = 0; persist();
-      closeModals();
-      showToast(save.lang === "tr" ? "❤️❤️❤️ Canların dolduruldu!" : "❤️❤️❤️ Hearts refilled!");
+      save.hearts = MAX_HEARTS; save.lastHeartTs = 0; persist(); closeModals(); showToast("❤️❤️❤️");
     });
-    document.getElementById("modalVipBtn").addEventListener("click", () => {
-      closeModals();
-      renderShop();
-      document.getElementById("shopModal").classList.add("open");
-    });
+    document.getElementById("modalVipBtn").addEventListener("click", () => { closeModals(); renderShop(); document.getElementById("shopModal").classList.add("open"); });
 
     document.getElementById("homeBackBtn").addEventListener("click", showHome);
     document.getElementById("modesBtn").addEventListener("click", () => { switchModeTab("campaign"); document.getElementById("modesModal").classList.add("open"); });
@@ -2914,27 +3072,18 @@
     document.getElementById("spinFreeBtn").addEventListener("click", () => spinWheel(true));
     document.getElementById("spinAdBtn").addEventListener("click", () => { if (!isSpinning) showRewardedAd(() => spinWheel(false)); });
     document.getElementById("shopBtn").addEventListener("click", () => { renderShop(); document.getElementById("shopModal").classList.add("open"); });
-    document.getElementById("settingsBtn").addEventListener("click", () => { document.getElementById("settingsModal").classList.add("open"); });
+    document.getElementById("settingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.add("open"));
     document.getElementById("retestDiagBtn").addEventListener("click", () => { closeModals(); openDiagnosticIntro(); });
     document.getElementById("soundToggleBtn").addEventListener("click", () => { save.soundOn = !save.soundOn; persist(); applyVisualPrefs(); });
     document.getElementById("langToggleBtn").addEventListener("click", () => {
       save.lang = save.lang === "tr" ? "en" : "tr"; persist(); applyVisualPrefs();
       if (homeScreen.classList.contains("hidden")) startGame(gameMode, save.level);
     });
-    document.getElementById("freeCoinAdBtn").addEventListener("click", () => { showRewardedAd(() => { save.coins += 25; persist(); showToast("+25 🪙"); }); });
-
-    document.getElementById("doubleCoinBtn").addEventListener("click", () => {
-      showRewardedAd(() => {
-        save.coins += 25;
-        persist();
-        document.getElementById("doubleCoinBtn").style.display = "none";
-        showToast("+25 🪙 Bonus!");
-      });
-    });
-    document.getElementById("coinContinueBtn").addEventListener("click", () => {
-      if (!spendCoins(50)) return;
-      resumeWithExtraSeconds(25);
-    });
+    document.getElementById("freeCoinAdBtn").addEventListener("click", () => showRewardedAd(() => { save.coins += 25; persist(); showToast("+25 🪙"); }));
+    document.getElementById("doubleCoinBtn").addEventListener("click", () => showRewardedAd(() => {
+      save.coins += 25; persist(); document.getElementById("doubleCoinBtn").style.display = "none"; showToast("+25 🪙 Bonus!");
+    }));
+    document.getElementById("coinContinueBtn").addEventListener("click", () => { if (!spendCoins(50)) return; resumeWithExtraSeconds(25); });
     document.getElementById("rewardBtn").addEventListener("click", addExtraTime);
     document.getElementById("skipBtn").addEventListener("click", () => { if (!isGameOver && gameMode !== "pvp") addExtraTime(); });
     document.getElementById("retryBtn").addEventListener("click", () => startGame(gameMode, save.level));
@@ -2942,10 +3091,7 @@
     document.getElementById("shareBtn").addEventListener("click", generateAndShareStoryCard);
     document.getElementById("modalStoryBtn").addEventListener("click", generateAndShareStoryCard);
 
-    window.addEventListener("resize", () => {
-      if (!isGameOver && currentCfg) syncCanvasResolution();
-    });
-    document.addEventListener("deviceready", initBilling, false);
+    window.addEventListener("resize", () => { if (!isGameOver && currentCfg) syncCanvasResolution(); });
     document.addEventListener("dblclick", e => e.preventDefault(), { passive: false });
     document.addEventListener("gesturestart", e => e.preventDefault());
 
@@ -2954,7 +3100,6 @@
     showHome();
     setTimeout(async () => {
       initAdMob();
-      initBilling();
       await syncScoreToWorld();
       await checkWeeklyTop3Reward(null);
     }, 3000);
