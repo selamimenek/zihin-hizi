@@ -90,8 +90,9 @@
     .arena-wrap.frozen{border-color:#38bdf8}
     .arena-wrap.fever{border-color:#f97316}
 
+    /* 1v1'DE TAMAMEN GİZLENEN GÜÇLENDİRMELER */
     .powerups-bar{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-    .powerups-bar.pvp-disabled{visibility:hidden;pointer-events:none;height:0;overflow:hidden;margin:0;padding:0}
+    .powerups-bar.pvp-disabled{display:none!important}
     .pw-btn{background:var(--card);border:1px solid rgba(255,255,255,0.1);color:var(--text);border-radius:12px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-size:10px;font-weight:700}
     .pw-btn .pw-ico{font-size:15px;line-height:1.1}
     .pw-btn .pw-cost{font-size:10px;color:var(--gold);font-weight:800}
@@ -327,7 +328,6 @@
       <div class="stars-row" id="starsRow">⭐⭐⭐</div>
       <p id="endDesc" style="color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.45;"></p>
 
-      <!-- 1v1 MAÇ SONU SEÇENEKLERİ -->
       <div id="pvpEndBox" style="display:none;">
         <div id="pvpRematchStatus" style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:10px;padding:8px;background:rgba(56,189,248,0.12);border-radius:10px;">
           ⚔️ Rövanş yapabilir, odaya dönüp yazışabilir veya çıkabilirsin.
@@ -337,7 +337,6 @@
         <button class="btn-danger" id="pvpLeaveBtn" onclick="leavePvpRoom()">🚪 Odadan Çık</button>
       </div>
 
-      <!-- TEK OYUNCULU MODLARIN MAÇ SONU BUTONLARI -->
       <div id="normalEndBox">
         <button class="btn-reward" id="doubleCoinBtn" style="display:none;">🎬 Reklam İzle (+25 Altın Bonus)</button>
         <button class="btn-reward" id="rewardBtn" style="display:none;">🎬 Reklam İzle (+15 Sn Devam Et)</button>
@@ -422,7 +421,6 @@
         </div>
       </div>
 
-      <!-- HAZIR LOBİSİ & CANLI SOHBET -->
       <div id="pvpLobbyPane" style="display:none;">
         <div id="lobbyEntryBadge" style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:8px;">⚔️ Oda #-----</div>
         <div class="lobby-players">
@@ -1287,7 +1285,6 @@
       }, 1000);
     }
 
-    /* 1v1 RÖVANŞ (DEVAM ET) DÖNGÜSÜ */
     window.requestPvpRematch = async () => {
       if (!pvpRoomCode || pvpMyRematch) return;
       if (pvpEntry > 0 && save.coins < pvpEntry) { showToast(t("notEnoughCoins")); return; }
@@ -1355,7 +1352,6 @@
       }, 1100);
     }
 
-    /* DÜNYA SIRALAMASI */
     async function checkWeeklyTop3Reward(rawLeaderboard) {
       const targetWk = save.pendingRewardWeek;
       if (!targetWk || save.claimedWeeks.includes(targetWk)) return;
@@ -1420,7 +1416,6 @@
       } catch (e) { listEl.innerHTML = `<p style="color:#fb7185;font-size:13px;padding:20px 0;">Bağlantı hatası!</p>`; }
     };
 
-    /* OYUNCU ADI & BAYRAK */
     let selectedFlagTemp = save.flag;
     window.openNameModal = () => { selectedFlagTemp = save.flag; document.getElementById("nickInput").value = save.nickname; renderFlagGrid(); document.getElementById("nameModal").classList.add("open"); };
     function renderFlagGrid() { document.getElementById("flagGrid").innerHTML = FLAGS.map(fl => `<button class="flag-btn ${fl === selectedFlagTemp ? "active" : ""}" onclick="pickFlag('${fl}')">${fl}</button>`).join(""); }
@@ -1432,7 +1427,6 @@
       showToast(`${save.flag} ${save.nickname} ✓`);
     };
 
-    /* CANVAS MOTORU — BÜYÜTÜLMÜŞ ARENA & TAŞLAR */
     const homeScreen = document.getElementById("homeScreen"), arenaWrap = document.getElementById("arenaWrap");
     const gameCanvas = document.getElementById("gameCanvas"), gCtx = gameCanvas.getContext("2d", { alpha: true });
     const timerText = document.getElementById("timerText"), lvlText = document.getElementById("lvlText"), modeLabel = document.getElementById("modeLabel");
@@ -1469,7 +1463,7 @@
       if (colorHex && state !== "done") {
         c.beginPath(); c.arc(full / 2 - size * 0.14, full / 2 - size * 0.14, size * 0.13, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,0.45)"; c.fill();
       } else if (!colorHex) {
-        c.fillStyle = fg; c.font = `900 ${Math.floor(size * 0.50)}px -apple-system,sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillStyle = fg; c.font = `900 ${Math.floor(size * 0.52)}px -apple-system,sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
         c.fillText(String(val), full / 2, full / 2 + 1);
       }
       return off;
@@ -1659,7 +1653,7 @@
       const allItems = sequence.slice();
       for (let i = allItems.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [allItems[i], allItems[j]] = [allItems[j], allItems[i]]; }
       const coords = generatePositions(allItems.length, rng);
-      const cellSize = Math.round(canvasSize * (allItems.length > 28 ? 0.118 : allItems.length > 18 ? 0.135 : 0.155));
+      const cellSize = Math.round(canvasSize * (allItems.length > 28 ? 0.12 : allItems.length > 18 ? 0.138 : 0.158));
       const scale = canvasSize / 100;
       for (let i = 0; i < allItems.length; i++) {
         if (!coords[i]) continue;
@@ -1754,7 +1748,7 @@
       scoreText.textContent = "0"; errText.textContent = "0";
       comboBadge.classList.remove("show"); feverBadge.classList.remove("show");
 
-      /* 1v1 DÜELLODA ALTINLA ALINAN YARDIMCILAR KAPALI (EŞİT YARIŞ) */
+      /* 1v1 DÜELLODA ALTINLA ALINAN YARDIMCILAR TAMAMEN KAPALI (EŞİT YARIŞ) */
       powerupsBar.classList.toggle("pvp-disabled", mode === "pvp");
 
       let rng = Math.random;
