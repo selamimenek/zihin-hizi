@@ -150,16 +150,25 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 50");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.50"');
-            ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
-            ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
+            if (/versionCode\s*=?\s*\d+/.test(ag)) {
+              ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 11");
+            } else {
+              ag = ag.replace(/defaultConfig\s*\{/, "defaultConfig {\n        versionCode 11");
+            }
+            if (/versionName\s*=?\s*["'][^"']+["']/.test(ag)) {
+              ag = ag.replace(/versionName\s*=?\s*["'][^"']+["']/, 'versionName "1.0.10"');
+            } else {
+              ag = ag.replace(/versionCode 11/, 'versionCode 11\n        versionName "1.0.10"');
+            }
+            ag = ag.replace(/targetSdkVersion\s*=?\s*\d+/, "targetSdkVersion 35");
+            ag = ag.replace(/targetSdk\s*=?\s*\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
             ag = ag.replace(/shrinkResources\s+true/g, "shrinkResources false");
             if (!ag.includes("com.android.billingclient:billing")) {
               ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\nconfigurations.all {\n    resolutionStrategy {\n        force 'com.android.billingclient:billing:8.0.0'\n    }\n}\n";
             }
             fs.writeFileSync(appGradlePath, ag);
+            console.log("Updated build.gradle versionCode to 11 (1.0.10)");
           }
 
           const manifestPath = "android/app/src/main/AndroidManifest.xml";
