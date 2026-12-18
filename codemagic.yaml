@@ -150,8 +150,8 @@ workflows:
           const appGradlePath = "android/app/build.gradle";
           if (fs.existsSync(appGradlePath)) {
             let ag = fs.readFileSync(appGradlePath, "utf8");
-            ag = ag.replace(/versionCode\s+\d+/, "versionCode 12");
-            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.10"');
+            ag = ag.replace(/versionCode\s+\d+/, "versionCode 14");
+            ag = ag.replace(/versionName\s+"[^"]+"/, 'versionName "1.0.11"');
             ag = ag.replace(/targetSdkVersion\s+\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s+\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
