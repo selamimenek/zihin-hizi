@@ -88,7 +88,10 @@ workflows:
             npx cap add android
           fi
           npx cap sync android
-      - name: Configure Android SDK and Gradle version
+      - name: Verify www/index.html bundle
+        script: |
+          test -f "www/index.html" && echo "www/index.html OK"
+      - name: Configure Android SDK, Billing 8.0.0 and Gradle
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
@@ -104,8 +107,8 @@ workflows:
                   ag = f.read()
               ag = re.sub(r'applicationId\s+["\'][^"\']+["\']', 'applicationId "com.selamimenek.zihinhizi"', ag)
               ag = re.sub(r'namespace\s+["\'][^"\']+["\']', 'namespace "com.selamimenek.zihinhizi"', ag)
-              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 13", ag)
-              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.12"', ag)
+              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 14", ag)
+              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.13"', ag)
               ag = re.sub(r"targetSdkVersion\s*=?\s*\d+", "targetSdkVersion 35", ag)
               ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
               ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
@@ -114,17 +117,19 @@ workflows:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print("VERSION UPDATED TO 13 (1.0.12) & com.selamimenek.zihinhizi")
+              print("VERSION UPDATED TO 14 (1.0.13) & com.selamimenek.zihinhizi")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
               with open(m_path, "r", encoding="utf-8") as f:
                   m = f.read()
+              if "android:hardwareAccelerated" not in m:
+                  m = m.replace("<application", '<application android:hardwareAccelerated="true"', 1)
               if "com.android.vending.BILLING" not in m:
                   m = m.replace("<application", '<uses-permission android:name="com.android.vending.BILLING" />\n    <application', 1)
-              if "com.google.android.gms.ads.APPLICATION_ID" not in m:
-                  meta = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>'
-                  m = m.replace("</application>", meta, 1)
+              m = re.sub(r'<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>', "", m)
+              meta = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>'
+              m = m.replace("</application>", meta, 1)
               with open(m_path, "w", encoding="utf-8") as f:
                   f.write(m)
           PYEOF
