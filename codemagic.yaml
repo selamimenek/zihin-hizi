@@ -71,6 +71,16 @@ workflows:
           npm install
           chmod -R +x node_modules/.bin
           npm run build --if-present
+          node -e '
+          const fs = require("fs");
+          for (const f of ["capacitor.config.ts", "capacitor.config.json"]) {
+            if (fs.existsSync(f)) {
+              let s = fs.readFileSync(f, "utf8");
+              s = s.replace(/(["'\'']?appId["'\'']?\s*:\s*["'\''])[^"'\'']+(["'\''])/, "$1com.selamimenek.zihinhizi$2");
+              fs.writeFileSync(f, s);
+            }
+          }
+          '
           if [ ! -d "android" ]; then
             CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]" 2>/dev/null || echo "latest")
             npm install "@capacitor/android@$CAP_VER"
@@ -92,6 +102,8 @@ workflows:
           if os.path.exists(p):
               with open(p, "r", encoding="utf-8") as f:
                   ag = f.read()
+              ag = re.sub(r'applicationId\s+["\'][^"\']+["\']', 'applicationId "com.selamimenek.zihinhizi"', ag)
+              ag = re.sub(r'namespace\s+["\'][^"\']+["\']', 'namespace "com.selamimenek.zihinhizi"', ag)
               ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 12", ag)
               ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.11"', ag)
               ag = re.sub(r"targetSdkVersion\s*=?\s*\d+", "targetSdkVersion 35", ag)
@@ -102,7 +114,7 @@ workflows:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print("VERSION UPDATED TO 12 (1.0.11)")
+              print("VERSION UPDATED TO 12 (1.0.11) & com.selamimenek.zihinhizi")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
