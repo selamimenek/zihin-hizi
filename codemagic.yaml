@@ -101,8 +101,8 @@ workflows:
           const p = "android/app/build.gradle";
           if (fs.existsSync(p)) {
             let ag = fs.readFileSync(p, "utf8");
-            ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 11");
-            ag = ag.replace(/versionName\s*=?\s*["\x27][^"\x27]+["\x27]/, "versionName \"1.0.10\"");
+            ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 12");
+            ag = ag.replace(/versionName\s*=?\s*["\x27][^"\x27]+["\x27]/, "versionName \"1.0.11\"");
             ag = ag.replace(/targetSdkVersion\s*=?\s*\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s*=?\s*\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
