@@ -168,7 +168,9 @@ workflows:
               ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\nconfigurations.all {\n    resolutionStrategy {\n        force 'com.android.billingclient:billing:8.0.0'\n    }\n}\n";
             }
             fs.writeFileSync(appGradlePath, ag);
-            console.log("Updated build.gradle versionCode to 11 (1.0.10)");
+            console.log("=== UPDATED VERSION IN BUILD.GRADLE ===");
+            console.log(ag.match(/versionCode.*/)?.[0] || "versionCode not found");
+            console.log(ag.match(/versionName.*/)?.[0] || "versionName not found");
           }
 
           const manifestPath = "android/app/src/main/AndroidManifest.xml";
@@ -311,64 +313,3 @@ workflows:
                               );
                               Method queryMethod = BillingClient.class.getMethod("queryProductDetailsAsync", QueryProductDetailsParams.class, listenerCls);
                               queryMethod.invoke(billingClient, params, listener);
-                          } catch (Exception e) {
-                              call.reject(e.getMessage());
-                          }
-                      });
-                  }
-
-                  @Override
-                  public void onPurchasesUpdated(BillingResult billingResult, List<Purchase> purchases) {
-                      if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
-                          for (Purchase p : purchases) {
-                              if (p.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
-                                  List<String> prods = p.getProducts();
-                                  if (prods == null || prods.isEmpty()) continue;
-                                  String sku = prods.get(0);
-                                  if ("zh_vip_pass".equals(sku)) {
-                                      if (!p.isAcknowledged()) {
-                                          AcknowledgePurchaseParams ack = AcknowledgePurchaseParams.newBuilder()
-                                              .setPurchaseToken(p.getPurchaseToken())
-                                              .build();
-                                          billingClient.acknowledgePurchase(ack, res -> {});
-                                      }
-                                  } else {
-                                      ConsumeParams consume = ConsumeParams.newBuilder()
-                                          .setPurchaseToken(p.getPurchaseToken())
-                                          .build();
-                                      billingClient.consumeAsync(consume, (res, tok) -> {});
-                                  }
-                                  if (getActivity() != null && getBridge() != null) {
-                                      getActivity().runOnUiThread(() ->
-                                          getBridge().eval("window.onPlayBillingSuccess && window.onPlayBillingSuccess('" + sku + "')", null)
-                                      );
-                                  }
-                              }
-                          }
-                      }
-                  }
-              }
-          }
-          `;
-          fs.writeFileSync(path.join(mainActDir, "MainActivity.java"), mainActJava);
-          EOF
-          node fix_android.js
-          rm -f fix_android.js
-      - name: Build and sign Android AAB
-        script: |
-          set -e
-          cd android
-          chmod +x gradlew
-          ./gradlew bundleRelease
-          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
-          if [ -n "$CM_KEYSTORE_PATH" ] && [ -n "$CM_KEYSTORE_PASSWORD" ] && [ -n "$CM_KEY_PASSWORD" ] && [ -n "$CM_KEY_ALIAS" ]; then
-            jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
-              -keystore "$CM_KEYSTORE_PATH" \
-              -storepass:env CM_KEYSTORE_PASSWORD \
-              -keypass:env CM_KEY_PASSWORD \
-              "$AAB_FILE" \
-              "$CM_KEY_ALIAS" || true
-            jarsigner -verify "$AAB_FILE" || true
-          fi
-    artifacts:
-      - android/app/build/outputs/bundle/release/*.aab
