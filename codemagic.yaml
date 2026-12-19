@@ -87,205 +87,61 @@ workflows:
             chmod -R +x node_modules/.bin
             npx cap add android
           fi
-          ICON_SRC=""
-          for f in icon.png.jpg icon.png icon.jpg icon.jpeg resources/icon.png assets/icon.png; do
-            if [ -f "$f" ]; then
-              ICON_SRC="$f"
-              break
-            fi
-          done
-          if [ -n "$ICON_SRC" ]; then
-            mkdir -p assets
-            python3 - "$ICON_SRC" << 'PYEOF'
-          import sys
-          src = sys.argv[1]
-          try:
-              from PIL import Image
-              img = Image.open(src).convert("RGBA").resize((1024, 1024), Image.LANCZOS)
-              img.save("assets/icon-only.png", "PNG")
-              img.save("assets/icon-foreground.png", "PNG")
-              img.save("assets/logo.png", "PNG")
-              bg = Image.new("RGBA", (1024, 1024), (7, 11, 20, 255))
-              bg.save("assets/icon-background.png", "PNG")
-              print("PNG icons generated with Pillow")
-          except Exception as e:
-              import shutil
-              shutil.copyfile(src, "assets/icon-only.png")
-              shutil.copyfile(src, "assets/logo.png")
-              print("Fallback copy:", e)
-          PYEOF
-            npx -y @capacitor/assets generate --android \
-              --iconBackgroundColor '#070b14' \
-              --iconBackgroundColorDark '#070b14' \
-              --splashBackgroundColor '#070b14' \
-              --splashBackgroundColorDark '#070b14' || true
-          fi
           npx cap sync android
-      - name: Configure Android SDK, Billing 8.0.0 and Gradle
+
+      - name: Configure Android SDK and Gradle version
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
             yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
-            yes | "$SDKMGR" "platforms;android-37" "platforms;android-36" "platforms;android-35" "build-tools;36.0.0" "build-tools;35.0.0" >/dev/null 2>&1 || true
+            yes | "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" >/dev/null 2>&1 || true
           fi
-
-          cat << 'EOF' > fix_android.js
+          node -e '
           const fs = require("fs");
-          const path = require("path");
-
-          const rootGradlePath = "android/build.gradle";
-          if (fs.existsSync(rootGradlePath)) {
-            let rg = fs.readFileSync(rootGradlePath, "utf8");
-            rg += '\ngradle.taskGraph.whenReady { graph ->\n    graph.allTasks.each { task ->\n        if (task.name.toLowerCase().contains("lint")) {\n            task.enabled = false\n        }\n    }\n}\n';
-            fs.writeFileSync(rootGradlePath, rg);
-          }
-
-          const varsPath = "android/variables.gradle";
-          if (fs.existsSync(varsPath)) {
-            let v = fs.readFileSync(varsPath, "utf8");
-            v = v.replace(/targetSdkVersion\s*=\s*\d+/, "targetSdkVersion = 35");
-            fs.writeFileSync(varsPath, v);
-          }
-
-          const appGradlePath = "android/app/build.gradle";
-          if (fs.existsSync(appGradlePath)) {
-            let ag = fs.readFileSync(appGradlePath, "utf8");
-            if (/versionCode\s*=?\s*\d+/.test(ag)) {
-              ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 11");
-            } else {
-              ag = ag.replace(/defaultConfig\s*\{/, "defaultConfig {\n        versionCode 11");
-            }
-            if (/versionName\s*=?\s*["'][^"']+["']/.test(ag)) {
-              ag = ag.replace(/versionName\s*=?\s*["'][^"']+["']/, 'versionName "1.0.10"');
-            } else {
-              ag = ag.replace(/versionCode 11/, 'versionCode 11\n        versionName "1.0.10"');
-            }
+          const p = "android/app/build.gradle";
+          if (fs.existsSync(p)) {
+            let ag = fs.readFileSync(p, "utf8");
+            ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 11");
+            ag = ag.replace(/versionName\s*=?\s*["\x27][^"\x27]+["\x27]/, "versionName \"1.0.10\"");
             ag = ag.replace(/targetSdkVersion\s*=?\s*\d+/, "targetSdkVersion 35");
             ag = ag.replace(/targetSdk\s*=?\s*\d+/, "targetSdk 35");
             ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
             ag = ag.replace(/shrinkResources\s+true/g, "shrinkResources false");
             if (!ag.includes("com.android.billingclient:billing")) {
-              ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\nconfigurations.all {\n    resolutionStrategy {\n        force 'com.android.billingclient:billing:8.0.0'\n    }\n}\n";
+              ag += "\ndependencies {\n    implementation \"com.android.billingclient:billing:8.0.0\"\n}\n";
             }
-            fs.writeFileSync(appGradlePath, ag);
-            console.log("=== UPDATED VERSION IN BUILD.GRADLE ===");
-            console.log(ag.match(/versionCode.*/)?.[0] || "versionCode not found");
-            console.log(ag.match(/versionName.*/)?.[0] || "versionName not found");
+            fs.writeFileSync(p, ag);
+            console.log("VERSION UPDATED:", (ag.match(/versionCode.*/) || [""])[0], (ag.match(/versionName.*/) || [""])[0]);
           }
-
-          const manifestPath = "android/app/src/main/AndroidManifest.xml";
-          if (fs.existsSync(manifestPath)) {
-            let m = fs.readFileSync(manifestPath, "utf8");
-            if (!m.includes("android:hardwareAccelerated")) {
-              m = m.replace("<application", '<application android:hardwareAccelerated="true"');
-            }
+          const mPath = "android/app/src/main/AndroidManifest.xml";
+          if (fs.existsSync(mPath)) {
+            let m = fs.readFileSync(mPath, "utf8");
             if (!m.includes("com.android.vending.BILLING")) {
-              m = m.replace("<application", '<uses-permission android:name="com.android.vending.BILLING" />\n    <application');
+              m = m.replace("<application", "<uses-permission android:name=\"com.android.vending.BILLING\" />\n    <application");
             }
-            m = m.replace(/<meta-data[\s\S]*?com\.google\.android\.gms\.ads\.APPLICATION_ID[\s\S]*?\/>/g, "");
-            const tag = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>';
-            m = m.replace("</application>", tag);
-            fs.writeFileSync(manifestPath, m);
+            if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
+              m = m.replace("</application>", "        <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"ca-app-pub-9534578573629234~3082979702\"/>\n    </application>");
+            }
+            fs.writeFileSync(mPath, m);
           }
+          '
 
-          const mainActDir = "android/app/src/main/java/com/selamimenek/zihinhizi";
-          fs.mkdirSync(mainActDir, { recursive: true });
-          const mainActJava = `package com.selamimenek.zihinhizi;
-
-          import android.os.Bundle;
-          import com.android.billingclient.api.AcknowledgePurchaseParams;
-          import com.android.billingclient.api.BillingClient;
-          import com.android.billingclient.api.BillingClientStateListener;
-          import com.android.billingclient.api.BillingFlowParams;
-          import com.android.billingclient.api.BillingResult;
-          import com.android.billingclient.api.ConsumeParams;
-          import com.android.billingclient.api.PendingPurchasesParams;
-          import com.android.billingclient.api.ProductDetails;
-          import com.android.billingclient.api.Purchase;
-          import com.android.billingclient.api.PurchasesUpdatedListener;
-          import com.android.billingclient.api.QueryProductDetailsParams;
-          import com.getcapacitor.BridgeActivity;
-          import com.getcapacitor.Plugin;
-          import com.getcapacitor.PluginCall;
-          import com.getcapacitor.PluginMethod;
-          import com.getcapacitor.annotation.CapacitorPlugin;
-          import java.lang.reflect.InvocationHandler;
-          import java.lang.reflect.Method;
-          import java.lang.reflect.Proxy;
-          import java.util.Collections;
-          import java.util.List;
-
-          public class MainActivity extends BridgeActivity {
-              @Override
-              public void onCreate(Bundle savedInstanceState) {
-                  registerPlugin(PlayBillingPlugin.class);
-                  super.onCreate(savedInstanceState);
-              }
-
-              @CapacitorPlugin(name = "PlayBilling")
-              public static class PlayBillingPlugin extends Plugin implements PurchasesUpdatedListener {
-                  private BillingClient billingClient;
-
-                  @Override
-                  public void load() {
-                      billingClient = BillingClient.newBuilder(getContext())
-                          .setListener(this)
-                          .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
-                          .build();
-                      connectBilling(null);
-                  }
-
-                  private void connectBilling(Runnable onReady) {
-                      if (billingClient == null) return;
-                      if (billingClient.isReady()) {
-                          if (onReady != null) onReady.run();
-                          return;
-                      }
-                      billingClient.startConnection(new BillingClientStateListener() {
-                          @Override
-                          public void onBillingSetupFinished(BillingResult result) {
-                              if (result.getResponseCode() == BillingClient.BillingResponseCode.OK && onReady != null) {
-                                  onReady.run();
-                              }
-                          }
-                          @Override
-                          public void onBillingServiceDisconnected() {}
-                      });
-                  }
-
-                  @PluginMethod
-                  public void purchase(PluginCall call) {
-                      String sku = call.getString("sku");
-                      if (sku == null || sku.isEmpty()) {
-                          call.reject("Missing sku");
-                          return;
-                      }
-                      connectBilling(() -> {
-                          try {
-                              QueryProductDetailsParams.Product prod = QueryProductDetailsParams.Product.newBuilder()
-                                  .setProductId(sku)
-                                  .setProductType(BillingClient.ProductType.INAPP)
-                                  .build();
-                              QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
-                                  .setProductList(Collections.singletonList(prod))
-                                  .build();
-
-                              Class<?> listenerCls = Class.forName("com.android.billingclient.api.ProductDetailsResponseListener");
-                              Object listener = Proxy.newProxyInstance(
-                                  listenerCls.getClassLoader(),
-                                  new Class<?>[]{listenerCls},
-                                  new InvocationHandler() {
-                                      @Override
-                                      public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-                                          String mName = method.getName();
-                                          if ("hashCode".equals(mName)) return System.identityHashCode(proxy);
-                                          if ("equals".equals(mName)) return proxy == args[0];
-                                          if ("toString".equals(mName)) return "BillingListener";
-                                          if ("onProductDetailsResponse".equals(mName) && args != null && args.length >= 2) {
-                                              Object second = args[1];
-                                              List<?> list = null;
-                                              if (second instanceof List) {
-                                                  list = (List<?>) second;
-                                              } else if (second != null) {
-                                                  Method getter = second.getClass().getMethod("getProductDetailsList");
-                                                  list = (List<?>) getter.invoke(second);
+      - name: Build and sign Android AAB
+        script: |
+          set -e
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
+          echo "AAB_FILE=$AAB_FILE"
+          if [ -n "$CM_KEYSTORE_PATH" ] && [ -n "$CM_KEYSTORE_PASSWORD" ] && [ -n "$CM_KEY_PASSWORD" ] && [ -n "$CM_KEY_ALIAS" ]; then
+            jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+              -keystore "$CM_KEYSTORE_PATH" \
+              -storepass:env CM_KEYSTORE_PASSWORD \
+              -keypass:env CM_KEY_PASSWORD \
+              "$AAB_FILE" \
+              "$CM_KEY_ALIAS" || true
+            jarsigner -verify "$AAB_FILE" || true
+          fi
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
