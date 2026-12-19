@@ -71,16 +71,6 @@ workflows:
           npm install
           chmod -R +x node_modules/.bin
           npm run build --if-present
-          node -e '
-          const fs = require("fs");
-          for (const f of ["capacitor.config.ts", "capacitor.config.json"]) {
-            if (fs.existsSync(f)) {
-              let s = fs.readFileSync(f, "utf8");
-              s = s.replace(/(["'\'']?appId["'\'']?\s*:\s*["'\''])[^"'\'']+(["'\''])/, "$1com.selamimenek.zihinhizi$2");
-              fs.writeFileSync(f, s);
-            }
-          }
-          '
           if [ ! -d "android" ]; then
             CAP_VER=$(node -p "require('./node_modules/@capacitor/core/package.json').version.split('.')[0]" 2>/dev/null || echo "latest")
             npm install "@capacitor/android@$CAP_VER"
@@ -88,7 +78,6 @@ workflows:
             npx cap add android
           fi
           npx cap sync android
-
       - name: Configure Android SDK and Gradle version
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
@@ -96,36 +85,37 @@ workflows:
             yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
             yes | "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" >/dev/null 2>&1 || true
           fi
-          node -e '
-          const fs = require("fs");
-          const p = "android/app/build.gradle";
-          if (fs.existsSync(p)) {
-            let ag = fs.readFileSync(p, "utf8");
-            ag = ag.replace(/versionCode\s*=?\s*\d+/, "versionCode 12");
-            ag = ag.replace(/versionName\s*=?\s*["\x27][^"\x27]+["\x27]/, "versionName \"1.0.11\"");
-            ag = ag.replace(/targetSdkVersion\s*=?\s*\d+/, "targetSdkVersion 35");
-            ag = ag.replace(/targetSdk\s*=?\s*\d+/, "targetSdk 35");
-            ag = ag.replace(/minifyEnabled\s+true/g, "minifyEnabled false");
-            ag = ag.replace(/shrinkResources\s+true/g, "shrinkResources false");
-            if (!ag.includes("com.android.billingclient:billing")) {
-              ag += "\ndependencies {\n    implementation \"com.android.billingclient:billing:8.0.0\"\n}\n";
-            }
-            fs.writeFileSync(p, ag);
-            console.log("VERSION UPDATED:", (ag.match(/versionCode.*/) || [""])[0], (ag.match(/versionName.*/) || [""])[0]);
-          }
-          const mPath = "android/app/src/main/AndroidManifest.xml";
-          if (fs.existsSync(mPath)) {
-            let m = fs.readFileSync(mPath, "utf8");
-            if (!m.includes("com.android.vending.BILLING")) {
-              m = m.replace("<application", "<uses-permission android:name=\"com.android.vending.BILLING\" />\n    <application");
-            }
-            if (!m.includes("com.google.android.gms.ads.APPLICATION_ID")) {
-              m = m.replace("</application>", "        <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"ca-app-pub-9534578573629234~3082979702\"/>\n    </application>");
-            }
-            fs.writeFileSync(mPath, m);
-          }
-          '
+          python3 - << 'PYEOF'
+          import os, re
 
+          p = "android/app/build.gradle"
+          if os.path.exists(p):
+              with open(p, "r", encoding="utf-8") as f:
+                  ag = f.read()
+              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 12", ag)
+              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.11"', ag)
+              ag = re.sub(r"targetSdkVersion\s*=?\s*\d+", "targetSdkVersion 35", ag)
+              ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
+              ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
+              ag = re.sub(r"shrinkResources\s+true", "shrinkResources false", ag)
+              if "com.android.billingclient:billing" not in ag:
+                  ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
+              with open(p, "w", encoding="utf-8") as f:
+                  f.write(ag)
+              print("VERSION UPDATED TO 12 (1.0.11)")
+
+          m_path = "android/app/src/main/AndroidManifest.xml"
+          if os.path.exists(m_path):
+              with open(m_path, "r", encoding="utf-8") as f:
+                  m = f.read()
+              if "com.android.vending.BILLING" not in m:
+                  m = m.replace("<application", '<uses-permission android:name="com.android.vending.BILLING" />\n    <application', 1)
+              if "com.google.android.gms.ads.APPLICATION_ID" not in m:
+                  meta = '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9534578573629234~3082979702"/>\n    </application>'
+                  m = m.replace("</application>", meta, 1)
+              with open(m_path, "w", encoding="utf-8") as f:
+                  f.write(m)
+          PYEOF
       - name: Build and sign Android AAB
         script: |
           set -e
