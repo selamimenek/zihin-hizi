@@ -104,8 +104,8 @@ workflows:
                   ag = f.read()
               ag = re.sub(r'applicationId\s+["\'][^"\']+["\']', 'applicationId "com.selamimenek.zihinhizi"', ag)
               ag = re.sub(r'namespace\s+["\'][^"\']+["\']', 'namespace "com.selamimenek.zihinhizi"', ag)
-              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 12", ag)
-              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.11"', ag)
+              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 13", ag)
+              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.12"', ag)
               ag = re.sub(r"targetSdkVersion\s*=?\s*\d+", "targetSdkVersion 35", ag)
               ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
               ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
@@ -114,7 +114,7 @@ workflows:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print("VERSION UPDATED TO 12 (1.0.11) & com.selamimenek.zihinhizi")
+              print("VERSION UPDATED TO 13 (1.0.12) & com.selamimenek.zihinhizi")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
