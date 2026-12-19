@@ -289,27 +289,3 @@ workflows:
                                               } else if (second != null) {
                                                   Method getter = second.getClass().getMethod("getProductDetailsList");
                                                   list = (List<?>) getter.invoke(second);
-                                              }
-                                              if (list != null && !list.isEmpty()) {
-                                                  ProductDetails pd = (ProductDetails) list.get(0);
-                                                  getActivity().runOnUiThread(() -> {
-                                                      BillingFlowParams.ProductDetailsParams pdp =
-                                                          BillingFlowParams.ProductDetailsParams.newBuilder()
-                                                              .setProductDetails(pd)
-                                                              .build();
-                                                      BillingFlowParams flow = BillingFlowParams.newBuilder()
-                                                              .setProductDetailsParamsList(Collections.singletonList(pdp))
-                                                              .build();
-                                                      billingClient.launchBillingFlow(getActivity(), flow);
-                                                  });
-                                                  call.resolve();
-                                              } else {
-                                                  call.reject("Product not ready in Play Store");
-                                              }
-                                          }
-                                          return null;
-                                      }
-                                  }
-                              );
-                              Method queryMethod = BillingClient.class.getMethod("queryProductDetailsAsync", QueryProductDetailsParams.class, listenerCls);
-                              queryMethod.invoke(billingClient, params, listener);
