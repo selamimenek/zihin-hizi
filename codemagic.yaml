@@ -101,14 +101,22 @@ workflows:
           python3 - << 'PYEOF'
           import os, re
 
+          raw_build = os.environ.get("CM_BUILD_NUMBER", "0")
+          try:
+              build_offset = int(re.sub(r"\D", "", raw_build) or "0")
+          except ValueError:
+              build_offset = 0
+          version_code = 15 + build_offset
+          version_name = f"1.0.{version_code}"
+
           p = "android/app/build.gradle"
           if os.path.exists(p):
               with open(p, "r", encoding="utf-8") as f:
                   ag = f.read()
               ag = re.sub(r'applicationId\s+["\'][^"\']+["\']', 'applicationId "com.selamimenek.zihinhizi"', ag)
               ag = re.sub(r'namespace\s+["\'][^"\']+["\']', 'namespace "com.selamimenek.zihinhizi"', ag)
-              ag = re.sub(r"versionCode\s*=?\s*\d+", "versionCode 14", ag)
-              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', 'versionName "1.0.13"', ag)
+              ag = re.sub(r"versionCode\s*=?\s*\d+", f"versionCode {version_code}", ag)
+              ag = re.sub(r'versionName\s*=?\s*["\'][^"\']+["\']', f'versionName "{version_name}"', ag)
               ag = re.sub(r"targetSdkVersion\s*=?\s*\d+", "targetSdkVersion 35", ag)
               ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
               ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
@@ -117,7 +125,7 @@ workflows:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print("VERSION UPDATED TO 14 (1.0.13) & com.selamimenek.zihinhizi")
+              print(f"VERSION_CODE={version_code} VERSION_NAME={version_name} APP_ID=com.selamimenek.zihinhizi")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
