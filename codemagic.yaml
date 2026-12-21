@@ -88,6 +88,23 @@ workflows:
             npx cap add android
           fi
           npx cap sync android
+      - name: Generate Android App Icon
+        script: |
+          ICON_SRC=""
+          for f in icon.png assets/icon-only.png resources/icon.png icon.jpg icon.jpeg; do
+            if [ -f "$f" ]; then
+              ICON_SRC="$f"
+              break
+            fi
+          done
+          if [ -n "$ICON_SRC" ]; then
+            mkdir -p assets
+            cp "$ICON_SRC" assets/icon-only.png
+            cp "$ICON_SRC" assets/logo.png
+            npx -y @capacitor/assets generate --android \
+              --iconBackgroundColor '#070b14' \
+              --iconBackgroundColorDark '#070b14'
+          fi
       - name: Verify www/index.html bundle
         script: |
           test -f "www/index.html" && echo "www/index.html OK"
