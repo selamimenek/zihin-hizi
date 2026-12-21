@@ -27,10 +27,10 @@ workflows:
             sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
             cp assets/icon-only.png assets/logo.png
             npx -y @capacitor/assets generate --ios \
-              --iconBackgroundColor '#070b14' \
-              --iconBackgroundColorDark '#070b14' \
-              --splashBackgroundColor '#070b14' \
-              --splashBackgroundColorDark '#070b14'
+              --iconBackgroundColor '#040d0c' \
+              --iconBackgroundColorDark '#040d0c' \
+              --splashBackgroundColor '#040d0c' \
+              --splashBackgroundColorDark '#040d0c'
           fi
       - name: Build iOS archive without signing
         script: |
@@ -88,23 +88,56 @@ workflows:
             npx cap add android
           fi
           npx cap sync android
-      - name: Generate Android App Icon
+      - name: Generate and force-apply Android App Icon
         script: |
+          set -e
           ICON_SRC=""
-          for f in icon.png assets/icon-only.png resources/icon.png icon.jpg icon.jpeg; do
+          for f in icon.png assets/icon-only.png resources/icon.png icon.jpg icon.jpeg icon.png.jpg; do
             if [ -f "$f" ]; then
               ICON_SRC="$f"
               break
             fi
           done
-          if [ -n "$ICON_SRC" ]; then
-            mkdir -p assets
-            cp "$ICON_SRC" assets/icon-only.png
-            cp "$ICON_SRC" assets/logo.png
-            npx -y @capacitor/assets generate --android \
-              --iconBackgroundColor '#070b14' \
-              --iconBackgroundColorDark '#070b14'
+          if [ -z "$ICON_SRC" ]; then
+            echo "WARNING: Icon source file not found in repo!"
+            exit 0
           fi
+          echo "Using icon source: $ICON_SRC"
+          mkdir -p assets
+          cp "$ICON_SRC" assets/icon-only.png
+          cp "$ICON_SRC" assets/logo.png
+          npx -y @capacitor/assets generate --android \
+            --iconBackgroundColor '#040d0c' \
+            --iconBackgroundColorDark '#040d0c' || true
+
+          python3 - << 'PYEOF'
+          import os, shutil
+
+          src = "assets/icon-only.png"
+          res_root = "android/app/src/main/res"
+          if not (os.path.exists(src) and os.path.isdir(res_root)):
+              raise SystemExit(0)
+
+          # mipmap PNG'lerini zorla guncelle (eski adaptive xml cakismasini onlemek icin)
+          for d in os.listdir(res_root):
+              if d.startswith("mipmap-"):
+                  dp = os.path.join(res_root, d)
+                  if not os.path.isdir(dp):
+                      continue
+                  for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                      dst = os.path.join(dp, fname)
+                      shutil.copyfile(src, dst)
+                  # mipmap-anydpi-v26 icindeki xml'ler bozuk veya eski kalmissa temizle
+                  if "anydpi" in d:
+                      for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+                          xp = os.path.join(dp, xml_name)
+                          if os.path.exists(xp):
+                              with open(xp, "r", encoding="utf-8", errors="ignore") as f:
+                                  txt = f.read()
+                              if "mipmap/" not in txt and "drawable/" not in txt:
+                                  os.remove(xp)
+          print("Android mipmap icons force-updated.")
+          PYEOF
       - name: Verify www/index.html bundle
         script: |
           test -f "www/index.html" && echo "www/index.html OK"
@@ -123,7 +156,7 @@ workflows:
               build_offset = int(re.sub(r"\D", "", raw_build) or "0")
           except ValueError:
               build_offset = 0
-          version_code = 16 + build_offset
+          version_code = 20 + build_offset
           version_name = f"1.0.{version_code}"
 
           p = "android/app/build.gradle"
