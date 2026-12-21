@@ -102,7 +102,6 @@ workflows:
             echo "WARNING: Icon source file not found in repo!"
             exit 0
           fi
-          echo "Using icon source: $ICON_SRC"
           mkdir -p assets
           cp "$ICON_SRC" assets/icon-only.png
           cp "$ICON_SRC" assets/logo.png
@@ -118,25 +117,16 @@ workflows:
           if not (os.path.exists(src) and os.path.isdir(res_root)):
               raise SystemExit(0)
 
-          # mipmap PNG'lerini zorla guncelle (eski adaptive xml cakismasini onlemek icin)
           for d in os.listdir(res_root):
-              if d.startswith("mipmap-"):
+              if d.startswith("mipmap-") and "anydpi" not in d:
                   dp = os.path.join(res_root, d)
                   if not os.path.isdir(dp):
                       continue
                   for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
                       dst = os.path.join(dp, fname)
-                      shutil.copyfile(src, dst)
-                  # mipmap-anydpi-v26 icindeki xml'ler bozuk veya eski kalmissa temizle
-                  if "anydpi" in d:
-                      for xml_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
-                          xp = os.path.join(dp, xml_name)
-                          if os.path.exists(xp):
-                              with open(xp, "r", encoding="utf-8", errors="ignore") as f:
-                                  txt = f.read()
-                              if "mipmap/" not in txt and "drawable/" not in txt:
-                                  os.remove(xp)
-          print("Android mipmap icons force-updated.")
+                      if os.path.exists(os.path.dirname(dst)):
+                          shutil.copyfile(src, dst)
+          print("Android mipmap PNG icons updated safely.")
           PYEOF
       - name: Verify www/index.html bundle
         script: |
@@ -199,14 +189,5 @@ workflows:
           ./gradlew bundleRelease
           AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
           echo "AAB_FILE=$AAB_FILE"
-          if [ -n "$CM_KEYSTORE_PATH" ] && [ -n "$CM_KEYSTORE_PASSWORD" ] && [ -n "$CM_KEY_PASSWORD" ] && [ -n "$CM_KEY_ALIAS" ]; then
-            jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
-              -keystore "$CM_KEYSTORE_PATH" \
-              -storepass:env CM_KEYSTORE_PASSWORD \
-              -keypass:env CM_KEY_PASSWORD \
-              "$AAB_FILE" \
-              "$CM_KEY_ALIAS" || true
-            jarsigner -verify "$AAB_FILE" || true
-          fi
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
