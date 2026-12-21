@@ -102,7 +102,6 @@ workflows:
             echo "WARNING: Icon source file not found in repo!"
             exit 0
           fi
-          echo "Using icon source: $ICON_SRC"
           mkdir -p assets
           sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png >/dev/null 2>&1 || cp "$ICON_SRC" assets/icon-only.png
           cp assets/icon-only.png assets/logo.png
@@ -119,10 +118,8 @@ workflows:
               raise SystemExit(0)
 
           with open(src, "rb") as f:
-              header = f.read(8)
-          if header != b"\x89PNG\r\n\x1a\n":
-              print("WARNING: icon-only.png is not a valid PNG, skipping mipmap overwrite.")
-              raise SystemExit(0)
+              if f.read(8) != b"\x89PNG\r\n\x1a\n":
+                  raise SystemExit(0)
 
           for d in os.listdir(res_root):
               if d.startswith("mipmap-") and "anydpi" not in d:
@@ -132,12 +129,11 @@ workflows:
                   for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
                       dst = os.path.join(dp, fname)
                       shutil.copyfile(src, dst)
-          print("Android mipmap PNG icons updated with valid PNG.")
           PYEOF
       - name: Verify www/index.html bundle
         script: |
           test -f "www/index.html" && echo "www/index.html OK"
-      - name: Configure Android SDK, Billing 8.0.0 and Gradle
+      - name: Configure Android SDK, Signing, Billing 8.0.0 and Gradle
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
@@ -167,11 +163,34 @@ workflows:
               ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
               ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
               ag = re.sub(r"shrinkResources\s+true", "shrinkResources false", ag)
+
+              ks_path = os.environ.get("CM_KEYSTORE_PATH", "")
+              if ks_path:
+                  signing_block = f"""
+          android {{
+              signingConfigs {{
+                  release {{
+                      storeFile file(System.getenv("CM_KEYSTORE_PATH") ?: "{ks_path}")
+                      storePassword System.getenv("CM_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("CM_KEY_ALIAS")
+                      keyPassword System.getenv("CM_KEY_PASSWORD")
+                  }}
+              }}
+              buildTypes {{
+                  release {{
+                      signingConfig signingConfigs.release
+                  }}
+              }}
+          }}
+          """
+                  if "signingConfigs" not in ag:
+                      ag += "\n" + signing_block
+
               if "com.android.billingclient:billing" not in ag:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print(f"VERSION_CODE={version_code} VERSION_NAME={version_name} APP_ID=com.selamimenek.zihinhizi")
+              print(f"VERSION_CODE={version_code} VERSION_NAME={version_name}")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
@@ -187,13 +206,12 @@ workflows:
               with open(m_path, "w", encoding="utf-8") as f:
                   f.write(m)
           PYEOF
-      - name: Build and sign Android AAB
+      - name: Build Android AAB
         script: |
           set -e
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease
-          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
-          echo "AAB_FILE=$AAB_FILE"
+          find app/build/outputs/bundle/release -name "*.aab"
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
