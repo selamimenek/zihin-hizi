@@ -24,13 +24,13 @@ workflows:
           done
           if [ -n "$ICON_SRC" ]; then
             mkdir -p assets
-            sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
+            sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png >/dev/null 2>&1 || cp "$ICON_SRC" assets/icon-only.png
             cp assets/icon-only.png assets/logo.png
             npx -y @capacitor/assets generate --ios \
               --iconBackgroundColor '#040d0c' \
               --iconBackgroundColorDark '#040d0c' \
               --splashBackgroundColor '#040d0c' \
-              --splashBackgroundColorDark '#040d0c'
+              --splashBackgroundColorDark '#040d0c' || true
           fi
       - name: Build iOS archive without signing
         script: |
@@ -102,9 +102,10 @@ workflows:
             echo "WARNING: Icon source file not found in repo!"
             exit 0
           fi
+          echo "Using icon source: $ICON_SRC"
           mkdir -p assets
-          cp "$ICON_SRC" assets/icon-only.png
-          cp "$ICON_SRC" assets/logo.png
+          sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png >/dev/null 2>&1 || cp "$ICON_SRC" assets/icon-only.png
+          cp assets/icon-only.png assets/logo.png
           npx -y @capacitor/assets generate --android \
             --iconBackgroundColor '#040d0c' \
             --iconBackgroundColorDark '#040d0c' || true
@@ -117,6 +118,12 @@ workflows:
           if not (os.path.exists(src) and os.path.isdir(res_root)):
               raise SystemExit(0)
 
+          with open(src, "rb") as f:
+              header = f.read(8)
+          if header != b"\x89PNG\r\n\x1a\n":
+              print("WARNING: icon-only.png is not a valid PNG, skipping mipmap overwrite.")
+              raise SystemExit(0)
+
           for d in os.listdir(res_root):
               if d.startswith("mipmap-") and "anydpi" not in d:
                   dp = os.path.join(res_root, d)
@@ -124,9 +131,8 @@ workflows:
                       continue
                   for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
                       dst = os.path.join(dp, fname)
-                      if os.path.exists(os.path.dirname(dst)):
-                          shutil.copyfile(src, dst)
-          print("Android mipmap PNG icons updated safely.")
+                      shutil.copyfile(src, dst)
+          print("Android mipmap PNG icons updated with valid PNG.")
           PYEOF
       - name: Verify www/index.html bundle
         script: |
