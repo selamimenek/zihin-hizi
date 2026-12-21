@@ -24,13 +24,13 @@ workflows:
           done
           if [ -n "$ICON_SRC" ]; then
             mkdir -p assets
-            sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png >/dev/null 2>&1 || cp "$ICON_SRC" assets/icon-only.png
+            sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png
             cp assets/icon-only.png assets/logo.png
             npx -y @capacitor/assets generate --ios \
-              --iconBackgroundColor '#040d0c' \
-              --iconBackgroundColorDark '#040d0c' \
-              --splashBackgroundColor '#040d0c' \
-              --splashBackgroundColorDark '#040d0c' || true
+              --iconBackgroundColor '#070b14' \
+              --iconBackgroundColorDark '#070b14' \
+              --splashBackgroundColor '#070b14' \
+              --splashBackgroundColorDark '#070b14'
           fi
       - name: Build iOS archive without signing
         script: |
@@ -88,52 +88,10 @@ workflows:
             npx cap add android
           fi
           npx cap sync android
-      - name: Generate and force-apply Android App Icon
-        script: |
-          set -e
-          ICON_SRC=""
-          for f in icon.png assets/icon-only.png resources/icon.png icon.jpg icon.jpeg icon.png.jpg; do
-            if [ -f "$f" ]; then
-              ICON_SRC="$f"
-              break
-            fi
-          done
-          if [ -z "$ICON_SRC" ]; then
-            echo "WARNING: Icon source file not found in repo!"
-            exit 0
-          fi
-          mkdir -p assets
-          sips -s format png -z 1024 1024 "$ICON_SRC" --out assets/icon-only.png >/dev/null 2>&1 || cp "$ICON_SRC" assets/icon-only.png
-          cp assets/icon-only.png assets/logo.png
-          npx -y @capacitor/assets generate --android \
-            --iconBackgroundColor '#040d0c' \
-            --iconBackgroundColorDark '#040d0c' || true
-
-          python3 - << 'PYEOF'
-          import os, shutil
-
-          src = "assets/icon-only.png"
-          res_root = "android/app/src/main/res"
-          if not (os.path.exists(src) and os.path.isdir(res_root)):
-              raise SystemExit(0)
-
-          with open(src, "rb") as f:
-              if f.read(8) != b"\x89PNG\r\n\x1a\n":
-                  raise SystemExit(0)
-
-          for d in os.listdir(res_root):
-              if d.startswith("mipmap-") and "anydpi" not in d:
-                  dp = os.path.join(res_root, d)
-                  if not os.path.isdir(dp):
-                      continue
-                  for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
-                      dst = os.path.join(dp, fname)
-                      shutil.copyfile(src, dst)
-          PYEOF
       - name: Verify www/index.html bundle
         script: |
           test -f "www/index.html" && echo "www/index.html OK"
-      - name: Configure Android SDK, Signing, Billing 8.0.0 and Gradle
+      - name: Configure Android SDK, Billing 8.0.0 and Gradle
         script: |
           SDKMGR=$(find "${ANDROID_HOME:-/Users/builder/Library/Android/sdk}" "${ANDROID_SDK_ROOT:-/Users/builder/Library/Android/sdk}" /usr/local/share/android-commandlinetools -name "sdkmanager" 2>/dev/null | head -n 1)
           if [ -n "$SDKMGR" ]; then
@@ -148,7 +106,7 @@ workflows:
               build_offset = int(re.sub(r"\D", "", raw_build) or "0")
           except ValueError:
               build_offset = 0
-          version_code = 25 + build_offset
+          version_code = 15 + build_offset
           version_name = f"1.0.{version_code}"
 
           p = "android/app/build.gradle"
@@ -163,34 +121,11 @@ workflows:
               ag = re.sub(r"targetSdk\s*=?\s*\d+", "targetSdk 35", ag)
               ag = re.sub(r"minifyEnabled\s+true", "minifyEnabled false", ag)
               ag = re.sub(r"shrinkResources\s+true", "shrinkResources false", ag)
-
-              ks_path = os.environ.get("CM_KEYSTORE_PATH", "")
-              if ks_path:
-                  signing_block = f"""
-          android {{
-              signingConfigs {{
-                  release {{
-                      storeFile file(System.getenv("CM_KEYSTORE_PATH") ?: "{ks_path}")
-                      storePassword System.getenv("CM_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("CM_KEY_ALIAS")
-                      keyPassword System.getenv("CM_KEY_PASSWORD")
-                  }}
-              }}
-              buildTypes {{
-                  release {{
-                      signingConfig signingConfigs.release
-                  }}
-              }}
-          }}
-          """
-                  if "signingConfigs" not in ag:
-                      ag += "\n" + signing_block
-
               if "com.android.billingclient:billing" not in ag:
                   ag += "\ndependencies {\n    implementation 'com.android.billingclient:billing:8.0.0'\n}\n"
               with open(p, "w", encoding="utf-8") as f:
                   f.write(ag)
-              print(f"VERSION_CODE={version_code} VERSION_NAME={version_name}")
+              print(f"VERSION_CODE={version_code} VERSION_NAME={version_name} APP_ID=com.selamimenek.zihinhizi")
 
           m_path = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(m_path):
@@ -206,12 +141,22 @@ workflows:
               with open(m_path, "w", encoding="utf-8") as f:
                   f.write(m)
           PYEOF
-      - name: Build Android AAB
+      - name: Build and sign Android AAB
         script: |
           set -e
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease
-          find app/build/outputs/bundle/release -name "*.aab"
+          AAB_FILE=$(find app/build/outputs/bundle/release -name "*.aab" | head -n 1)
+          echo "AAB_FILE=$AAB_FILE"
+          if [ -n "$CM_KEYSTORE_PATH" ] && [ -n "$CM_KEYSTORE_PASSWORD" ] && [ -n "$CM_KEY_PASSWORD" ] && [ -n "$CM_KEY_ALIAS" ]; then
+            jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+              -keystore "$CM_KEYSTORE_PATH" \
+              -storepass:env CM_KEYSTORE_PASSWORD \
+              -keypass:env CM_KEY_PASSWORD \
+              "$AAB_FILE" \
+              "$CM_KEY_ALIAS" || true
+            jarsigner -verify "$AAB_FILE" || true
+          fi
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
