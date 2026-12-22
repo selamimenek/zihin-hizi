@@ -106,7 +106,7 @@ workflows:
               build_offset = int(re.sub(r"\D", "", raw_build) or "0")
           except ValueError:
               build_offset = 0
-          version_code = 21 + build_offset
+          version_code = 26 + build_offset
           version_name = f"1.0.{version_code}"
 
           p = "android/app/build.gradle"
